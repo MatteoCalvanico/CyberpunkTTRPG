@@ -871,6 +871,50 @@ img[src*='/art/icons/'] {
   padding: 10px 17px;
   border: 1px solid var(--inset);
 }
+.artwork-notice {
+  --notice-gap: 12px;
+  --notice-bottom: max(4.5rem, env(safe-area-inset-bottom) + 1rem);
+  position: fixed;
+  inset: auto var(--notice-gap) var(--notice-bottom) auto;
+  z-index: 7;
+  margin: 0;
+  width: min(30rem, calc(100% - 2 * var(--notice-gap)));
+  max-height: calc(100dvh - var(--notice-bottom) - var(--notice-gap));
+  overflow: auto;
+  padding: clamp(14px, 2vw, 22px);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 6px 24px #0009;
+}
+.artwork-notice .modal-head {
+  align-items: center;
+  margin-bottom: 8px;
+}
+.artwork-notice h2 {
+  font: 700 1.8rem/1 var(--display);
+}
+.artwork-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+.artwork-links .button {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artwork-notice {
+    animation: artwork-notice-enter 280ms ease-out;
+  }
+  @keyframes artwork-notice-enter {
+    from {
+      transform: translateY(calc(100% + var(--notice-bottom)));
+    }
+  }
+}
 .loading {
   margin: 24px;
   color: var(--accent);

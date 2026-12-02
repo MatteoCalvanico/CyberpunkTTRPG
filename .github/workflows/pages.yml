@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_GITHUB_PAGES: 'true'
       - name: Use the public artwork on Pages
         run: |
           mkdir -p dist/local-art

@@ -17,6 +17,7 @@ import useObjectUrl from './hooks/useObjectUrl.ts';
 import useArtwork, { BookReferences } from './art/useArtwork.ts';
 import { WorkspaceHeader, Sidebar, SectionHeading } from './components/Workspace.tsx';
 import Credits from './components/Credits.tsx';
+import PagesArtworkNotice from './components/PagesArtworkNotice.tsx';
 import { HintButton } from './components/ControlHint.tsx';
 import { unavailable } from './components/unavailable.ts';
 import RoleWall from './features/roles/RoleWall.tsx';
@@ -255,6 +256,7 @@ export default function App() {
         {t('Skip to content', 'Vai al contenuto')}
       </a>
       <WorkspaceHeader {...{ lang, t, art }} view={headerView} onLanguage={changeLanguage} />
+      {import.meta.env.VITE_GITHUB_PAGES === 'true' && <PagesArtworkNotice t={t} />}
       {store.conflictedIds.map((id) => {
         const local = store.records.get(id);
         if (!local) return null;

@@ -1,6 +1,7 @@
 import type { Artwork } from '../art/useArtwork.ts';
 import type { Translate } from '../model/types.ts';
 import Modal from './Modal.tsx';
+import { LocalArtworkGuide } from './PagesArtworkNotice.tsx';
 export default function Credits({
   art,
   t,
@@ -43,6 +44,7 @@ export default function Credits({
           )}
         </div>
       </div>
+      {import.meta.env.VITE_GITHUB_PAGES === 'true' && <LocalArtworkGuide t={t} />}
       <p>
         <a href="./art/CREDITS.txt" target="_blank" rel="noreferrer">
           {t('Item and role symbols · artist credits', 'Simboli di articoli e ruoli · autori')}
