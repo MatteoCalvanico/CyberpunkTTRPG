@@ -4,21 +4,26 @@ import {initialStory, advanceLife, storyEffects} from '../src/story.js';
 
 test('Continue follows each incomplete Lifepath section and jumps to an unfinished year', () => {
   const c={...initialStory(),id:'guided-life',age:19};
-  const next=()=>advanceLife(c,'en');
+  let nav=Object.freeze({section:'style',year:17});
+  const next=()=>{
+    const result=advanceLife(c,'en',nav);
+    nav=Object.freeze(result.nav);
+    return result;
+  };
   assert.match(next().issues[0],/origins/);
   Object.assign(c.story.profile,{origin:1,language:'English',hair:1,clothing:1,detail:1});
-  assert.deepEqual(next(),{done:false,issues:[]});
+  assert.deepEqual(next(),{done:false,issues:[],nav:{section:'family',year:17}});
   assert.match(next().issues[0],/family/);
   Object.assign(c.story.profile,{family:1,parents:1,status:2,childhood:6,siblingCount:8});
-  assert.deepEqual(next(),{done:false,issues:[]});
+  assert.deepEqual(next(),{done:false,issues:[],nav:{section:'drive',year:17}});
   assert.match(next().issues[0],/motivations/);
   Object.assign(c.story.profile,{person:1,value:1,trait:1,outlook:1,possession:1});
   c.story.events={17:{kind:4},19:{kind:4}};
-  assert.deepEqual(next(),{done:false,issues:[]});
+  assert.deepEqual(next(),{done:false,issues:[],nav:{section:'years',year:18}});
   assert.match(next().issues[0],/age 18/);
   c.story.events[18]={kind:4};
-  assert.deepEqual(next(),{done:true,issues:[]});
-  assert.deepEqual(advanceLife({...c,id:'reopened'},'it'),{done:true,issues:[]});
+  assert.deepEqual(next(),{done:true,issues:[],nav:{section:'years',year:18}});
+  assert.deepEqual(advanceLife(c,'it',{section:'style',year:17}),{done:true,issues:[],nav:{section:'style',year:17}});
 });
 
 test('Lifepath effects recompute on age, debt and training changes', () => {
@@ -35,4 +40,32 @@ test('Lifepath effects recompute on age, debt and training changes', () => {
   c.story.events[17].debt=false;
   delete c.career.techie.education;
   assert.deepEqual(storyEffects(c),{cash:-300,stats:{ATTR:-5},skills:{'language:Italian':8,education:2}});
+});
+
+
+test('atlas groups cover every core origin and preserve shared regions and language choices', async () => {
+  const {zones,withOrigin}=await import('../src/features/story/origins.js');
+  const ids=new Set(zones.flatMap(zone=>zone.origins));
+  assert.deepEqual([...ids].sort((a,b)=>a-b),[1,2,3,4,5,6,7,8,9,10]);
+  assert.deepEqual(zones.find(zone=>zone.id==='north-america').origins,[1,7,8]);
+  const p={origin:10,language:'Italian',trait:2};
+  assert.deepEqual(withOrigin(p,7),{origin:7,language:'',trait:2});
+  assert.deepEqual(withOrigin({...p,language:'English'},7),{origin:7,language:'English',trait:2});
+  assert.deepEqual(withOrigin(p,1),{origin:1,language:'English',trait:2});
+  assert.deepEqual(withOrigin(p,0),{origin:0,language:'',trait:2});
+  assert.equal(p.language,'Italian');
+});
+
+
+test('Pacific language options follow page 34 while v1 dossiers retain their saved vocabulary', async () => {
+  const {languages,storyIssues}=await import('../src/story.js');
+  const modern=languages(5);
+  assert.ok(modern.includes('Malayan') && modern.includes('Sudanese'));
+  assert.ok(!modern.includes('Malay') && !modern.includes('Sundanese'));
+  for(const name of ['Malay','Sundanese','Malayan','Sudanese']) {
+    const c=initialStory();
+    c.story.profile={origin:5,language:name,hair:1,clothing:1,detail:1};
+    assert.equal(storyEffects(c).skills['language:'+name],8);
+    assert.ok(!storyIssues('life',c,'en').some(issue=>issue.includes('origins')));
+  }
 });

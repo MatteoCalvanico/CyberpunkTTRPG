@@ -39,6 +39,7 @@ function validateRules(c) {
   requireShape(list(c.inventory, maxCsvBytes, item => {
     if (!record(item) || !safeToken(item.uid) || !text(item.key)) return false;
     if (!Object.hasOwn(market, item.key) && item.key !== 'custom') return false;
+    if (item.iconKey !== undefined && (typeof item.iconKey !== 'string' || (item.iconKey !== 'custom' && !Object.hasOwn(market, item.iconKey)))) return false;
     return Object.hasOwn(categories, item.category) && (item.note === undefined || text(item.note)) &&
       list(item.label, 2, text) && item.label.length === 2 &&
       number(item.price, 0, Number.MAX_SAFE_INTEGER) && number(item.hl, 0, 10000) &&

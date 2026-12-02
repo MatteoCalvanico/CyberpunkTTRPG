@@ -101,14 +101,20 @@ export const tables = {
 
 export const langGroups = [
   'English', 'Bantu,Fante,Kongo,Ashanti,Zulu,Swahili', 'Japanese,Korean', 'Bulgarian,Russian,Czech,Polish,Ukrainian,Slovak',
-  'Micronesian,Tagalog,Polynesian,Malay,Sundanese,Indonesian,Hawaiian', 'Burmese,Cantonese,Mandarin,Thai,Tibetan,Vietnamese',
+  'Micronesian,Tagalog,Polynesian,Malayan,Sudanese,Indonesian,Hawaiian', 'Burmese,Cantonese,Mandarin,Thai,Tibetan,Vietnamese',
   'English,Blackfolk', 'Spanish,English', 'Spanish,Portuguese', 'French,German,English,Spanish,Italian,Greek,Danish,Dutch,Norwegian,Swedish,Finnish'
 ].map(group => group.split(','));
+
+// A v1 dossier may retain an older Pacific-language label. New choices use p. 34 as printed.
+export function languages(origin,existing='') {
+  const options=langGroups[origin-1] || [];
+  return origin===5 && ['Malay','Sundanese'].includes(existing) ? [...options,existing] : options;
+}
 
 const itLanguages = {
   English:'Inglese', Japanese:'Giapponese', Korean:'Coreano', Bulgarian:'Bulgaro', Russian:'Russo', Czech:'Ceco',
   Polish:'Polacco', Ukrainian:'Ucraino', Slovak:'Slovacco', Micronesian:'Micronesiano', Polynesian:'Polinesiano',
-  Malay:'Malese', Sundanese:'Sundanese', Indonesian:'Indonesiano', Hawaiian:'Hawaiano', Burmese:'Birmano',
+  Malayan:'Malese', Sudanese:'Sudanese', Malay:'Malese', Sundanese:'Sundanese', Indonesian:'Indonesiano', Hawaiian:'Hawaiano', Burmese:'Birmano',
   Cantonese:'Cantonese', Mandarin:'Mandarino', Thai:'Thailandese', Tibetan:'Tibetano', Vietnamese:'Vietnamita',
   Spanish:'Spagnolo', Portuguese:'Portoghese', French:'Francese', German:'Tedesco', Italian:'Italiano', Greek:'Greco',
   Danish:'Danese', Dutch:'Olandese', Norwegian:'Norvegese', Swedish:'Svedese', Finnish:'Finlandese'

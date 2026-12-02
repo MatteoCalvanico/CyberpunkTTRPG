@@ -1,0 +1,967 @@
+{
+  "collection": "Game-icons.net",
+  "sourceRevision": "82d948812bfe3f269ef8f731dcdb07b08160edc4",
+  "licenseSource": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/license.txt",
+  "changes": "Original white artwork paths are preserved. The black background was removed and the foreground recolored ivory.",
+  "icons": {
+    "abdominal-armor.svg": {
+      "title": "Abdominal Armor",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/abdominal-armor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/abdominal-armor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "aerial-signal.svg": {
+      "title": "Aerial Signal",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/aerial-signal.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/aerial-signal.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "aero-bike.svg": {
+      "title": "Aero Bike",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/aero-bike.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/aero-bike.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "all-seeing-eye.svg": {
+      "title": "All Seeing Eye",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/all-seeing-eye.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/all-seeing-eye.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "ambulance.svg": {
+      "title": "Ambulance",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/ambulance.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/ambulance.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "armor-vest.svg": {
+      "title": "Armor Vest",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/armor-vest.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/armor-vest.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "armored-pants.svg": {
+      "title": "Armored Pants",
+      "artist": "Irongamer",
+      "source": "https://game-icons.net/1x1/irongamer/armored-pants.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/irongamer/armored-pants.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "assassin-pocket.svg": {
+      "title": "Assassin Pocket",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/assassin-pocket.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/assassin-pocket.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "audio-cassette.svg": {
+      "title": "Audio Cassette",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/audio-cassette.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/audio-cassette.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "back-pain.svg": {
+      "title": "Back Pain",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/back-pain.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/back-pain.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "bandit.svg": {
+      "title": "Bandit",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/bandit.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/bandit.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "bed.svg": {
+      "title": "Bed",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/bed.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/bed.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "biceps.svg": {
+      "title": "Biceps",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/biceps.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/biceps.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "binoculars.svg": {
+      "title": "Binoculars",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/binoculars.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/binoculars.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "bordered-shield.svg": {
+      "title": "Bordered Shield",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/bordered-shield.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/bordered-shield.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "bowie-knife.svg": {
+      "title": "Bowie Knife",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/bowie-knife.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/bowie-knife.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "brodie-helmet.svg": {
+      "title": "Brodie Helmet",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/brodie-helmet.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/brodie-helmet.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "bunk-beds.svg": {
+      "title": "Bunk Beds",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/bunk-beds.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/bunk-beds.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "calculator.svg": {
+      "title": "Calculator",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/calculator.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/calculator.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "caravan.svg": {
+      "title": "Caravan",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/caravan.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/caravan.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "cardboard-box.svg": {
+      "title": "Cardboard Box",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/cardboard-box.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/cardboard-box.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "chain-mail.svg": {
+      "title": "Chain Mail",
+      "artist": "Willdabeast",
+      "source": "https://game-icons.net/1x1/willdabeast/chain-mail.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/willdabeast/chain-mail.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "chameleon-glyph.svg": {
+      "title": "Chameleon Glyph",
+      "artist": "DarkZaitzev",
+      "source": "https://game-icons.net/1x1/darkzaitzev/chameleon-glyph.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/darkzaitzev/chameleon-glyph.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "chemical-drop.svg": {
+      "title": "Chemical Drop",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/chemical-drop.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/chemical-drop.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "chest-armor.svg": {
+      "title": "Chest Armor",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/chest-armor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/chest-armor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "chips-bag.svg": {
+      "title": "Chips Bag",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/chips-bag.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/chips-bag.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "circuitry.svg": {
+      "title": "Circuitry",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/circuitry.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/circuitry.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "city-car.svg": {
+      "title": "City Car",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/city-car.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/city-car.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "claw-hammer.svg": {
+      "title": "Claw Hammer",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/claw-hammer.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/claw-hammer.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "colt-m1911.svg": {
+      "title": "Colt M1911",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/colt-m1911.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/colt-m1911.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "combination-lock.svg": {
+      "title": "Combination Lock",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/combination-lock.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/combination-lock.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "converse-shoe.svg": {
+      "title": "Converse Shoe",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/converse-shoe.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/converse-shoe.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "cpu.svg": {
+      "title": "Cpu",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/cpu.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/cpu.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "cyber-eye.svg": {
+      "title": "Cyber Eye",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/cyber-eye.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/cyber-eye.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "cyborg-face.svg": {
+      "title": "Cyborg Face",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/cyborg-face.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/cyborg-face.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "database.svg": {
+      "title": "Database",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/database.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/database.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "desert-eagle.svg": {
+      "title": "Desert Eagle",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/desert-eagle.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/desert-eagle.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "doctor-face.svg": {
+      "title": "Doctor Face",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/doctor-face.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/doctor-face.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "drill.svg": {
+      "title": "Drill",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/drill.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/drill.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "duffel-bag.svg": {
+      "title": "Duffel Bag",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/duffel-bag.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/duffel-bag.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "earth-worm.svg": {
+      "title": "Earth Worm",
+      "artist": "Cathelineau",
+      "source": "https://game-icons.net/1x1/cathelineau/earth-worm.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/cathelineau/earth-worm.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "electrical-socket.svg": {
+      "title": "Electrical Socket",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/electrical-socket.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/electrical-socket.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "energy-shield.svg": {
+      "title": "Energy Shield",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/energy-shield.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/energy-shield.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "extra-vision.svg": {
+      "title": "Extra Vision",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/extra-vision.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/extra-vision.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "eye-target.svg": {
+      "title": "Eye Target",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/eye-target.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/eye-target.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "finger-print.svg": {
+      "title": "Finger Print",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/finger-print.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/finger-print.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "fire-iris.svg": {
+      "title": "Fire Iris",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/fire-iris.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/fire-iris.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "first-aid-kit.svg": {
+      "title": "First Aid Kit",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/first-aid-kit.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/first-aid-kit.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "fn-fal.svg": {
+      "title": "Fn Fal",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/fn-fal.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/fn-fal.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "fruit-bowl.svg": {
+      "title": "Fruit Bowl",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/fruit-bowl.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/fruit-bowl.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "game-console.svg": {
+      "title": "Game Console",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/game-console.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/game-console.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "gas-mask.svg": {
+      "title": "Gas Mask",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/gas-mask.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/gas-mask.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "gear-stick.svg": {
+      "title": "Gear Stick",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/gear-stick.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/gear-stick.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "glock.svg": {
+      "title": "Glock",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/glock.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/glock.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "guitar-head.svg": {
+      "title": "Guitar Head",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/guitar-head.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/guitar-head.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "guitar.svg": {
+      "title": "Guitar",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/guitar.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/guitar.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "headphones.svg": {
+      "title": "Headphones",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/headphones.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/headphones.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "heart-beats.svg": {
+      "title": "Heart Beats",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/heart-beats.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/heart-beats.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "helmet.svg": {
+      "title": "Helmet",
+      "artist": "Sbed",
+      "source": "https://game-icons.net/1x1/sbed/helmet.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/sbed/helmet.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "hidden.svg": {
+      "title": "Hidden",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/hidden.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/hidden.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "house-keys.svg": {
+      "title": "House Keys",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/house-keys.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/house-keys.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "human-ear.svg": {
+      "title": "Human Ear",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/human-ear.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/human-ear.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "imp.svg": {
+      "title": "Imp",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/imp.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/imp.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "invisible-face.svg": {
+      "title": "Invisible Face",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/invisible-face.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/invisible-face.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "jack-plug.svg": {
+      "title": "Jack Plug",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/jack-plug.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/jack-plug.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "katana.svg": {
+      "title": "Katana",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/katana.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/katana.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "kevlar-vest.svg": {
+      "title": "Kevlar Vest",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/kevlar-vest.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/kevlar-vest.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "kevlar.svg": {
+      "title": "Kevlar",
+      "artist": "Sbed",
+      "source": "https://game-icons.net/1x1/sbed/kevlar.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/sbed/kevlar.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "keyboard.svg": {
+      "title": "Keyboard",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/keyboard.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/keyboard.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "laptop.svg": {
+      "title": "Laptop",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/laptop.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/laptop.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "layered-armor.svg": {
+      "title": "Layered Armor",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/layered-armor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/layered-armor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "leather-vest.svg": {
+      "title": "Leather Vest",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/leather-vest.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/leather-vest.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "lightning-frequency.svg": {
+      "title": "Lightning Frequency",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/lightning-frequency.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/lightning-frequency.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "lightning-trio.svg": {
+      "title": "Lightning Trio",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/lightning-trio.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/lightning-trio.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "luger.svg": {
+      "title": "Luger",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/luger.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/luger.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "lungs.svg": {
+      "title": "Lungs",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/lungs.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/lungs.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "magic-lamp.svg": {
+      "title": "Magic Lamp",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/magic-lamp.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/magic-lamp.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "mechanical-arm.svg": {
+      "title": "Mechanical Arm",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/mechanical-arm.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/mechanical-arm.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "medical-pack.svg": {
+      "title": "Medical Pack",
+      "artist": "Sbed",
+      "source": "https://game-icons.net/1x1/sbed/medical-pack.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/sbed/medical-pack.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "mesh-network.svg": {
+      "title": "Mesh Network",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/mesh-network.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/mesh-network.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "metal-boot.svg": {
+      "title": "Metal Boot",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/metal-boot.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/metal-boot.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "microchip.svg": {
+      "title": "Microchip",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/microchip.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/microchip.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "moncler-jacket.svg": {
+      "title": "Moncler Jacket",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/moncler-jacket.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/moncler-jacket.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "movement-sensor.svg": {
+      "title": "Movement Sensor",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/movement-sensor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/movement-sensor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "musical-keyboard.svg": {
+      "title": "Musical Keyboard",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/musical-keyboard.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/musical-keyboard.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "night-vision.svg": {
+      "title": "Night Vision",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/night-vision.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/night-vision.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "nose-front.svg": {
+      "title": "Nose Front",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/nose-front.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/nose-front.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "nose-side.svg": {
+      "title": "Nose Side",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/nose-side.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/nose-side.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "old-microphone.svg": {
+      "title": "Old Microphone",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/old-microphone.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/old-microphone.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "opened-food-can.svg": {
+      "title": "Opened Food Can",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/opened-food-can.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/opened-food-can.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "padlock-open.svg": {
+      "title": "Padlock Open",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/padlock-open.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/padlock-open.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "phone.svg": {
+      "title": "Phone",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/phone.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/phone.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "photo-camera.svg": {
+      "title": "Photo Camera",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/photo-camera.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/photo-camera.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "pistol-gun.svg": {
+      "title": "Pistol Gun",
+      "artist": "John Colburn",
+      "source": "https://game-icons.net/1x1/john-colburn/pistol-gun.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/john-colburn/pistol-gun.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "police-officer-head.svg": {
+      "title": "Police Officer Head",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/police-officer-head.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/police-officer-head.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "processor.svg": {
+      "title": "Processor",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/processor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/processor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "radar-sweep.svg": {
+      "title": "Radar Sweep",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/radar-sweep.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/radar-sweep.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "revolver.svg": {
+      "title": "Revolver",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/revolver.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/revolver.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "robot-grab.svg": {
+      "title": "Robot Grab",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/robot-grab.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/robot-grab.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "robot-leg.svg": {
+      "title": "Robot Leg",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/robot-leg.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/robot-leg.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "save.svg": {
+      "title": "Save",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/save.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/save.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "scalpel.svg": {
+      "title": "Scalpel",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/scalpel.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/scalpel.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "scooter.svg": {
+      "title": "Scooter",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/scooter.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/scooter.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "scorpion-tail.svg": {
+      "title": "Scorpion Tail",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/scorpion-tail.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/scorpion-tail.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "scuba-tanks.svg": {
+      "title": "Scuba Tanks",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/scuba-tanks.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/scuba-tanks.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "server-rack.svg": {
+      "title": "Server Rack",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/server-rack.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/server-rack.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "shaking-hands.svg": {
+      "title": "Shaking Hands",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/shaking-hands.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/shaking-hands.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "shoulder-armor.svg": {
+      "title": "Shoulder Armor",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/shoulder-armor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/shoulder-armor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "skull-bolt.svg": {
+      "title": "Skull Bolt",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/skull-bolt.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/skull-bolt.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "sleeping-bag.svg": {
+      "title": "Sleeping Bag",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/sleeping-bag.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/sleeping-bag.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "sleeveless-jacket.svg": {
+      "title": "Sleeveless Jacket",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/sleeveless-jacket.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/sleeveless-jacket.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "sniffing-dog.svg": {
+      "title": "Sniffing Dog",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/sniffing-dog.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/sniffing-dog.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "soldering-iron.svg": {
+      "title": "Soldering Iron",
+      "artist": "Caro Asercion",
+      "source": "https://game-icons.net/1x1/caro-asercion/soldering-iron.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/caro-asercion/soldering-iron.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "sound-waves.svg": {
+      "title": "Sound Waves",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/sound-waves.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/sound-waves.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "speaker.svg": {
+      "title": "Speaker",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/speaker.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/speaker.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "speedometer.svg": {
+      "title": "Speedometer",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/speedometer.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/speedometer.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "spyglass.svg": {
+      "title": "Spyglass",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/spyglass.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/spyglass.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "steampunk-goggles.svg": {
+      "title": "Steampunk Goggles",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/steampunk-goggles.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/steampunk-goggles.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "steeltoe-boots.svg": {
+      "title": "Steeltoe Boots",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/steeltoe-boots.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/steeltoe-boots.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "stethoscope.svg": {
+      "title": "Stethoscope",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/stethoscope.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/stethoscope.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "swiss-army-knife.svg": {
+      "title": "Swiss Army Knife",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/swiss-army-knife.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/swiss-army-knife.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "t-shirt.svg": {
+      "title": "T Shirt",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/t-shirt.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/t-shirt.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "tec-9.svg": {
+      "title": "Tec 9",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/tec-9.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/tec-9.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "tie.svg": {
+      "title": "Tie",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/tie.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/tie.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "tinker.svg": {
+      "title": "Tinker",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/tinker.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/tinker.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "toolbox.svg": {
+      "title": "Toolbox",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/toolbox.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/toolbox.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "trench-body-armor.svg": {
+      "title": "Trench Body Armor",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/trench-body-armor.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/trench-body-armor.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "trousers.svg": {
+      "title": "Trousers",
+      "artist": "Lorc",
+      "source": "https://game-icons.net/1x1/lorc/trousers.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/trousers.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "usb-key.svg": {
+      "title": "Usb Key",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/usb-key.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/usb-key.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "uzi.svg": {
+      "title": "Uzi",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/uzi.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/uzi.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "video-camera.svg": {
+      "title": "Video Camera",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/video-camera.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/video-camera.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "vr-headset.svg": {
+      "title": "Vr Headset",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/vr-headset.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/vr-headset.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "walkie-talkie.svg": {
+      "title": "Walkie Talkie",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/walkie-talkie.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/walkie-talkie.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "walther-ppk.svg": {
+      "title": "Walther Ppk",
+      "artist": "Skoll",
+      "source": "https://game-icons.net/1x1/skoll/walther-ppk.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/walther-ppk.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "watch.svg": {
+      "title": "Watch",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/watch.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/watch.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "wire-coil.svg": {
+      "title": "Wire Coil",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/wire-coil.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/wire-coil.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "wolverine-claws.svg": {
+      "title": "Wolverine Claws",
+      "artist": "Delapouite",
+      "source": "https://game-icons.net/1x1/delapouite/wolverine-claws.html",
+      "original": "https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/wolverine-claws.svg",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  }
+}

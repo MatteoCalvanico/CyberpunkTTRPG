@@ -1,0 +1,11 @@
+street-archive.webp
+
+William P. Gottlieb, 52nd Street, New York, N.Y., circa July 1948.
+William P. Gottlieb Collection, Library of Congress. LC-GLB03-0276.
+The photographer dedicated this collection to the public domain in 2010.
+
+Catalogue: https://hdl.loc.gov/loc.music/gottlieb.02761
+Rights: https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/rights-and-access/
+Scan: https://commons.wikimedia.org/wiki/File:(52nd_Street,_New_York,_N.Y.,_ca._July_1948)_(LOC)_(4977075418).jpg
+
+Streetfolio uses a horizontal crop of the color photograph, resized and encoded as WebP.

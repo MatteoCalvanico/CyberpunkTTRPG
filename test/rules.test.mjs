@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialRules, renderRules, rulesSummary, roles, finances, derived, ruleIssues, skillTotals, skillLabel} from '../src/rules.js';
+import {initialRules, rulesSummary, roles, finances, derived, ruleIssues, skillTotals, skillLabel} from '../src/rules.js';
+import {assignFastDice, balancedStats, catalogPurchase, installedPrice, removePurchase, suggestedCareer} from '../src/rules.js';
 import {market, surgeryFees} from '../src/market.js';
 
 function character(role='solo') {
@@ -18,15 +19,12 @@ function buy(c,key,hl=0,extra={}) {
   return c.inventory.at(-1);
 }
 
-test('all core roles spend separate budgets and render in both languages',()=>{
+test('all core roles spend separate budgets and have bilingual sheet data',()=>{
   for(const role of roles) {
     const c=character(role.id);
     for(const lang of ['en','it']) {
-      const t=(en,it)=>lang==='en'?en:it;
       for(const step of ['stats','skills','gear']){
         assert.deepEqual(ruleIssues(step,c,lang),[]);
-        const html=renderRules(step,{c,lang,t,esc:v=>String(v ?? '')});
-        assert.ok(html.includes('rule-panel') && !html.includes('NaN'));
       }
       assert.ok(rulesSummary(c,lang).every(row=>row.every(x=>typeof x==='string')));
     }
@@ -124,4 +122,33 @@ test('deck memory applies to installed software; offline programs remain portabl
   assert.deepEqual(ruleIssues('gear',c,'en'),[]);
   c.inventory.shift();
   assert.ok(ruleIssues('gear',c,'en').some(x=>x.includes('owned deck')));
+});
+
+test('balancing and fast-roll assignments preserve the creation budget and original rolls', () => {
+  for (const budget of [18, 30, 50, 71, 90]) {
+    const scores = Object.values(balancedStats(budget));
+    assert.equal(scores.reduce((a,b) => a+b, 0), budget);
+    assert.ok(scores.every(n => n >= 2 && n <= 10));
+  }
+  assert.equal(balancedStats(17), null);
+  const c = character();
+  const dice = [3, 10, 4, 9, 5, 8, 6, 7, 7];
+  Object.assign(c, assignFastDice(dice), {statMethod:'fast'});
+  assert.deepEqual(ruleIssues('stats', c, 'en'), []);
+  assert.equal(assignFastDice([2, ...dice.slice(1)]), null);
+});
+
+test('quick career allocation and catalog purchases create valid v1 dossier fields', () => {
+  const c = character('techie');
+  c.career.techie = suggestedCareer(c);
+  assert.deepEqual(ruleIssues('skills', c, 'en'), []);
+  const processor = catalogPurchase(market.processor, 4, 'implant-1');
+  assert.equal(processor.price, installedPrice(market.processor));
+  assert.equal(processor.hl, 4);
+  const deck = catalogPurchase(market['deck-used'], 0, 'deck-1');
+  const program = {...catalogPurchase(market['soft-shield'], 0, 'program-1'), deck:deck.uid};
+  const items = Object.freeze([Object.freeze(deck),Object.freeze(program),Object.freeze(processor)]);
+  const next = removePurchase(items, deck.uid);
+  assert.deepEqual(next, [{...program, deck:''}, processor]);
+  assert.equal(items[1].deck, deck.uid);
 });

@@ -1,39 +1,53 @@
 # Streetfolio
 
-A local character builder and archive for the Cyberpunk 2020 tabletop RPG, second edition, version 2.01. English is the default. Switch to Italian at any point in a dossier.
+An English and Italian character creator and local archive for the Cyberpunk 2020 tabletop RPG, second edition, version 2.01. The street-terminal interface includes a role poster wall, identification record, statistics console, cultural atlas and Lifepath, skills ledger, illustrated market, forensic photo station and final report.
 
-## Run locally
+## Run
 
-Requires Python 3 and a current browser. No package installation, account, API key or internet connection is needed to play.
+**Packaged app or prepared Desktop checkout** — on macOS, double-click **Start Streetfolio.command**. On Linux/macOS, run `python3 serve.py --open`. On Windows use `py -3 serve.py --open`. Running the built app requires only Python 3.9+ and a recent browser.
 
-- **macOS** — double-click **Start Streetfolio.command** in the project folder. You can also run `python3 serve.py --open` in Terminal.
-- **Windows** — run `py -3 serve.py --open` in the project folder.
-- **Linux** — run `python3 serve.py --open`.
+**Fresh source checkout** — install Node.js 22.12+ and run the following in the project folder. The first install downloads development dependencies.
 
-The app opens at [127.0.0.1:41730](http://127.0.0.1:41730/). Keep the launcher running while using Streetfolio. Returning to the same address in the same browser profile opens the same local archive. Export a ZIP before clearing browser data or moving to a new device.
+```sh
+npm ci
+npm run build
+python3 serve.py --open
+```
 
-## Create and keep a character
+The stable local address is [127.0.0.1:41730](http://127.0.0.1:41730/). Keep the launcher running during play. Use the same browser profile and address to see your existing library. The app works offline after the build. For development, `npm run dev` starts Vite with hot reload. Its address has a separate browser archive. Run the tests with `npm test`.
 
-1. Choose a role and enter the character’s identity. Set statistics with the method agreed with the referee.
-2. Work through the Lifepath, career skills and pick-up skills. Record physical dice or let the app roll for you. The resulting choices travel with your dossier.
-3. Calculate starting funds and choose equipment. The catalog covers a selection from the core book. For other items, enter the table-approved price, Humanity Cost and notes yourself. Core book page numbers in the interface refer to printed pages of the English v2.01 edition.
-4. Upload a portrait, or copy the generated prompt into ChatGPT and bring the resulting image back. If you want ChatGPT to use a reference photo, attach it to the chat yourself. The app makes no external generator requests.
-5. Review the sheet and save it to **My characters**. Drafts save as you work. Reopen any dossier to edit it. There is no application-imposed character count limit. Available storage depends on the device and browser.
+## At the table
 
-**Export dossier** saves a ZIP containing a UTF-8 `character.csv` and an optional `portrait.jpg`, `portrait.png` or `portrait.webp`. The CSV includes a format version and the relative portrait filename. Nested fields keep their structured values. **Import ZIP** validates the package and creates a new local character, including when a previous copy already exists. The size limits are 1 MiB per CSV and 8 MiB per portrait.
+- Open a poster to read the role’s special ability and career skills. Choose a role and continue through the dossier. You can revisit completed sections.
+- Select a cultural origin on the atlas or using its accessible list. The ten outcomes and languages come from page 34 of the English v2.01 core book. Map points are navigation aids for cultural choices. The public-domain Natural Earth land outlines omit political borders.
+- Enter physical dice results or use the on-screen rollers. Shop by category, inspect an item, and track your purchases on the receipt. The built-in catalog covers 130 entries. Record additional items with their agreed price, Humanity Cost, notes and an optional catalog icon.
+- Upload a JPG, PNG or WebP portrait locally. The bilingual prompt uses the character’s appearance, history, skills and equipment. To use a reference photo in ChatGPT, attach it yourself and copy the prompt.
+- Drafts save during editing. Export ZIP from the index or archive to transfer a character. The versioned UTF-8 CSV contains character data and a relative reference to the optional portrait file. Import creates a new copy. The format and IndexedDB library are compatible with Streetfolio v1. The app has no character-count cap. Each package supports a CSV up to 1 MiB and a portrait up to 8 MiB.
+
+## Artwork
+
+The redistributable app bundles credited, artist-drawn [Game-icons](public/art/CREDITS.txt) for every catalog item and role. Its fallback banner is a [1948 photograph by William P. Gottlieb](public/art/PHOTO.txt). All of these assets work offline. The atlas uses land data from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/).
+
+The desktop installation can also display artwork from a local copy of the user's 254-page v2.01 scan. With Python packages `pypdf` and `Pillow` available, run this once:
+
+```sh
+python3 scripts/import-book-art.py "/path/to/your/book.pdf"
+```
+
+The importer verifies the scan before selecting illustrations. It writes the cover, its lettering and color scene, ten role illustrations and three identifiable item illustrations to `local-art/`. The two technical careers draw on their shared Techies chapter. The local launcher displays this art automatically. The local collection is kept out of Git, the web build and the redistributable ZIP. Distribution of RTG art and logos requires the publisher’s written permission under its [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/).
 
 ## Italiano
 
-Nella cartella del progetto, su Mac fai doppio clic su **Start Streetfolio.command**. Su Windows usa `py -3 serve.py --open`, su Linux o macOS `python3 serve.py --open`. Serve Python 3. Con **IT** puoi cambiare lingua durante la creazione, conservando i dati inseriti e i tiri.
+Nella copia pronta sul Desktop fai doppio clic su **Start Streetfolio.command**. Per una copia clonata da GitHub, esegui prima `npm ci` e `npm run build`. Puoi cambiare lingua con **EN / IT** in qualsiasi fase.
 
-Il creatore guida dal ruolo al riepilogo. Puoi registrare i dadi fisici o tirarli nell’app, caricare un ritratto e copiare il prompt per ChatGPT. Per usare una foto come riferimento in ChatGPT, allegala tu alla chat. Le bozze e le schede restano nel profilo del browser. Da **I miei personaggi** puoi riaprire, esportare, importare o eliminare un dossier. Conserva uno ZIP prima di cancellare i dati del browser o cambiare dispositivo.
+Apri un manifesto per scegliere il ruolo. Il verbale raccoglie i segni particolari, l’atlante permette di scegliere le origini e il mercato mostra un’illustrazione per ogni articolo. Nel laboratorio fotografico puoi caricare una foto e copiare il prompt personalizzato. Il dossier finale riunisce conti, dotazione e storia. I personaggi restano nel browser. Esporta uno ZIP per trasferirli o prima di cancellare i dati locali. I vecchi ZIP conservano dati e ritratto.
 
-## Development
+Le tavole del manuale sono predisposte nella copia locale sul Desktop. Nell’app distribuibile si usano i simboli accreditati e la fotografia d’archivio. Per abilitare le tavole su un altro computer, esegui l’importatore sopra con la medesima scansione. Tutte le immagini dell’interfaccia provengono dal manuale o da fonti d’autore.
 
-The frontend is static HTML, CSS and JavaScript modules. The Python standard-library server binds only to the loopback interface. Fonts and illustrations are bundled locally. Data is stored in IndexedDB. Run the tests with Node.js 22+ using `npm test` or `node --test test/*.test.mjs`.
+## Code and credits
 
-## Credits and licensing
+The React + Vite frontend is organized by feature in [src/features](src/features). React owns form state and rendering. The rules, character model, ZIP codec and IndexedDB persistence are independent JavaScript modules. The loopback server uses the Python standard library.
 
-The [MIT license](LICENSE) covers the original application code. The bundled Barlow and Barlow Condensed fonts carry their SIL Open Font Licenses in [assets/fonts](assets/fonts). The city illustration and role portraits were generated for this project. Cyberpunk 2020 and the game material belong to their respective owners. Use of the game material is governed by the [R. Talsorian Games Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/).
+The [MIT license](LICENSE) covers the original application code. The bundled Barlow fonts carry their SIL Open Font Licenses in [public/fonts](public/fonts). Third-party artwork retains the licenses listed with its attribution.
 
 Streetfolio is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
