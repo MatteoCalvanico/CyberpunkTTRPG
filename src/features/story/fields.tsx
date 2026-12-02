@@ -1,3 +1,4 @@
+import { HintButton } from '../../components/ControlHint.tsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import type { Lang, Translate } from '../../model/types.ts';
 import type { TableKey } from '../../model/story-types.ts';
@@ -75,8 +76,8 @@ export function Action({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { id: string }) {
   return (
-    <button type="button" id={'story-btn-' + id} className="story-action" {...props}>
+    <HintButton type="button" id={'story-btn-' + id} className="story-action" {...props}>
       {children}
-    </button>
+    </HintButton>
   );
 }

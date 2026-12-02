@@ -203,6 +203,12 @@ type Change =
   | { kind: 'correctSkill'; key: string; gained: number; cap: number; balance: number };
 
 export function applyAdvancement(c: Character, change: Change): Result {
+  return evaluateAdvancement(c, change, false);
+}
+export function advancementFailure(c: Character, change: Change) {
+  return evaluateAdvancement(c, change, true).error;
+}
+function evaluateAdvancement(c: Character, change: Change, preview: boolean): Result {
   const state = advancementFor(c);
   if (change.kind === 'reserve' || change.kind === 'correctGeneral') {
     const next = change.kind === 'reserve' ? state.general + change.amount : change.balance;
@@ -270,6 +276,7 @@ export function applyAdvancement(c: Character, change: Change): Result {
   for (const cap of Object.keys(track.credit))
     if (track.credit[cap] === 0) delete track.credit[cap];
   if (!integer(availableFor(track, 0))) return { error: 'amount' };
+  if (preview) return { state };
   const tracks = { ...state.tracks };
   if (track.gained || Object.keys(track.credit).length) tracks[key] = track;
   else delete tracks[key];

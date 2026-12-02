@@ -1,3 +1,4 @@
+import { advancementBlock } from '../src/play/advance-controls.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDossier } from '../src/model/character.ts';
@@ -182,4 +183,50 @@ test('Referee corrections, prerequisites and legacy empty drafts are validated a
   c = apply(c, { kind: 'correctGeneral', balance: 41 });
   const restored = validateImportedCharacter(await unpackCharacter(await packCharacter(c)));
   assert.deepEqual(restored.advancement, c.advancement);
+});
+
+test('action explanations predict the actual award, increase and correction result', () => {
+  const en = (a: string) => a,
+    it = (_: string, b: string) => b;
+  let c = solo();
+  const reserve: Change = { kind: 'reserve', amount: 3 };
+  assert.equal(advancementBlock(c, reserve, en), undefined);
+  assert.match(advancementBlock(c, reserve, it, true) ?? '', /salvataggio/);
+  c = apply(c, reserve);
+  assert.match(
+    advancementBlock(c, { kind: 'award', key: 'dance', source: 'general', amount: 4 }, it) ?? '',
+    /3 PI/,
+  );
+  assert.match(advancementBlock(c, { kind: 'raise', key: 'pharma' }, en) ?? '', /Chemistry \+4/);
+  assert.match(advancementBlock(c, { kind: 'raise', key: 'special' }, en) ?? '', /40 more/);
+  assert.match(
+    advancementBlock(c, { kind: 'award', key: 'special', source: 'study', amount: 1 }, en) ?? '',
+    /\+2/,
+  );
+  assert.match(
+    advancementBlock(
+      c,
+      { kind: 'award', key: 'special', source: 'teacher', teacherRank: 5, teaching: 1, amount: 1 },
+      en,
+    ) ?? '',
+    /\+3/,
+  );
+  assert.match(
+    advancementBlock(
+      c,
+      { kind: 'correctSkill', key: 'special', gained: 7, cap: 10, balance: 0 },
+      it,
+    ) ?? '',
+    /0 a 6/,
+  );
+  assert.equal(
+    advancementBlock(
+      c,
+      { kind: 'correctSkill', key: 'special', gained: 0, cap: 10, balance: 0 },
+      it,
+    ),
+    undefined,
+  );
+  assert.equal(c.advancement?.general, 3);
+  assert.deepEqual(c.advancement?.tracks, {});
 });

@@ -530,5 +530,6 @@ export {
   validEvent,
   completeEvent,
   completeProfile,
+  trouble,
   eventSummary,
 };

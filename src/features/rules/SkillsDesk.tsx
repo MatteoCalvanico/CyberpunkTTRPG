@@ -1,3 +1,5 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { RulesProps } from './RulesStep.tsx';
 import type { BuilderProps, Character } from '../../model/types.ts';
 import type { Ranks } from '../../model/rule-types.ts';
@@ -32,8 +34,22 @@ function Specialties({ c, lang, t, update }: Pick<BuilderProps, 'c' | 'lang' | '
               }
             >
               {techniques.map((key) => (
-                <option key={key} value={key} disabled={key !== id && c.techChoices.includes(key)}>
+                <option
+                  key={key}
+                  value={key}
+                  {...unavailable(
+                    key !== id &&
+                      c.techChoices.includes(key) &&
+                      t(
+                        'Already selected in another specialty slot.',
+                        'Già selezionata in un altro spazio specialità.',
+                      ),
+                  )}
+                >
                   {skillLabel(key, c, lang)}
+                  {key !== id &&
+                    c.techChoices.includes(key) &&
+                    t(' · already selected', ' · già selezionata')}
                 </option>
               ))}
             </select>
@@ -111,9 +127,20 @@ function Career({
       reference="pp. 43–44"
       className="rules-career"
       action={
-        <button className="button secondary" type="button" onClick={suggest}>
+        <HintButton
+          className="button secondary"
+          type="button"
+          {...unavailable(
+            activeIds.length !== 10 &&
+              t(
+                'Select ten distinct career skills first.',
+                'Prima scegli dieci abilità di carriera distinte.',
+              ),
+          )}
+          onClick={suggest}
+        >
           {t('Suggest ranks', 'Suggerisci livelli')}
-        </button>
+        </HintButton>
       }
     >
       <div className="rules-role-band">
@@ -147,6 +174,15 @@ function Career({
                 label={label}
                 value={rank}
                 min={id === 'special' ? 1 : 0}
+                max={Math.min(10, rank + Math.max(0, 40 - spent))}
+                maxReason={
+                  rank < 10 && spent >= 40
+                    ? t(
+                        'All 40 career points are assigned. Reduce another career rank first.',
+                        'Tutti i 40 punti di carriera sono assegnati. Riduci prima un altro grado di carriera.',
+                      )
+                    : undefined
+                }
                 onChange={(n) => setRanks({ [id]: n })}
                 t={t}
               />
@@ -169,25 +205,35 @@ function Pickup({
 }: RulesProps & { activeIds: string[]; spent: number; budget: number }) {
   const [selected, setSelected] = useState(''),
     [specialty, setSpecialty] = useState('');
-  const [error, setError] = useState('');
   const ids = Object.keys(skills).filter((id) => !activeIds.includes(id));
   ids.sort((a, b) => skillLabel(a, c, lang).localeCompare(skillLabel(b, c, lang), lang));
   const chosen = ids.includes(selected) ? selected : ids[0];
   const needsSpecialty = ['language', 'expert', 'martial'].includes(chosen);
   const picked = Object.keys(c.pickup || {});
+  const id = needsSpecialty ? chosen + ':' + specialty.trim() : chosen;
+  const full = !budget
+    ? t(
+        'Set INT and REF to determine pickup points.',
+        'Imposta INT e REF per determinare i punti personali.',
+      )
+    : t(
+        'All pickup points are assigned. Reduce or remove another pickup skill first.',
+        'Tutti i punti personali sono assegnati. Riduci o rimuovi prima un’altra abilità personale.',
+      );
+  const addReason =
+    needsSpecialty && !specialty.trim()
+      ? t('Enter the specialty for this skill.', 'Indica la specializzazione di questa abilità.')
+      : activeIds.includes(id) || Object.hasOwn(c.pickup, id)
+        ? t(
+            'Already assigned. Edit its rank in the list.',
+            'Già assegnata. Modifica il grado nella lista.',
+          )
+        : spent >= budget
+          ? full
+          : undefined;
   function add(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const id = needsSpecialty ? chosen + ':' + specialty.trim() : chosen;
-    if (activeIds.includes(id) || Object.hasOwn(c.pickup, id)) {
-      setError(
-        t(
-          'Already assigned. Edit its rank in the list.',
-          'Già assegnata. Modifica il livello nella lista.',
-        ),
-      );
-      return;
-    }
-    setError('');
+    if (addReason) return;
     setSpecialty('');
     update({ pickup: { ...c.pickup, [id]: 1 } });
   }
@@ -213,7 +259,6 @@ function Pickup({
             onChange={(e) => {
               setSelected(e.target.value);
               setSpecialty('');
-              setError('');
             }}
           >
             {ids.map((id) => (
@@ -235,10 +280,9 @@ function Pickup({
             />
           </label>
         )}
-        <button type="submit" className="button secondary">
+        <HintButton type="submit" className="button secondary" {...unavailable(addReason)}>
           {t('Add skill', 'Aggiungi abilità')}
-        </button>
-        {error && <span role="alert">{error}</span>}
+        </HintButton>
       </form>
       {picked.length > 0 && (
         <ul className="rules-ranks">
@@ -259,6 +303,21 @@ function Pickup({
                   <Stepper
                     label={label}
                     value={c.pickup[id]}
+                    max={
+                      activeIds.includes(id)
+                        ? (c.pickup[id] ?? 0)
+                        : Math.min(10, (c.pickup[id] ?? 0) + Math.max(0, budget - spent))
+                    }
+                    maxReason={
+                      activeIds.includes(id)
+                        ? t(
+                            'This is now a career skill. Assign its rank in Career or remove this pickup entry.',
+                            'Ora è un’abilità di carriera. Assegna il grado in Carriera o rimuovi questa voce personale.',
+                          )
+                        : spent >= budget && (c.pickup[id] ?? 0) < 10
+                          ? full
+                          : undefined
+                    }
                     onChange={(n) => update({ pickup: { ...c.pickup, [id]: n } })}
                     t={t}
                   />

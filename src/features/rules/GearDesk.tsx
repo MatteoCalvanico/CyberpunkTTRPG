@@ -1,3 +1,5 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { RulesProps } from './RulesStep.tsx';
 import { useRef, useState } from 'react';
 import { amt, finances, itemTitle, langIndex } from '../../rules.ts';
@@ -106,15 +108,21 @@ export function GearDesk(props: RulesProps) {
         <button ref={fundsTab} aria-pressed={view === 'funds'} type="button" onClick={openFunds}>
           {t('Funds', 'Fondi')}
         </button>
-        <button
+        <HintButton
           ref={marketTab}
-          disabled={!ready}
+          {...unavailable(
+            !ready &&
+              t(
+                'Record both starting D6 rolls under Funds to open the market.',
+                'Registra entrambi i D6 iniziali in Fondi per aprire il mercato.',
+              ),
+          )}
           aria-pressed={view === 'market'}
           type="button"
           onClick={openMarket}
         >
           {t('Catalog & loadout', 'Catalogo e dotazione')}
-        </button>
+        </HintButton>
       </div>
       {view === 'funds' ? (
         <>
@@ -128,9 +136,20 @@ export function GearDesk(props: RulesProps) {
                 )}
               </p>
             )}
-            <button type="button" className="button primary" disabled={!ready} onClick={openMarket}>
+            <HintButton
+              type="button"
+              className="button primary"
+              {...unavailable(
+                !ready &&
+                  t(
+                    'Record both starting D6 rolls under Funds to open the market.',
+                    'Registra entrambi i D6 iniziali in Fondi per aprire il mercato.',
+                  ),
+              )}
+              onClick={openMarket}
+            >
               {t('Open the market', 'Apri il mercato')} →
-            </button>
+            </HintButton>
           </div>
         </>
       ) : (

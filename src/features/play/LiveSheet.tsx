@@ -13,6 +13,12 @@ import {
 } from '../../play/session.ts';
 import { LiveNumber, woundName, type SessionControls } from './LiveControls.tsx';
 import LiveInventory from './LiveInventory.tsx';
+import {
+  HintButton,
+  HintInput,
+  HintTextarea,
+  ReadOnlyReason,
+} from '../../components/ControlHint.tsx';
 import './live-sheet.css';
 
 interface Props {
@@ -61,7 +67,7 @@ function VitalSigns({ s, save, t, readOnly, values }: SessionControls & { values
               {Array.from({ length: 4 }, (_, i) => {
                 const n = 4 * band + i + 1;
                 return (
-                  <button
+                  <HintButton
                     type="button"
                     key={n}
                     className={n <= s.wounds ? 'marked' : ''}
@@ -71,7 +77,7 @@ function VitalSigns({ s, save, t, readOnly, values }: SessionControls & { values
                     onClick={() => wounds(s.wounds === n ? n - 1 : n)}
                   >
                     {n}
-                  </button>
+                  </HintButton>
                 );
               })}
             </div>
@@ -83,18 +89,45 @@ function VitalSigns({ s, save, t, readOnly, values }: SessionControls & { values
           const target = wound[kind];
           const name =
             kind === 'stun' ? t('Stun/shock save', 'TS stordimento') : t('Death save', 'TS morte');
+          const reason = s.dead
+            ? t('This character is marked deceased.', 'Il personaggio è segnato come deceduto.')
+            : kind === 'death' && s.stabilized
+              ? t(
+                  'No death save is required while stabilized.',
+                  'Il personaggio è stabilizzato: il tiro salvezza contro la morte non è richiesto.',
+                )
+              : target === null
+                ? kind === 'death' && wound.mortal === null
+                  ? t(
+                      'A death save starts at Mortal 0.',
+                      'Il tiro contro la morte si effettua da Mortale 0.',
+                    )
+                  : s.wounds === 0
+                    ? t(
+                        'Record damage before rolling a stun save.',
+                        'Segna i danni prima di tirare per lo stordimento.',
+                      )
+                    : t(
+                        'This wound state exceeds the save table.',
+                        'Questo stato supera la scala dei tiri salvezza del manuale.',
+                      )
+                : undefined;
           return (
             <div key={kind}>
               <span>{name}</span>
               <b>{target === null ? '—' : '1D10 ≤ ' + target}</b>
-              {!readOnly && target !== null && (
-                <button
+              {!readOnly && (
+                <HintButton
                   type="button"
-                  disabled={s.dead || (kind === 'death' && s.stabilized)}
-                  onClick={() => save(applySave(s, kind, die(10), target))}
+                  disabled={Boolean(reason)}
+                  data-disabled-reason={reason}
+                  aria-label={name + ' · 1D10'}
+                  onClick={() => {
+                    if (target !== null && !reason) save(applySave(s, kind, die(10), target));
+                  }}
                 >
                   {t('Roll', 'Tira')} 1D10
-                </button>
+                </HintButton>
               )}
             </div>
           );
@@ -112,7 +145,7 @@ function VitalSigns({ s, save, t, readOnly, values }: SessionControls & { values
       )}
       <div className="live-flags">
         <label>
-          <input
+          <HintInput
             type="checkbox"
             checked={s.stunned}
             disabled={readOnly}
@@ -121,16 +154,24 @@ function VitalSigns({ s, save, t, readOnly, values }: SessionControls & { values
           {t('Stunned', 'Stordito')}
         </label>
         <label>
-          <input
+          <HintInput
             type="checkbox"
             checked={s.stabilized}
             disabled={readOnly || wound.mortal === null}
+            data-disabled-reason={
+              !readOnly && wound.mortal === null
+                ? t(
+                    'Only a mortally wounded character can be stabilized.',
+                    'La stabilizzazione si applica dalle ferite di grado Mortale.',
+                  )
+                : undefined
+            }
             onChange={(e) => save({ ...s, stabilized: e.target.checked })}
           />
           {t('Stabilized', 'Stabilizzato')}
         </label>
         <label>
-          <input
+          <HintInput
             type="checkbox"
             checked={s.dead}
             disabled={readOnly}
@@ -166,7 +207,7 @@ function SessionJournal({ s, save, t, readOnly }: SessionControls) {
         ).map(([field, label, type]) => (
           <label key={field}>
             {label}
-            <input
+            <HintInput
               type={type}
               readOnly={readOnly}
               value={s[field]}
@@ -177,7 +218,7 @@ function SessionJournal({ s, save, t, readOnly }: SessionControls) {
       </div>
       <label>
         {t('Session notes', 'Appunti di sessione')}
-        <textarea
+        <HintTextarea
           aria-label={t('Session notes', 'Appunti di sessione')}
           rows={7}
           readOnly={readOnly}
@@ -187,7 +228,7 @@ function SessionJournal({ s, save, t, readOnly }: SessionControls) {
       </label>
       <label>
         {t('Contacts, allies and enemies', 'Contatti, alleati e nemici')}
-        <textarea
+        <HintTextarea
           aria-label={t('Contacts, allies and enemies', 'Contatti, alleati e nemici')}
           rows={3}
           readOnly={readOnly}
@@ -209,7 +250,7 @@ function SessionJournal({ s, save, t, readOnly }: SessionControls) {
         </label>
         <label>
           {t('Known for', 'Noto per')}
-          <input
+          <HintInput
             value={s.reputationNote}
             readOnly={readOnly}
             onChange={(e) => save({ ...s, reputationNote: e.target.value })}
@@ -237,163 +278,197 @@ export default function LiveSheet({ c, lang, t, art, update, onAdvance, readOnly
   const controls = { s, save, t, lang, readOnly };
   const remaining = t('Luck available', 'Fortuna disponibile');
   return (
-    <div className="live-sheet">
-      <nav
-        className="live-nav"
-        aria-label={t('Session sheet sections', 'Sezioni della scheda di sessione')}
-      >
-        {(
-          [
-            ['status', t('Condition & stats', 'Condizione e attributi')],
-            ['inventory', t('Gear & funds', 'Inventario e fondi')],
-            ['journal', t('Journal', 'Diario')],
-          ] as const
-        ).map(([key, title]) => (
-          <button type="button" key={key} aria-pressed={view === key} onClick={() => setView(key)}>
-            {title}
-          </button>
-        ))}
-      </nav>
-      {view === 'status' && (
-        <>
-          <VitalSigns {...controls} values={values} />
-          <section className="live-panel">
-            <header>
-              <h3>{t('Luck & humanity', 'Fortuna e umanità')}</h3>
-              <small>pp. 26, 73–75</small>
-            </header>
-            <div className="live-vitals">
-              <div>
-                <span>{remaining}</span>
-                <strong>
-                  {values.luck} / {s.baseline.LUCK}
-                </strong>
-                <label>
-                  {t('Luck spent', 'Fortuna spesa')}
-                  <LiveNumber
-                    title={t('Luck spent', 'Fortuna spesa')}
-                    value={s.luckSpent}
-                    min={0}
-                    max={s.baseline.LUCK}
-                    set={(n) => save({ ...s, luckSpent: n })}
-                    readOnly={readOnly}
-                  />
-                </label>
-                {!readOnly && (
-                  <div className="live-actions">
-                    <button
-                      type="button"
-                      disabled={!values.luck}
-                      onClick={() => save({ ...s, luckSpent: s.luckSpent + 1 })}
-                    >
-                      {t('Spend 1 Luck', 'Spendi 1 Fortuna')}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!s.luckSpent}
-                      onClick={() => save({ ...s, luckSpent: 0 })}
-                    >
-                      {t('Restore at session end', 'Ripristina a fine sessione')}
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div>
-                <label>
-                  {t('Current humanity', 'Umanità corrente')}
-                  <LiveNumber
-                    title={t('Current humanity', 'Umanità corrente')}
-                    value={s.humanity}
-                    step={0.1}
-                    readOnly={readOnly}
-                    set={(n) => save({ ...s, humanity: n })}
-                  />
-                </label>
-                <span>
-                  {t('Effective empathy', 'Empatia effettiva')} <b>{values.stats.EMP}</b>
-                </span>
-                {values.stats.EMP <= 0 && (
-                  <p className="live-help">
-                    {t(
-                      'At zero Empathy, the referee takes control of the character (p. 73).',
-                      'A Empatia zero, il personaggio passa al master (p. 73).',
-                    )}
-                  </p>
-                )}
-              </div>
-            </div>
-          </section>
-          <section className="live-panel">
-            <header>
-              <h3>{t('Current attributes', 'Attributi correnti')}</h3>
-              <small>pp. 25–29, 103</small>
-            </header>
-            <p className="live-help">
-              {t(
-                'Edit the base for play. The effective value includes implants, armor and wound penalties.',
-                'Modifica la base in partita. Il valore effettivo include impianti, armatura e penalità da ferite.',
-              )}
-            </p>
-            <div className="live-attributes">
-              {statIds.map((id) => (
-                <div key={id}>
+    <ReadOnlyReason.Provider
+      value={
+        readOnly
+          ? t(
+              'Restore this character to the roster to edit the sheet.',
+              'Ripristina il personaggio nel roster per modificare la scheda.',
+            )
+          : undefined
+      }
+    >
+      <div className="live-sheet">
+        <nav
+          className="live-nav"
+          aria-label={t('Session sheet sections', 'Sezioni della scheda di sessione')}
+        >
+          {(
+            [
+              ['status', t('Condition & stats', 'Condizione e attributi')],
+              ['inventory', t('Gear & funds', 'Inventario e fondi')],
+              ['journal', t('Journal', 'Diario')],
+            ] as const
+          ).map(([key, title]) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={view === key}
+              onClick={() => setView(key)}
+            >
+              {title}
+            </button>
+          ))}
+        </nav>
+        {view === 'status' && (
+          <>
+            <VitalSigns {...controls} values={values} />
+            <section className="live-panel">
+              <header>
+                <h3>{t('Luck & humanity', 'Fortuna e umanità')}</h3>
+                <small>pp. 26, 73–75</small>
+              </header>
+              <div className="live-vitals">
+                <div>
+                  <span>{remaining}</span>
+                  <strong>
+                    {values.luck} / {s.baseline.LUCK}
+                  </strong>
                   <label>
-                    <b>{id}</b>
-                    <span>{t(...stats[id])}</span>
+                    {t('Luck spent', 'Fortuna spesa')}
                     <LiveNumber
-                      title={t('Play base', 'Base in partita') + ' ' + id}
-                      value={s.baseline[id]}
-                      min={1}
-                      max={999}
+                      title={t('Luck spent', 'Fortuna spesa')}
+                      value={s.luckSpent}
+                      min={0}
+                      max={s.baseline.LUCK}
+                      set={(n) => save({ ...s, luckSpent: n })}
                       readOnly={readOnly}
-                      set={(n) => save(setBaseStat(s, id, n))}
+                    />
+                  </label>
+                  {!readOnly && (
+                    <div className="live-actions">
+                      <HintButton
+                        type="button"
+                        disabled={!values.luck}
+                        data-disabled-reason={
+                          !values.luck
+                            ? t(
+                                'All available Luck has been spent.',
+                                'Hai già speso tutta la Fortuna disponibile.',
+                              )
+                            : undefined
+                        }
+                        onClick={() => save({ ...s, luckSpent: s.luckSpent + 1 })}
+                      >
+                        {t('Spend 1 Luck', 'Spendi 1 Fortuna')}
+                      </HintButton>
+                      <HintButton
+                        type="button"
+                        disabled={!s.luckSpent}
+                        data-disabled-reason={
+                          !s.luckSpent
+                            ? t('Luck is already at its maximum.', 'La Fortuna è già al massimo.')
+                            : undefined
+                        }
+                        onClick={() => save({ ...s, luckSpent: 0 })}
+                      >
+                        {t('Restore at session end', 'Ripristina a fine sessione')}
+                      </HintButton>
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <label>
+                    {t('Current humanity', 'Umanità corrente')}
+                    <LiveNumber
+                      title={t('Current humanity', 'Umanità corrente')}
+                      value={s.humanity}
+                      step={0.1}
+                      readOnly={readOnly}
+                      set={(n) => save({ ...s, humanity: n })}
                     />
                   </label>
                   <span>
-                    {t('Effective', 'Effettivo')} <strong>{values.stats[id]}</strong>
+                    {t('Effective empathy', 'Empatia effettiva')} <b>{values.stats.EMP}</b>
                   </span>
+                  {values.stats.EMP <= 0 && (
+                    <p className="live-help">
+                      {t(
+                        'At zero Empathy, the referee takes control of the character (p. 73).',
+                        'A Empatia zero, il personaggio passa al master (p. 73).',
+                      )}
+                    </p>
+                  )}
                 </div>
-              ))}
-            </div>
-            <dl className="live-derived">
-              {[
-                [
-                  t('Initiative', 'Iniziativa'),
-                  '1D10 + ' +
-                    values.initiative +
-                    (values.hasSandevistan ? ' (+3 ' + t('while active', 'se attivo') + ')' : ''),
-                ],
-                [t('Run', 'Corsa'), values.run + ' m'],
-                [t('Leap', 'Salto'), values.leap + ' m'],
-                [t('Carry', 'Trasporto'), values.carry + ' kg'],
-                [t('Lift', 'Sollevamento'), values.lift + ' kg'],
-                ['BTM', values.btm],
-                ['EV', values.ev],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            {onAdvance && !readOnly && (
-              <button type="button" onClick={onAdvance}>
-                {t('Open skill advancement', 'Apri avanzamento abilità')}
-              </button>
-            )}
-          </section>
-        </>
-      )}
-      {view === 'inventory' && (
-        <LiveInventory {...controls} art={art} sp={values.sp} excessLayers={values.excessLayers} />
-      )}
-      {view === 'journal' && <SessionJournal {...controls} />}
-      {readOnly && (
-        <p className="live-help">
-          {t('Archived session sheet', 'Scheda di sessione archiviata')} · {t('Balance', 'Saldo')}{' '}
-          {amt(s.cash, lang)} eb
-        </p>
-      )}
-    </div>
+              </div>
+            </section>
+            <section className="live-panel">
+              <header>
+                <h3>{t('Current attributes', 'Attributi correnti')}</h3>
+                <small>pp. 25–29, 103</small>
+              </header>
+              <p className="live-help">
+                {t(
+                  'Edit the base for play. The effective value includes implants, armor and wound penalties.',
+                  'Modifica la base in partita. Il valore effettivo include impianti, armatura e penalità da ferite.',
+                )}
+              </p>
+              <div className="live-attributes">
+                {statIds.map((id) => (
+                  <div key={id}>
+                    <label>
+                      <b>{id}</b>
+                      <span>{t(...stats[id])}</span>
+                      <LiveNumber
+                        title={t('Play base', 'Base in partita') + ' ' + id}
+                        value={s.baseline[id]}
+                        min={1}
+                        max={999}
+                        readOnly={readOnly}
+                        set={(n) => save(setBaseStat(s, id, n))}
+                      />
+                    </label>
+                    <span>
+                      {t('Effective', 'Effettivo')} <strong>{values.stats[id]}</strong>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <dl className="live-derived">
+                {[
+                  [
+                    t('Initiative', 'Iniziativa'),
+                    '1D10 + ' +
+                      values.initiative +
+                      (values.hasSandevistan ? ' (+3 ' + t('while active', 'se attivo') + ')' : ''),
+                  ],
+                  [t('Run', 'Corsa'), values.run + ' m'],
+                  [t('Leap', 'Salto'), values.leap + ' m'],
+                  [t('Carry', 'Trasporto'), values.carry + ' kg'],
+                  [t('Lift', 'Sollevamento'), values.lift + ' kg'],
+                  ['BTM', values.btm],
+                  ['EV', values.ev],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {onAdvance && !readOnly && (
+                <button type="button" onClick={onAdvance}>
+                  {t('Open skill advancement', 'Apri avanzamento abilità')}
+                </button>
+              )}
+            </section>
+          </>
+        )}
+        {view === 'inventory' && (
+          <LiveInventory
+            {...controls}
+            art={art}
+            sp={values.sp}
+            excessLayers={values.excessLayers}
+          />
+        )}
+        {view === 'journal' && <SessionJournal {...controls} />}
+        {readOnly && (
+          <p className="live-help">
+            {t('Archived session sheet', 'Scheda di sessione archiviata')} · {t('Balance', 'Saldo')}{' '}
+            {amt(s.cash, lang)} eb
+          </p>
+        )}
+      </div>
+    </ReadOnlyReason.Provider>
   );
 }

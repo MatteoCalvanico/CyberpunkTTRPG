@@ -1,8 +1,18 @@
+import { HintButton, HintInput } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { RulesProps } from './RulesStep.tsx';
 import type { InventoryItem } from '../../model/rule-types.ts';
 import { useState } from 'react';
 import { locations, market } from '../../market.ts';
-import { amt, derived, itemNote, itemTitle, langIndex, removePurchase } from '../../rules.ts';
+import {
+  amt,
+  derived,
+  itemNote,
+  itemTitle,
+  langIndex,
+  removePurchase,
+  wearBlock,
+} from '../../rules.ts';
 import { itemIcon } from '../../art/itemIcons.ts';
 import { Metrics, Section } from './Controls.tsx';
 import { MarketItem } from './MarketItem.tsx';
@@ -26,6 +36,8 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }: RulesProps) 
     if (entry?.mu && item.deck) used.set(item.deck, (used.get(item.deck) || 0) + entry.mu);
     if (entry?.areas && item.worn) worn.push(index);
   });
+  let maxRoom = 0;
+  for (const [id, deck] of decks) maxRoom = Math.max(maxRoom, deck.capacity - (used.get(id) ?? 0));
   const armorOrder = new Map(worn.map((index, pos) => [index, pos]));
   function patch(uid: string, fields: Partial<InventoryItem>) {
     update({ inventory: items.map((item) => (item.uid === uid ? { ...item, ...fields } : item)) });
@@ -103,8 +115,9 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }: RulesProps) 
                   {entry?.areas && (
                     <div className="loadout-options">
                       <label>
-                        <input
+                        <HintInput
                           type="checkbox"
+                          {...unavailable(!item.worn && wearBlock(d.armor.byArea, entry, lang))}
                           checked={!!item.worn}
                           onChange={(e) => patch(item.uid, { worn: e.target.checked })}
                         />
@@ -112,22 +125,28 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }: RulesProps) 
                       </label>
                       {item.worn && worn.length > 1 && (
                         <>
-                          <button
+                          <HintButton
                             type="button"
-                            disabled={armorOrder.get(index) === 0}
+                            {...unavailable(
+                              armorOrder.get(index) === 0 &&
+                                t('This is the innermost layer.', 'È già lo strato più interno.'),
+                            )}
                             onClick={() => moveLayer(index, -1)}
                             aria-label={t('Move inward', 'Sposta verso l’interno') + ' ' + name}
                           >
                             ↑
-                          </button>
-                          <button
+                          </HintButton>
+                          <HintButton
                             type="button"
-                            disabled={armorOrder.get(index) === worn.length - 1}
+                            {...unavailable(
+                              armorOrder.get(index) === worn.length - 1 &&
+                                t('This is the outermost layer.', 'È già lo strato più esterno.'),
+                            )}
                             onClick={() => moveLayer(index, 1)}
                             aria-label={t('Move outward', 'Sposta verso l’esterno') + ' ' + name}
                           >
                             ↓
-                          </button>
+                          </HintButton>
                         </>
                       )}
                     </div>
@@ -144,23 +163,48 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }: RulesProps) 
                           }}
                         >
                           <option value="">{t('Offline storage', 'Archivio offline')}</option>
-                          {[...decks.entries()].map(([id, deck]) => (
-                            <option value={id} key={id}>
-                              {deck.label}
-                            </option>
-                          ))}
+                          {[...decks.entries()].map(([id, deck]) => {
+                            const room = deck.capacity - (used.get(id) ?? 0);
+                            const reason =
+                              item.deck !== id &&
+                              room < (entry.mu ?? 0) &&
+                              t(
+                                `Needs ${entry.mu} MU. ${Math.max(0, room)} MU free.`,
+                                `Occorrono ${entry.mu} MU. Disponibili ${Math.max(0, room)} MU.`,
+                              );
+                            return (
+                              <option value={id} key={id} {...unavailable(reason)}>
+                                {deck.label}
+                                {reason ? ' · ' + reason : ''}
+                              </option>
+                            );
+                          })}
                         </select>
                       </label>
                     ) : (
-                      <button
+                      <HintButton
                         className="rules-link"
                         type="button"
+                        {...unavailable(
+                          !item.deck &&
+                            (decks.size === 0
+                              ? t(
+                                  'Acquire a cyberdeck to store this program on it.',
+                                  'Acquista un cyberdeck per installarvi il programma.',
+                                )
+                              : maxRoom < entry.mu
+                                ? t(
+                                    `No owned deck has ${entry.mu} MU free.`,
+                                    `Nessun deck posseduto ha ${entry.mu} MU libere.`,
+                                  )
+                                : undefined),
+                        )}
                         onClick={() => setAssign(item.uid)}
                       >
                         {decks.get(item.deck ?? '')?.label ||
                           t('Offline storage', 'Archivio offline')}{' '}
                         · {t('Change', 'Cambia')}
-                      </button>
+                      </HintButton>
                     ))}
                 </div>
                 <button

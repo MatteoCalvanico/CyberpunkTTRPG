@@ -35,7 +35,7 @@ Lascia aperto il programma di avvio durante la partita. Per ritrovare i tuoi per
 ## Porta il personaggio al tavolo
 
 - **Roster** raccoglie i personaggi pronti, con la campagna e il grado della capacità speciale. Apri un personaggio per giocare. In **Bozze** trovi i personaggi incompleti con la fase di creazione da riprendere.
-- **Gioca** apre la scheda di sessione. Segna ferite, spese, Fortuna o munizioni mentre giochi. Nel diario puoi annotare il nome della campagna e quello che succede al tavolo. Il dossier originale rimane consultabile.
+- **Gioca** apre la scheda di sessione. Segna ferite, spese, Fortuna o munizioni mentre giochi. Nel diario puoi annotare il nome della campagna e quello che succede al tavolo. Per aggiungere dotazioni, apri il catalogo filtrabile e controlla il saldo previsto al prezzo concordato. La sezione **Dossier** si apre sui valori correnti e permette di consultare anche la scheda originale.
 - **Avanzamento** registra i Punti Miglioramento (PI) per abilità. Per esempio, portare Osservare da +4 a +5 costa 40 PI. Se l’arbitro concede punti da distribuire più avanti, accantonali nella riserva generale. Alla prossima apertura della scheda scegli **Assegna i PI in riserva**, seleziona l’abilità e conferma l’aumento quando raggiungi il costo indicato (manuale base, pp. 53–54).
 - **Archivio** raccoglie i personaggi ritirati. Puoi consultarne il dossier o ripristinare un personaggio nel roster per tornare a giocarlo.
 

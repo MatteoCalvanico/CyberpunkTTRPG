@@ -1,3 +1,4 @@
+import { HintTextarea } from '../../components/ControlHint.tsx';
 import type { ChangeEvent } from 'react';
 import type { StoryScreenProps } from '../../model/story-types.ts';
 import { useEffect, useRef, useState } from 'react';
@@ -158,7 +159,17 @@ export function Portrait({
             </p>
           )}
           <Field label={t('Prompt for ChatGPT', 'Prompt per ChatGPT')} id="story-prompt">
-            <textarea id="story-prompt" ref={promptRef} value={prompt} rows={10} readOnly />
+            <HintTextarea
+              id="story-prompt"
+              ref={promptRef}
+              value={prompt}
+              rows={10}
+              readOnly
+              data-disabled-reason={t(
+                'The prompt is generated from the dossier. Edit the dossier to update it.',
+                'Il prompt è generato dal dossier. Modifica i dati del dossier per aggiornarlo.',
+              )}
+            />
           </Field>
           <Action id="copy" onClick={copy}>
             {t('Copy prompt', 'Copia prompt')}

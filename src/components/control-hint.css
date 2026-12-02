@@ -1,0 +1,54 @@
+.hint-anchor {
+  display: inline-grid;
+  vertical-align: middle;
+  min-width: 0;
+  max-width: 100%;
+}
+.hint-disabled {
+  cursor: help;
+}
+.hint-disabled > :disabled {
+  pointer-events: none;
+}
+.hint-disabled > button:disabled:not([aria-pressed='true']) {
+  background: var(--surface-raised);
+  color: var(--muted);
+  border-color: var(--rule);
+  opacity: 1;
+}
+.hint-anchor:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.hint-anchor :is(input, textarea)[readonly] {
+  border-style: dashed;
+  color: var(--muted);
+  cursor: help;
+}
+.hint-anchor > [hidden] {
+  display: none;
+}
+.index .hint-anchor {
+  width: 100%;
+}
+.control-hint {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  width: max-content;
+  max-width: min(32ch, calc(100vw - 12px));
+  padding: 0.5rem 0.75rem;
+  font:
+    normal 0.875rem/1.35 Barlow,
+    Arial,
+    sans-serif;
+  text-transform: none;
+  text-align: left;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 3px 12px #0008;
+}

@@ -1,3 +1,5 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { FormEvent, ReactNode } from 'react';
 import type { Character, Lang, Translate } from '../../model/types.ts';
 import type {
@@ -29,6 +31,7 @@ import {
   story,
   normalizeLifeNav,
   completeProfile,
+  trouble,
   completeEvent,
   familyKeys,
   siblingsCount,
@@ -97,7 +100,17 @@ function ProfileChapter({
         page={'p. ' + { style: 34, family: 35, drive: 36 }[section]}
         title={local(sections.find((row) => row[0] === section)?.slice(1), lang)}
         action={
-          <Action id="fill-section" onClick={() => updateStory(completeProfile(s, section))}>
+          <Action
+            id="fill-section"
+            {...unavailable(
+              !trouble(s, section) &&
+                t(
+                  'All choices in this section have been recorded.',
+                  'Hai già registrato tutte le scelte di questa sezione.',
+                ),
+            )}
+            onClick={() => updateStory(completeProfile(s, section))}
+          >
             {t('Roll missing choices', 'Tira le scelte mancanti')}
           </Action>
         }
@@ -244,6 +257,7 @@ function Training({
 
 function YearJump({ year, age, t, onYear }: YearProps & { age: number }) {
   const [draft, setDraft] = useState(String(year));
+  const valid = Number.isSafeInteger(Number(draft)) && Number(draft) >= 17 && Number(draft) <= age;
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const n = Number(draft);
@@ -261,9 +275,16 @@ function YearJump({ year, age, t, onYear }: YearProps & { age: number }) {
         required
         onChange={(e) => setDraft(e.target.value)}
       />
-      <button type="submit" className="story-action">
+      <HintButton
+        type="submit"
+        className="story-action"
+        {...unavailable(
+          !valid &&
+            t(`Enter a whole age from 17 to ${age}.`, `Inserisci un’età intera da 17 a ${age}.`),
+        )}
+      >
         {t('Go', 'Vai')}
-      </button>
+      </HintButton>
     </form>
   );
 }
@@ -288,7 +309,13 @@ function TimelineStrip({
         <Action
           id="prev-year"
           aria-label={t('Previous year', 'Anno precedente')}
-          disabled={year <= 17}
+          {...unavailable(
+            year <= 17 &&
+              t(
+                'The first life event is at age 17.',
+                'Il primo evento di vita si registra a 17 anni.',
+              ),
+          )}
           onClick={() => onYear(year - 1)}
         >
           ‹
@@ -314,7 +341,10 @@ function TimelineStrip({
         <Action
           id="next-year"
           aria-label={t('Next year', 'Anno seguente')}
-          disabled={year >= age}
+          {...unavailable(
+            year >= age &&
+              t('This is the character’s current age.', 'Questa è l’età attuale del personaggio.'),
+          )}
           onClick={() => onYear(year + 1)}
         >
           ›
@@ -386,7 +416,17 @@ function EventsChapter({ c, lang, t, year, onYear, updateStory }: ChapterProps &
                 {completed} / {count} {t('years recorded', 'anni registrati')}
               </small>
             </div>
-            <Action id="fill-year" onClick={() => patch(completeEvent(e))}>
+            <Action
+              id="fill-year"
+              {...unavailable(
+                validEvent(e) &&
+                  t(
+                    'All choices for this year have been recorded.',
+                    'Hai già registrato tutte le scelte di questo anno.',
+                  ),
+              )}
+              onClick={() => patch(completeEvent(e))}
+            >
               {t('Roll this year’s missing choices', 'Tira le scelte mancanti dell’anno')}
             </Action>
           </div>

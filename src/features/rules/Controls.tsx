@@ -1,3 +1,5 @@
+import { HintButton, HintInput } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { Translate } from '../../model/types.ts';
 import React, { useId, useState } from 'react';
 
@@ -79,6 +81,7 @@ interface NumberProps {
   max?: number;
   label: string;
   step?: number;
+  locked?: string;
   id?: string;
 }
 export function NumberBox({
@@ -88,15 +91,18 @@ export function NumberBox({
   max,
   label,
   step = 1,
+  locked,
   id,
   ...props
 }: NumberProps) {
   // Retain intermediate text like “1” while entering 10 into a minimum-2 field.
   const [editing, setEditing] = useState<string | null>(null);
   return (
-    <input
+    <HintInput
       {...props}
       id={id}
+      readOnly={!!locked}
+      data-disabled-reason={locked || undefined}
       type="number"
       step={step}
       min={min}
@@ -107,7 +113,8 @@ export function NumberBox({
       onFocus={(e) => setEditing(e.target.value)}
       onChange={(e) => {
         setEditing(e.target.value);
-        onChange(e.target.value !== '' && e.target.validity.valid ? e.target.valueAsNumber : null);
+        if (e.target.value === '') onChange(null);
+        else if (e.target.validity.valid) onChange(e.target.valueAsNumber);
       }}
       onBlur={() => setEditing(null)}
     />
@@ -119,29 +126,40 @@ export function Stepper({
   value,
   min = 0,
   max = 10,
+  maxReason,
   onChange,
   t,
-}: NumberProps & { t: Translate }) {
+}: NumberProps & { t: Translate; maxReason?: string }) {
   const n = value ?? 0;
+  const lower = t(`The minimum for ${label} is ${min}.`, `Il minimo per ${label} è ${min}.`);
+  const upper =
+    maxReason ?? t(`The maximum for ${label} is ${max}.`, `Il massimo per ${label} è ${max}.`);
   return (
     <div className="rules-stepper">
-      <button
+      <HintButton
         type="button"
-        disabled={n <= min}
+        {...unavailable(n <= min && lower)}
         aria-label={t('Decrease', 'Riduci') + ' ' + label}
         onClick={() => onChange(Math.max(min, n - 1))}
       >
         −
-      </button>
-      <NumberBox label={label} value={value} min={min} max={max} onChange={onChange} />
-      <button
+      </HintButton>
+      <NumberBox
+        label={label}
+        value={value}
+        min={min}
+        max={max}
+        locked={max < min || (max === min && n === min) ? upper : undefined}
+        onChange={onChange}
+      />
+      <HintButton
         type="button"
-        disabled={n >= max}
+        {...unavailable((n >= max || max < min) && upper)}
         aria-label={t('Increase', 'Aumenta') + ' ' + label}
         onClick={() => onChange(Math.max(min, Math.min(max, n + 1)))}
       >
         +
-      </button>
+      </HintButton>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { HintButton, HintSelect } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { BuilderProps, Translate } from '../../model/types.ts';
 import type { RulesProps } from './RulesStep.tsx';
 import type { StatId, StatMethod } from '../../model/rule-types.ts';
@@ -26,20 +28,18 @@ function ManualDice({
   onAssign: BuilderProps['update'];
 }) {
   const [text, setText] = useState(dice.join(' '));
-  const [error, setError] = useState(false);
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const results = text
+  const assigned = assignFastDice(
+    text
       .trim()
       .split(/[\s,;]+/)
-      .map(Number);
-    const assigned = assignFastDice(results);
-    if (!assigned) {
-      setError(true);
-      return;
-    }
-    setError(false);
-    onAssign(assigned);
+      .map(Number),
+  );
+  const reason =
+    !assigned &&
+    t('Enter nine whole results from 3 to 10.', 'Inserisci nove risultati interi da 3 a 10.');
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (assigned) onAssign(assigned);
   }
   return (
     <details className="rules-disclosure">
@@ -53,14 +53,9 @@ function ManualDice({
             onChange={(e) => setText(e.target.value)}
           />
         </label>
-        <button className="button secondary" type="submit">
+        <HintButton className="button secondary" type="submit" {...unavailable(reason)}>
           {t('Apply results', 'Applica risultati')}
-        </button>
-        {error && (
-          <span role="alert">
-            {t('Enter nine results from 3 to 10.', 'Inserisci nove risultati da 3 a 10.')}
-          </span>
-        )}
+        </HintButton>
       </form>
     </details>
   );
@@ -178,14 +173,20 @@ export function StatsDesk({ c, lang, t, update, notice }: RulesProps) {
         reference="pp. 26–29"
         action={
           !fast && (
-            <button
+            <HintButton
               type="button"
               className="button secondary"
               onClick={spread}
-              disabled={!((budget ?? 0) >= 18 && (budget ?? 0) <= 90)}
+              {...unavailable(
+                !((budget ?? 0) >= 18 && (budget ?? 0) <= 90) &&
+                  t(
+                    'Set a budget of 18–90 points to give all nine attributes at least 2.',
+                    'Imposta da 18 a 90 punti per assegnare almeno 2 a tutte le nove caratteristiche.',
+                  ),
+              )}
             >
               {t('Distribute evenly', 'Distribuisci equamente')}
-            </button>
+            </HintButton>
           )
         }
       >
@@ -194,6 +195,7 @@ export function StatsDesk({ c, lang, t, update, notice }: RulesProps) {
           {statIds.map((id) => {
             const score = c.stats[id],
               label = stats[id][l];
+            const limit = Math.min(10, (score ?? 0) + Math.max(0, (budget ?? 0) - spent));
             return (
               <article className="rules-channel" key={id}>
                 <div className="rules-channel-cap">
@@ -204,11 +206,17 @@ export function StatsDesk({ c, lang, t, update, notice }: RulesProps) {
                 {fast ? (
                   <label className="rules-swap">
                     <b>{score ?? '—'}</b>
-                    <select
+                    <HintSelect
                       aria-label={t('Swap', 'Scambia') + ' ' + id}
                       value=""
                       onChange={(e) => swap(id, e.target.value)}
-                      disabled={c.statDice.length !== 9}
+                      {...unavailable(
+                        c.statDice.length !== 9 &&
+                          t(
+                            'Roll or enter all nine results before swapping attributes.',
+                            'Tira o inserisci tutti i nove risultati per scambiare le caratteristiche.',
+                          ),
+                      )}
                     >
                       <option value="">{t('Swap with…', 'Scambia con…')}</option>
                       {statIds
@@ -218,13 +226,27 @@ export function StatsDesk({ c, lang, t, update, notice }: RulesProps) {
                             {other} · {c.stats[other]}
                           </option>
                         ))}
-                    </select>
+                    </HintSelect>
                   </label>
                 ) : (
                   <Stepper
                     label={label}
                     value={score}
                     min={2}
+                    max={limit}
+                    maxReason={
+                      limit < 10
+                        ? budget == null
+                          ? t(
+                              'Roll or enter the attribute budget first.',
+                              'Prima tira i dadi o inserisci il totale delle caratteristiche.',
+                            )
+                          : t(
+                              'There are too few unspent attribute points. Reduce another attribute or revise the budget.',
+                              'I punti caratteristica liberi sono insufficienti. Riduci un’altra caratteristica o rivedi il totale.',
+                            )
+                        : undefined
+                    }
                     onChange={(n) => update({ stats: { ...c.stats, [id]: n } })}
                     t={t}
                   />

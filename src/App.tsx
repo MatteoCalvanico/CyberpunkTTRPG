@@ -1,7 +1,7 @@
 import type { Character, Lang, StepId, Translate } from './model/types.ts';
 import type { LifeNav } from './model/story-types.ts';
 import { collectionOf, readPage, hashFor, type Page, type Collection } from './model/library.ts';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   steps,
   stepIndex,
@@ -17,6 +17,8 @@ import useObjectUrl from './hooks/useObjectUrl.ts';
 import useArtwork, { BookReferences } from './art/useArtwork.ts';
 import { WorkspaceHeader, Sidebar, SectionHeading } from './components/Workspace.tsx';
 import Credits from './components/Credits.tsx';
+import { HintButton } from './components/ControlHint.tsx';
+import { unavailable } from './components/unavailable.ts';
 import RoleWall from './features/roles/RoleWall.tsx';
 const CharacterArchive = lazy(() => import('./features/archive/CharacterArchive.tsx'));
 const PlayDesk = lazy(() => import('./features/play/PlayDesk.tsx'));
@@ -103,15 +105,32 @@ export default function App() {
       window.scrollTo(0, 0);
     });
   }
-  async function next() {
-    if (!c) return;
+  const forward = useMemo(() => {
+    if (!c || view !== 'builder') return {};
     if (c.step === 'review') {
       const problem = firstIssue(c, lang);
-      if (problem) {
-        move(problem.step);
-        setErrors(problem.issues);
-        return;
-      }
+      return { reason: problem?.issues[0], problem };
+    }
+    if (c.step === 'life') {
+      const life = advanceLife(c, lang, lifeNav);
+      const pointsElsewhere =
+        life.nav.section !== lifeNav.section || life.nav.year !== lifeNav.year;
+      return { life, reason: pointsElsewhere ? undefined : life.issues[0] };
+    }
+    return { reason: stepIssues(c.step, c, lang)[0] };
+  }, [c, view, lang, lifeNav]);
+  const nextBlock =
+    c?.step === 'review' && store.hasConflict(c.id)
+      ? t(
+          'Reload the saved dossier before adding it to the roster.',
+          'Ricarica il dossier salvato prima di aggiungerlo al roster.',
+        )
+      : c?.finished
+        ? t('Saving the finished character.', 'Salvataggio del personaggio completato in corso.')
+        : forward.reason;
+  async function next() {
+    if (!c || nextBlock) return;
+    if (c.step === 'review') {
       const token = Symbol();
       pendingFinish.current = token;
       if ((await update({ finished: true })) && pendingFinish.current === token) {
@@ -120,17 +139,9 @@ export default function App() {
       }
       return;
     }
-    if (c.step === 'life') {
-      const progress = advanceLife(c, lang, lifeNav);
-      setLifeNav(progress.nav);
-      if (!progress.done) {
-        setErrors(progress.issues);
-        return;
-      }
-    }
-    const issues = stepIssues(c.step, c, lang);
-    if (issues.length) {
-      setErrors(issues);
+    if (forward.life && !forward.life.done) {
+      setLifeNav(forward.life.nav);
+      setErrors(forward.life.issues);
       return;
     }
     move(steps[stepIndex(c.step) + 1].id);
@@ -317,11 +328,29 @@ export default function App() {
                     : t('No role selected', 'Nessun ruolo selezionato')}
                 </span>
               )}
-              <button className="button primary" data-next onClick={next}>
+              {forward.problem && (
+                <button
+                  className="button secondary"
+                  onClick={() => {
+                    if (!forward.problem) return;
+                    move(forward.problem.step);
+                    setErrors(forward.problem.issues);
+                  }}
+                >
+                  {t('Complete', 'Completa')} ·{' '}
+                  {steps[stepIndex(forward.problem.step)].name[lang === 'it' ? 1 : 0]}
+                </button>
+              )}
+              <HintButton
+                className="button primary"
+                data-next
+                onClick={next}
+                {...unavailable(nextBlock)}
+              >
                 {c.step === 'review'
                   ? t('Add to roster', 'Aggiungi al roster')
                   : t('Continue', 'Continua')}
-              </button>
+              </HintButton>
             </div>
           </main>
         </div>

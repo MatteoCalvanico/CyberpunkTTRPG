@@ -1,3 +1,6 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { advancementBlock } from '../../play/advance-controls.ts';
+import { unavailable } from '../../components/unavailable.ts';
 import { useRef, useState, type FormEvent } from 'react';
 import { skills } from '../../rules-data.ts';
 import { skillLabel, skillTotals } from '../../rules.ts';
@@ -88,11 +91,13 @@ function Register({ rows, t }: { rows: Row[]; t: Translate }) {
   );
 }
 function Reserve({
+  c,
   general,
   t,
   send,
   busy,
 }: {
+  c: Character;
   general: number;
   t: Translate;
   send: Send;
@@ -100,6 +105,11 @@ function Reserve({
 }) {
   const [amount, setAmount] = useState('1'),
     [mode, setMode] = useState('grant');
+  const action: Action =
+    mode === 'grant'
+      ? { kind: 'reserve', amount: numeric(amount) }
+      : { kind: 'correctGeneral', balance: numeric(amount) };
+  const reason = advancementBlock(c, action, t, busy);
   return (
     <details className="adv-disclosure">
       <summary>
@@ -116,11 +126,7 @@ function Reserve({
         className="adv-form"
         onSubmit={(e) => {
           e.preventDefault();
-          void send(
-            mode === 'grant'
-              ? { kind: 'reserve', amount: numeric(amount) }
-              : { kind: 'correctGeneral', balance: numeric(amount) },
-          );
+          if (!reason) void send(action);
         }}
       >
         <label>
@@ -149,9 +155,9 @@ function Reserve({
             onChange={(e) => setAmount(e.target.value)}
           />
         </label>
-        <button className="button secondary" disabled={busy}>
+        <HintButton className="button secondary" {...unavailable(reason)}>
           {t('Record', 'Registra')}
-        </button>
+        </HintButton>
       </form>
     </details>
   );
@@ -201,12 +207,6 @@ function Training({
   const adjustRank = rankDraft ?? String(track?.gained ?? 0),
     adjustCredit = creditDraft ?? String(track?.credit[adjustCap] ?? 0);
   const price = override ? numeric(manualCost) : standardCost;
-  const canRaise =
-    level < maximumRank &&
-    price !== null &&
-    Number.isSafeInteger(price) &&
-    price > 0 &&
-    saved >= price;
   const target = level + 1,
     creditLimit =
       source === 'teacher'
@@ -214,16 +214,32 @@ function Training({
         : source === 'study'
           ? 2
           : 10;
+  const awardAction: Action = {
+    kind: 'award',
+    key: k,
+    source,
+    amount: numeric(amount),
+    teacherRank: numeric(subject),
+    teaching: numeric(teaching),
+  };
+  const raiseAction: Action = {
+    kind: 'raise',
+    key: k,
+    ...(override ? { refereeCost: numeric(manualCost) } : {}),
+  };
+  const correctAction: Action = {
+    kind: 'correctSkill',
+    key: k,
+    gained: numeric(adjustRank),
+    cap: numeric(adjustCap),
+    balance: numeric(adjustCredit),
+  };
+  const awardReason = advancementBlock(c, awardAction, t, busy);
+  const raiseReason = advancementBlock(c, raiseAction, t, busy);
+  const correctReason = advancementBlock(c, correctAction, t, busy);
   function award(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    void send({
-      kind: 'award',
-      key: k,
-      source,
-      amount: numeric(amount),
-      teacherRank: numeric(subject),
-      teaching: numeric(teaching),
-    });
+    if (!awardReason) void send(awardAction);
   }
   return (
     <section className="adv-desk">
@@ -275,8 +291,20 @@ function Training({
               {t('Source of points', 'Fonte dei punti')}
               <select value={source} onChange={(e) => setSource(e.target.value as AwardSource)}>
                 {(['experience', 'study', 'teacher', 'general'] as const).map((s) => (
-                  <option key={s} value={s}>
+                  <option
+                    key={s}
+                    value={s}
+                    {...unavailable(
+                      s === 'study' && level >= 2
+                        ? t('Study teaches through +2.', 'Lo studio permette di raggiungere +2.')
+                        : s === 'general' && !advancementFor(c).general
+                          ? t('The general reserve is empty.', 'La riserva generale è vuota.')
+                          : undefined,
+                    )}
+                  >
                     {sourceLabel(s, t)}
+                    {s === 'study' && level >= 2 && t(' · maximum +2', ' · massimo +2')}
+                    {s === 'general' && !advancementFor(c).general && t(' · empty', ' · vuota')}
                   </option>
                 ))}
               </select>
@@ -320,18 +348,11 @@ function Training({
                 </label>
               </>
             )}
-            <button
-              className="button secondary"
-              disabled={
-                busy ||
-                (source === 'study' && level >= 2) ||
-                (source === 'general' && advancementFor(c).general === 0)
-              }
-            >
+            <HintButton className="button secondary" {...unavailable(awardReason)}>
               {source === 'general'
                 ? t('Allocate points', 'Assegna punti')
                 : t('Record points', 'Registra punti')}
-            </button>
+            </HintButton>
           </form>
           <p>
             {source === 'experience'
@@ -356,20 +377,14 @@ function Training({
                     advancementFor(c).general}
           </p>
           <div className="adv-spend">
-            <button
+            <HintButton
               type="button"
               className="button primary"
-              disabled={!canRaise || busy}
-              onClick={() =>
-                void send({
-                  kind: 'raise',
-                  key: k,
-                  ...(override ? { refereeCost: numeric(manualCost) } : {}),
-                })
-              }
+              {...unavailable(raiseReason)}
+              onClick={() => void send(raiseAction)}
             >
               {t('Raise to', 'Passa a')} +{target}
-            </button>
+            </HintButton>
             {(level > 0 || k.startsWith('language:')) && (
               <label className="adv-toggle">
                 <input
@@ -432,13 +447,7 @@ function Training({
           className="adv-form"
           onSubmit={(e) => {
             e.preventDefault();
-            void send({
-              kind: 'correctSkill',
-              key: k,
-              gained: numeric(adjustRank),
-              cap: numeric(adjustCap),
-              balance: numeric(adjustCredit),
-            });
+            if (!correctReason) void send(correctAction);
           }}
         >
           <label>
@@ -480,9 +489,9 @@ function Training({
               onChange={(e) => setAdjustCredit(e.target.value)}
             />
           </label>
-          <button className="button secondary" disabled={busy}>
+          <HintButton className="button secondary" {...unavailable(correctReason)}>
             {t('Apply correction', 'Applica correzione')}
-          </button>
+          </HintButton>
         </form>
       </details>
     </section>
@@ -664,7 +673,7 @@ export default function Advancement({ c, lang, t, update, readOnly = false }: Pr
       </div>
       {!retired && (
         <>
-          <Reserve general={state.general} {...{ t, send, busy }} />
+          <Reserve c={c} general={state.general} {...{ t, send, busy }} />
           <Desk {...{ c, t, lang, rows, send, busy }} />
           <p className="adv-status" role="status">
             {feedback}

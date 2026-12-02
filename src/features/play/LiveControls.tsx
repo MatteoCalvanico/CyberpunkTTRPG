@@ -1,3 +1,4 @@
+import { HintInput } from '../../components/ControlHint.tsx';
 import { useState } from 'react';
 import type { Lang, Translate } from '../../model/types.ts';
 import type { SessionState } from '../../play/session.ts';
@@ -30,7 +31,7 @@ export function LiveNumber({
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   return (
-    <input
+    <HintInput
       type="number"
       aria-label={title}
       inputMode={min !== undefined && min >= 0 && step === 1 ? 'numeric' : 'decimal'}

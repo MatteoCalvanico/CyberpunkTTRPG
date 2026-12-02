@@ -5,15 +5,14 @@ import type { BuilderProps } from '../../model/types.ts';
 import type { Artwork } from '../../art/useArtwork.ts';
 import type { SaveState } from '../../hooks/useDossiers.ts';
 import useObjectUrl from '../../hooks/useObjectUrl.ts';
-import { specialRank, getPlaySkills } from '../../play/advancement.ts';
-import { sessionValues } from '../../play/session.ts';
-import { skillLabel, statIds } from '../../rules.ts';
-import { skills } from '../../rules-data.ts';
+import { specialRank } from '../../play/advancement.ts';
+import { reportSkills } from '../../play/report.ts';
+import SkillTable from './SkillTable.tsx';
 import LiveSheet from './LiveSheet.tsx';
 import './play-desk.css';
 
 const Advancement = lazy(() => import('./Advancement.tsx'));
-const FinalReport = lazy(() => import('../review/FinalReport.tsx'));
+const PlayDossier = lazy(() => import('../review/PlayDossier.tsx'));
 
 type DossierProps = Pick<BuilderProps, 'c' | 't' | 'lang'>;
 interface PlayProps extends DossierProps, Pick<BuilderProps, 'update'> {
@@ -25,62 +24,12 @@ interface PlayProps extends DossierProps, Pick<BuilderProps, 'update'> {
   onRestore: () => void;
 }
 
-function SkillTable({ c, t, lang }: DossierProps) {
-  const values = sessionValues(c).stats;
-  const rows = Object.entries(getPlaySkills(c))
-    .filter(([, rank]) => rank > 0)
-    .map(([id, rank]) => {
-      const attr = skills[id.split(':')[0]]?.stat;
-      const stat = statIds.find((key) => key === attr);
-      return {
-        id,
-        label: skillLabel(id, c, lang),
-        rank,
-        stat,
-        base: stat ? values[stat] + rank : null,
-      };
-    })
-    .sort((a, b) => a.label.localeCompare(b.label, lang));
-  return (
-    <>
-      <p>
-        {t(
-          'Base = current attribute + skill rank, before the die roll and situational modifiers.',
-          'Base = attributo corrente + grado dell’abilità, prima del tiro e dei modificatori di situazione.',
-        )}
-      </p>
-      <table>
-        <thead>
-          <tr>
-            {[t('Skill', 'Abilità'), t('Rank', 'Grado'), t('Stat', 'Attr.'), t('Base', 'Base')].map(
-              (title) => (
-                <th key={title} scope="col">
-                  {title}
-                </th>
-              ),
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id}>
-              <th scope="row">{row.label}</th>
-              <td>{row.rank}</td>
-              <td>{row.stat ?? '—'}</td>
-              <td>{row.base ?? '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  );
-}
 function SkillReference(props: DossierProps) {
   const [open, setOpen] = useState(false);
   return (
     <details className="check-skills" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>{props.t('Skill check reference', 'Prontuario delle prove di abilità')}</summary>
-      {open && <SkillTable {...props} />}
+      {open && <SkillTable rows={reportSkills(props.c, props.lang)} t={props.t} />}
     </details>
   );
 }
@@ -111,7 +60,7 @@ export default function PlayDesk({
   const tabs: [PlayTab, string][] = [
     ['sheet', t('Session sheet', 'Scheda di sessione')],
     ['advance', t('Advancement', 'Avanzamento')],
-    ['dossier', t('Original dossier', 'Dossier originale')],
+    ['dossier', 'Dossier'],
   ];
   return (
     <div className="play-desk">
@@ -187,12 +136,7 @@ export default function PlayDesk({
           </>
         )}
         {tab === 'advance' && <Advancement {...{ c, t, lang, update, readOnly }} />}
-        {tab === 'dossier' && (
-          <section>
-            <h2>{t('Dossier at character creation', 'Dossier alla creazione del personaggio')}</h2>
-            <FinalReport {...{ c, t, lang, art }} portraitUrl={url} />
-          </section>
-        )}
+        {tab === 'dossier' && <PlayDossier key={c.id} {...{ c, t, lang, art }} portraitUrl={url} />}
       </Suspense>
     </div>
   );

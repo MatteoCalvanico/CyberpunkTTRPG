@@ -1,3 +1,5 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { roleFor, steps, stepIndex } from '../../model/character.ts';
 import { collectionOf, type Collection } from '../../model/library.ts';
@@ -212,13 +214,19 @@ export default function CharacterArchive({
               {collection === 'drafts' ? 'Roster' : t('Drafts', 'Bozze')}
             </a>
           )}
-          <button
+          <HintButton
             className="button secondary"
             onClick={() => file.current?.click()}
-            disabled={busy}
+            {...unavailable(
+              busy &&
+                t(
+                  'Wait for the current archive operation to finish.',
+                  'Attendi il completamento dell’operazione in archivio.',
+                ),
+            )}
           >
             {t('Import ZIP', 'Importa ZIP')}
-          </button>
+          </HintButton>
           {collection !== 'archive' && (
             <button className="button primary" onClick={onNew}>
               + {t('New character', 'Nuovo personaggio')}
@@ -240,27 +248,33 @@ export default function CharacterArchive({
           role="group"
           aria-label={t('Dossier pages', 'Pagine dei dossier')}
         >
-          <button
+          <HintButton
             type="button"
             className="button secondary"
-            disabled={activePage === 0}
+            {...unavailable(
+              activePage === 0 &&
+                t('This is the first page of dossiers.', 'Questa è la prima pagina dei dossier.'),
+            )}
             onClick={() => setPage(activePage - 1)}
             aria-label={t('Previous dossiers', 'Dossier precedenti')}
           >
             ←
-          </button>
+          </HintButton>
           <span aria-live="polite">
             {start + 1}–{end} / {matches.length}
           </span>
-          <button
+          <HintButton
             type="button"
             className="button secondary"
-            disabled={activePage === lastPage}
+            {...unavailable(
+              activePage === lastPage &&
+                t('This is the last page of dossiers.', 'Questa è l’ultima pagina dei dossier.'),
+            )}
             onClick={() => setPage(activePage + 1)}
             aria-label={t('Next dossiers', 'Dossier successivi')}
           >
             →
-          </button>
+          </HintButton>
         </div>
       )}
       <div className="archive-list">
@@ -292,9 +306,19 @@ export default function CharacterArchive({
           </p>
           <div className="actions">
             <button onClick={() => setDoomed(null)}>{t('Cancel', 'Annulla')}</button>
-            <button disabled={busy} className="button danger" onClick={confirm}>
+            <HintButton
+              {...unavailable(
+                busy &&
+                  t(
+                    'Wait for the current archive operation to finish.',
+                    'Attendi il completamento dell’operazione in archivio.',
+                  ),
+              )}
+              className="button danger"
+              onClick={confirm}
+            >
               {t('Delete', 'Elimina')}
-            </button>
+            </HintButton>
           </div>
         </Modal>
       )}
