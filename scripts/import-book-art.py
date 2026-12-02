@@ -38,6 +38,15 @@ ITEMS = {
     "binoculars": (71, (737, 692, 974, 861)),
 }
 
+# The full plates stay available to the role dialog. The wall displays the
+# top of each plate, in boxes that are at most 1.4 times taller than wide.
+PREVIEW_WIDTHS = {
+    "roles": [192, 288, 384, 576],
+    "cover": [48, 96, 192, 288],
+    "logo": [180, 360, 540],
+    "hero": [320, 448, 640, 960],
+}
+
 
 def scaled_box(image, box):
     left, top, right, bottom = box
@@ -62,6 +71,17 @@ def save_webp(image, path, bounds):
     from PIL import Image
     image.thumbnail(bounds, Image.Resampling.LANCZOS)
     image.save(path, format="WEBP", quality=89, method=5)
+
+
+def write_previews(image, staging, name, group):
+    from PIL import Image
+    if group == "roles":
+        image = image.crop((0, 0, image.width, min(image.height, round(image.width * 1.4))))
+    for width in PREVIEW_WIDTHS[group]:
+        height = round(image.height * width / image.width)
+        preview = image.resize((width, height), Image.Resampling.LANCZOS)
+        preview.save(staging / f"{Path(name).stem}-{width}w.webp", format="WEBP",
+                     quality=80 if group == "roles" else 84, method=5)
 
 
 def extract_logo(cover):
@@ -119,18 +139,25 @@ def write_references(reader, staging):
 def generate(reader, staging):
     from PIL import Image
     cover = extract(reader, 1)
-    save_webp(extract_logo(cover), staging / "book-logo.webp", (1250, 450))
-    save_webp(cover.crop(scaled_box(cover, (175, 426, 999, 818))),
-              staging / "cover-detail.webp", (1400, 900))
-    save_webp(cover, staging / "cover.webp", (1100, 1500))
+    logo = extract_logo(cover)
+    hero = cover.crop(scaled_box(cover, (175, 426, 999, 818)))
+    for image, name, group, bounds in (
+            (logo, "book-logo.webp", "logo", (1250, 450)),
+            (hero, "cover-detail.webp", "hero", (1400, 900)),
+            (cover, "cover.webp", "cover", (1100, 1500))):
+        write_previews(image, staging, name, group)
+        save_webp(image, staging / name, bounds)
 
     manifest = {
         "cover": "cover.webp", "hero": "cover-detail.webp", "logo": "book-logo.webp",
         "roles": {}, "items": {}, "pages": {}, "itemPages": {},
+        "previewWidths": PREVIEW_WIDTHS,
     }
     for role, (page, box) in ROLES.items():
         name = f"role-{role}.webp"
-        save_webp(extract(reader, page + 3, box), staging / name, (765, 1300))
+        image = extract(reader, page + 3, box)
+        write_previews(image, staging, name, "roles")
+        save_webp(image, staging / name, (765, 1300))
         manifest["roles"][role] = name
         manifest["pages"][role] = page
     for item, (page, box) in ITEMS.items():
@@ -142,7 +169,7 @@ def generate(reader, staging):
         manifest["items"][item] = name
         manifest["itemPages"][item] = page
     manifest["references"] = write_references(reader, staging)
-    (staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (staging / "manifest.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def import_book(book):

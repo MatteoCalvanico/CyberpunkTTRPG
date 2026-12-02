@@ -1,23 +1,28 @@
 {
   "name": "character-dossier",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "python3 serve.py",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "format:check": "prettier --check \"src/**/*.{jsx,css}\" vite.config.js"
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"test/**/*.ts\" vite.config.ts tsconfig.json",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "prettier": "3.10.1",
+    "typescript": "7.0.2",
     "vite": "8.4.1"
   }
 }

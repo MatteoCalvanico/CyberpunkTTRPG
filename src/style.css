@@ -1,13 +1,17 @@
 @font-face {
   font-family: Barlow;
-  src: url('/fonts/Barlow-Regular.ttf') format('truetype');
+  src:
+    url('/fonts/Barlow-Regular.woff2') format('woff2'),
+    url('/fonts/Barlow-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: BarlowCondensed;
-  src: url('/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+  src:
+    url('/fonts/BarlowCondensed-Bold.woff2') format('woff2'),
+    url('/fonts/BarlowCondensed-Bold.ttf') format('truetype');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -145,6 +149,7 @@ textarea {
 .brand-logo {
   display: block;
   width: 100%;
+  height: auto;
   max-width: 178px;
   max-height: 45px;
   object-fit: contain;
@@ -397,6 +402,10 @@ main {
   display: flex;
   align-items: center;
   padding: 22px 24px;
+}
+.wall-heading > picture,
+.poster-art > picture {
+  display: contents;
 }
 .wall-backdrop {
   position: absolute;
