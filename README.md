@@ -1,12 +1,14 @@
-# Character builder for Cyberpunk 2020
+# ![Character dossier for Cyberpunk 2020, edition 2.01](docs/readme/banner-en.svg)
 
-An English and Italian character creator and local archive for the Cyberpunk 2020 tabletop RPG, second edition, version 2.01. The street-terminal interface includes a role poster wall, identification record, statistics console, cultural atlas and Lifepath, skills ledger, illustrated market, forensic photo station and final report.
+**[🇬🇧 English](README.md)** · [🇮🇹 Italiano](README.it.md)
 
-## Run
+Create a character for the **Cyberpunk 2020 tabletop RPG**, from choosing a role to filing a playable dossier. The app guides you through the English second-edition core rules, version 2.01. Switch between English and Italian at any step. Your characters and portraits stay in your browser and are available offline.
 
-**Packaged app or prepared Desktop checkout** — on macOS, double-click **Start.command**. On Linux/macOS, run `python3 serve.py --open`. On Windows use `py -3 serve.py --open`. Running the built app requires only Python 3.9+ and a recent browser.
+## Open the app
 
-**Fresh source checkout** — install Node.js 22.12+ and run the following in the project folder. The first install downloads development dependencies.
+**Prepared Desktop copy or downloaded app package.** On macOS, double-click `Start.command`. You can also run `python3 serve.py --open` on macOS or Linux, or `py -3 serve.py --open` on Windows. The built app needs Python 3.9+ and a recent browser.
+
+**Fresh source checkout.** Install Node.js 22.12+ and Python 3.9+, then run these commands in the project folder. The first install downloads the development dependencies.
 
 ```sh
 npm ci
@@ -14,44 +16,62 @@ npm run build
 python3 serve.py --open
 ```
 
-The stable local address is [127.0.0.1:41730](http://127.0.0.1:41730/). Keep the launcher running during play. Use the same browser profile and address to see your existing library. The app works offline after the build. For development, `npm run dev` starts Vite with hot reload. Its address has a separate browser archive. Run the tests with `npm test`.
+Keep the launcher running during play. Use the same browser profile and local address to reopen your archive. [Open the local app](http://127.0.0.1:41730/).
 
-## At the table
+![](docs/readme/divider.svg)
 
-- Open a poster to read the role’s special ability and career skills. Choose a role and continue through the dossier. You can revisit completed sections.
-- Select a cultural origin on the atlas or using its accessible list. The ten outcomes and languages come from page 34 of the English v2.01 core book. Map points are navigation aids for cultural choices. The public-domain Natural Earth land outlines omit political borders.
-- Enter physical dice results or use the on-screen rollers. Set starting funds, then open the market. Search both languages, choose an illustrated category or filter by price, affordability and ownership. The catalog and editable loadout share one screen. Open an item from either section or the final report for its details and printed source. The built-in catalog covers 130 entries. Record additional items with their agreed price, Humanity Cost, notes and an optional catalog icon.
-- Upload a JPG, PNG or WebP portrait locally. The bilingual prompt uses the character’s appearance, history, skills and equipment. To use a reference photo in ChatGPT, attach it yourself and copy the prompt.
-- Drafts save during editing. Export ZIP from the index or archive to transfer a character. The versioned UTF-8 CSV contains character data and a relative reference to the optional portrait file. Import creates a new copy. The format and IndexedDB library are compatible with earlier versions. The app has no character-count cap. Each package supports a CSV up to 1 MiB and a portrait up to 8 MiB.
+## Build a character
 
-## Catalog sources
+| In the builder | What to do |
+| --- | --- |
+| Role and identity | Open a role poster, read its special ability and career skills, then choose the role. Enter a handle, age and identifying details. |
+| Statistics and Lifepath | Enter physical dice rolls or roll on screen. Choose cultural roots on the atlas or from its keyboard-accessible list. Record family, motivations and yearly events. The ten outcomes and languages follow page 34. Map markers help locate cultural choices. |
+| Skills and starting funds | Allocate career and pickup skill points. Determine starting funds before shopping. You can reopen completed steps to make changes. |
+| Street market | Browse **130 items** and your loadout on one screen. Search in either language, or filter by category, price, affordability and ownership. Open an item from the catalog, loadout or final report. For a custom item, enter its agreed price, Humanity Cost, notes and an optional catalog icon. |
+| Portrait and final report | Upload a JPG, PNG or WebP. The photo station prepares a prompt from the character’s appearance, history, skills and equipment. To use it in ChatGPT, copy the prompt and attach your reference photo manually. Review the final report and file the dossier. |
 
-The catalog identifies each source by its printed page in the English v2.01 core book. For the 121 entries with descriptive text, the public app includes short summaries written in English and Italian. Nine items refer to tables or model sheets. In the prepared local installation, **Read the original entry** opens the corresponding scan from the book, including continuations across pages or columns. Custom items show the notes recorded in the dossier.
+### Save or move a character
 
-## Artwork
+Drafts save as you edit. Choose **Export ZIP** in the dossier index or archive to transfer a character or back it up before clearing browser data. The ZIP holds a versioned UTF-8 CSV and an optional portrait file referenced by its relative name. Importing creates a new copy. Older ZIPs and existing IndexedDB archives remain compatible. The library has no character-count cap. Each package can contain up to 1 MiB of CSV data and an 8 MiB portrait.
 
-The redistributable app bundles credited, artist-drawn [Game-icons](public/art/CREDITS.txt) for every catalog item and role. Its fallback banner is a [1948 photograph by William P. Gottlieb](public/art/PHOTO.txt). All of these assets work offline. The atlas uses land data from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/).
+### Consult a source
 
-The desktop installation can also display artwork from a local copy of the user's 254-page v2.01 scan. With Python packages `pypdf` and `Pillow` available, run this once:
+Each catalog entry cites the printed page in the English core rulebook. The public app includes bilingual summaries for the 121 entries with descriptive prose. The other nine point to tables or model sheets. In a prepared local installation, **Read the original entry** opens the matching scan, including continuations across pages or columns. Custom items show the notes saved with the dossier.
+
+## Add illustrations from your own book
+
+The public app includes credited role and equipment symbols and an archival street photograph. For artwork from your own 254-page English v2.01 scan, install the optional Python packages `pypdf` and `Pillow`, then run the importer once.
 
 ```sh
+python3 -m pip install pypdf Pillow
 python3 scripts/import-book-art.py "/path/to/your/book.pdf"
 ```
 
-The importer verifies the scan before selecting illustrations. It writes the cover, its lettering and color scene, ten role illustrations and three identifiable item illustrations, along with local source images for catalog entries, to `local-art/`. The two technical careers draw on their shared Techies chapter. The local launcher displays this art automatically. The local collection is kept out of Git, the web build and the redistributable ZIP. Distribution of RTG art and logos requires the publisher’s written permission under its [Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/).
+The importer verifies the scan and writes the cover, its lettering and scene, ten role illustrations, three identified equipment illustrations and the catalog source excerpts to `local-art/`. The Techie and Medtechie illustrations come from their shared chapter. The launcher reads the local collection automatically. Re-running the importer adds responsive previews to an older collection. The full illustrations remain available for the role detail view.
 
-## Italiano
+Git, the web build and the redistributable ZIP exclude the private collection. The publisher requires written permission to distribute its artwork and logos. [R. Talsorian Games Homebrew Content Policy](https://rtalsoriangames.com/homebrew-content-policy/).
 
-Nella copia pronta sul Desktop fai doppio clic su **Start.command**. Per una copia clonata da GitHub, esegui prima `npm ci` e `npm run build`. Puoi cambiare lingua con **EN / IT** in qualsiasi fase.
+![](docs/readme/divider.svg)
 
-Apri un manifesto per scegliere il ruolo. Il verbale raccoglie i segni particolari, l’atlante permette di scegliere le origini e il mercato parte dai fondi iniziali. Catalogo e dotazione sono nella stessa schermata. Puoi cercare in entrambe le lingue e filtrare per categoria, prezzo, disponibilità economica e articoli in dotazione. Apri una scheda per leggere la sintesi o consultare la voce nella tua copia inglese del manuale. Nel laboratorio fotografico puoi caricare una foto e copiare il prompt personalizzato. Il dossier finale riunisce conti, dotazione e storia. I personaggi restano nel browser. Esporta uno ZIP per trasferirli o prima di cancellare i dati locali. I vecchi ZIP conservano dati e ritratto.
+## Development
 
-Nella copia sul Desktop, **Leggi la voce originale** apre il ritaglio della scansione inglese. La versione distribuibile include le sintesi bilingui e i riferimenti di pagina. Le tavole del manuale sono predisposte nella copia locale sul Desktop. Nell’app distribuibile si usano i simboli accreditati e la fotografia d’archivio. Per abilitare le tavole su un altro computer, esegui l’importatore sopra con la medesima scansione. Tutte le immagini dell’interfaccia provengono dal manuale o da fonti d’autore.
+The interface uses React, strict TypeScript and Vite. Features live in [src/features](src/features). The rules, character model, ZIP codec and IndexedDB storage are independent TypeScript modules. The loopback server uses the Python standard library.
 
-## Code and credits
+Run `npm run dev` for hot reload. The Vite address has a separate browser archive. From the project root, run the checks and build the distributable app with the following commands.
 
-The React + Vite frontend is organized by feature in [src/features](src/features). React owns form state and rendering. The rules, character model, ZIP codec and IndexedDB persistence are independent JavaScript modules. The loopback server uses the Python standard library.
+```sh
+npm run typecheck
+npm test
+python3 -m unittest discover -s test
+npm run build
+```
 
-The [MIT license](LICENSE) covers the original application code. The bundled Barlow fonts carry their SIL Open Font Licenses in [public/fonts](public/fonts). Third-party artwork retains the licenses listed with its attribution.
+## Credits and licenses
+
+- The original application code is available under the [MIT license](LICENSE).
+- The role and item symbols are artist-drawn works from Game-icons. [Individual authors, sources and licenses](public/art/CREDITS.txt).
+- The public banner uses a 1948 photograph of New York’s 52nd Street by William P. Gottlieb, from the Library of Congress collection. [Photograph credit and source](public/art/PHOTO.txt).
+- The atlas uses public-domain Natural Earth coastlines. It depicts land without political boundaries. [Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/).
+- The bundled Barlow and Barlow Condensed fonts use the SIL Open Font License. [Barlow license](public/fonts/Barlow-LICENSE.txt) · [Barlow Condensed license](public/fonts/BarlowCondensed-LICENSE.txt).
 
 This character builder is unofficial content provided under the Homebrew Content Policy of R. Talsorian Games and is not approved or endorsed by RTG. This content references materials that are the property of R. Talsorian Games and its licensees.
