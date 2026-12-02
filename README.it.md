@@ -1,8 +1,10 @@
-# ![Dossier personaggio per Cyberpunk 2020, edizione 2.01](docs/readme/banner-it.svg)
+![Il logo dell’intestazione a sinistra della scena di copertina della parete dei ruoli](docs/readme/role-wall.webp)
 
 [🇬🇧 English](README.md) · **[🇮🇹 Italiano](README.it.md)**
 
-Crea un personaggio per il **gioco di ruolo da tavolo Cyberpunk 2020**, dalla scelta del ruolo al dossier da portare in partita. L’app ti guida attraverso le regole della seconda edizione del manuale base inglese, versione 2.01. Puoi passare dall’italiano all’inglese in qualsiasi fase. Personaggi e ritratti restano nel browser e sono disponibili offline.
+# Dossier personaggio
+
+Crea un personaggio per il **gioco di ruolo da tavolo Cyberpunk 2020** e usa lo stesso dossier durante la partita. L’app ti guida attraverso le regole della seconda edizione del manuale base inglese, versione 2.01. Puoi passare dall’italiano all’inglese in qualsiasi fase. Personaggi e ritratti restano nel browser e sono disponibili offline.
 
 ## Apri l’app
 
@@ -16,7 +18,7 @@ npm run build
 python3 serve.py --open
 ```
 
-Lascia aperto il programma di avvio durante la partita. Per ritrovare l’archivio usa lo stesso profilo del browser e lo stesso indirizzo locale. [Apri l’app locale](http://127.0.0.1:41730/).
+Lascia aperto il programma di avvio durante la partita. Per ritrovare i tuoi personaggi usa lo stesso profilo del browser e lo stesso indirizzo locale. [Apri l’app locale](http://127.0.0.1:41730/).
 
 ![](docs/readme/divider.svg)
 
@@ -28,11 +30,18 @@ Lascia aperto il programma di avvio durante la partita. Per ritrovare l’archiv
 | Caratteristiche e percorso di vita | Inserisci il risultato dei tuoi dadi o usa quelli a schermo. Scegli le radici culturali sull’atlante o dall’elenco accessibile da tastiera. Ricostruisci famiglia, motivazioni ed eventi di ogni anno. I dieci esiti e le lingue seguono pagina 34. I punti sulla mappa aiutano a trovare le scelte culturali. |
 | Abilità e fondi iniziali | Distribuisci i punti tra abilità di carriera e abilità personali. Determina i fondi prima degli acquisti. Puoi tornare sulle fasi completate e modificarle. |
 | Mercato di strada | Consulta **130 articoli** e la tua dotazione nella stessa schermata. Cerca in entrambe le lingue o filtra per categoria, prezzo, disponibilità economica e articoli in dotazione. Puoi aprire una scheda da catalogo, dotazione e rapporto finale. Per un articolo personalizzato indica prezzo concordato, costo in Umanità, note e un’eventuale icona del catalogo. |
-| Ritratto e rapporto finale | Carica un JPG, PNG o WebP. La postazione fotografica prepara un prompt basato su aspetto, storia, abilità ed equipaggiamento. Per usarlo in ChatGPT, copia il prompt e allega tu l’eventuale foto di riferimento. Controlla il rapporto finale e archivia il dossier. |
+| Ritratto e rapporto finale | Carica un JPG, PNG o WebP. La postazione fotografica prepara un prompt basato su aspetto, storia, abilità ed equipaggiamento. Per usarlo in ChatGPT, copia il prompt e allega tu l’eventuale foto di riferimento. Controlla il rapporto finale e inserisci il personaggio completato nel roster. |
+
+## Porta il personaggio al tavolo
+
+- **Roster** raccoglie i personaggi pronti, con la campagna e il grado della capacità speciale. Apri un personaggio per giocare. In **Bozze** trovi i personaggi incompleti con la fase di creazione da riprendere.
+- **Gioca** apre la scheda di sessione. Segna ferite, spese, Fortuna o munizioni mentre giochi. Nel diario puoi annotare il nome della campagna e quello che succede al tavolo. Il dossier originale rimane consultabile.
+- **Avanzamento** registra i Punti Miglioramento (PI) per abilità. Per esempio, portare Osservare da +4 a +5 costa 40 PI. Se l’arbitro concede punti da distribuire più avanti, accantonali nella riserva generale. Alla prossima apertura della scheda scegli **Assegna i PI in riserva**, seleziona l’abilità e conferma l’aumento quando raggiungi il costo indicato (manuale base, pp. 53–54).
+- **Archivio** raccoglie i personaggi ritirati. Puoi consultarne il dossier o ripristinare un personaggio nel roster per tornare a giocarlo.
 
 ### Salva o trasferisci un personaggio
 
-Le bozze si salvano mentre scrivi. Scegli **Esporta ZIP** nell’indice del dossier o nell’archivio per trasferire il personaggio o conservarne una copia prima di cancellare i dati del browser. Lo ZIP contiene un CSV UTF-8 con la versione del formato e un eventuale ritratto, richiamato nel CSV con un nome relativo. L’importazione crea una nuova copia. Gli ZIP precedenti e gli archivi IndexedDB già presenti rimangono compatibili. Puoi creare quanti personaggi vuoi. Ogni pacchetto può contenere fino a 1 MiB di dati CSV e un ritratto fino a 8 MiB.
+Bozze e schede di sessione si salvano mentre scrivi. Usa l’esportazione ZIP nell’indice del dossier o nell’elenco dei personaggi per trasferire il personaggio o conservarne una copia prima di cancellare i dati del browser. Lo ZIP contiene un CSV UTF-8 con la versione del formato e un eventuale ritratto, richiamato nel CSV con un nome relativo. L’importazione crea una nuova copia. Gli ZIP precedenti e gli archivi IndexedDB già presenti rimangono compatibili. Puoi creare quanti personaggi vuoi. Ogni pacchetto può contenere fino a 1 MiB di dati CSV e un ritratto fino a 8 MiB.
 
 ### Consulta una fonte
 
@@ -69,8 +78,9 @@ npm run build
 ## Crediti e licenze
 
 - Il codice originale dell’app è disponibile con [licenza MIT](LICENSE).
+- Il banner del README affianca il logo del gioco all’illustrazione di copertina di Doug Anderson per il manuale base Cyberpunk 2020 v2.01, pubblicato da R. Talsorian Games. Il progetto ha l’autorizzazione scritta a pubblicare questa composizione nel README.
 - I simboli dei ruoli e degli articoli sono opere disegnate dagli artisti di Game-icons. [Autori, fonti e licenze per ogni immagine](public/art/CREDITS.txt).
-- Il banner dell’app pubblica usa una fotografia della 52ª strada di New York, scattata da William P. Gottlieb nel 1948 e conservata dalla Library of Congress. [Crediti e fonte della fotografia](public/art/PHOTO.txt).
+- La parete dei ruoli dell’app pubblica usa una fotografia della 52ª strada di New York, scattata da William P. Gottlieb nel 1948 e conservata dalla Library of Congress. [Crediti e fonte della fotografia](public/art/PHOTO.txt).
 - L’atlante usa le coste di Natural Earth, dati di pubblico dominio. La mappa mostra le terre emerse senza confini politici. [Condizioni d’uso di Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/).
 - Barlow e Barlow Condensed sono distribuiti con la SIL Open Font License. [Licenza Barlow](public/fonts/Barlow-LICENSE.txt) · [Licenza Barlow Condensed](public/fonts/BarlowCondensed-LICENSE.txt).
 

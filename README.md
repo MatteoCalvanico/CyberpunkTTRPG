@@ -1,8 +1,10 @@
-# ![Character dossier for Cyberpunk 2020, edition 2.01](docs/readme/banner-en.svg)
+![The header logo at the left of the Role Wall cover scene](docs/readme/role-wall.webp)
 
 **[🇬🇧 English](README.md)** · [🇮🇹 Italiano](README.it.md)
 
-Create a character for the **Cyberpunk 2020 tabletop RPG**, from choosing a role to filing a playable dossier. The app guides you through the English second-edition core rules, version 2.01. Switch between English and Italian at any step. Your characters and portraits stay in your browser and are available offline.
+# Character dossier
+
+Create a character for the **Cyberpunk 2020 tabletop RPG** and use the same dossier during play. The app guides you through the English second-edition core rules, version 2.01. Switch between English and Italian at any step. Your characters and portraits stay in your browser and are available offline.
 
 ## Open the app
 
@@ -16,7 +18,7 @@ npm run build
 python3 serve.py --open
 ```
 
-Keep the launcher running during play. Use the same browser profile and local address to reopen your archive. [Open the local app](http://127.0.0.1:41730/).
+Keep the launcher running during play. Use the same browser profile and local address to reopen your characters. [Open the local app](http://127.0.0.1:41730/).
 
 ![](docs/readme/divider.svg)
 
@@ -28,11 +30,18 @@ Keep the launcher running during play. Use the same browser profile and local ad
 | Statistics and Lifepath | Enter physical dice rolls or roll on screen. Choose cultural roots on the atlas or from its keyboard-accessible list. Record family, motivations and yearly events. The ten outcomes and languages follow page 34. Map markers help locate cultural choices. |
 | Skills and starting funds | Allocate career and pickup skill points. Determine starting funds before shopping. You can reopen completed steps to make changes. |
 | Street market | Browse **130 items** and your loadout on one screen. Search in either language, or filter by category, price, affordability and ownership. Open an item from the catalog, loadout or final report. For a custom item, enter its agreed price, Humanity Cost, notes and an optional catalog icon. |
-| Portrait and final report | Upload a JPG, PNG or WebP. The photo station prepares a prompt from the character’s appearance, history, skills and equipment. To use it in ChatGPT, copy the prompt and attach your reference photo manually. Review the final report and file the dossier. |
+| Portrait and final report | Upload a JPG, PNG or WebP. The photo station prepares a prompt from the character’s appearance, history, skills and equipment. To use it in ChatGPT, copy the prompt and attach your reference photo manually. Review the final report and move the completed character to the roster. |
+
+## Bring a character to the table
+
+- **Roster** lists ready-to-play characters with their campaign and special ability rank. Open a character to play. **Drafts** shows unfinished characters and the creation step to resume.
+- **Play** opens the session sheet. Track wounds, expenses, Luck or ammunition as you play. Use the journal for your campaign name and notes from the table. The original dossier is available for reference.
+- **Advancement** records Improvement Points (IP) for individual skills. For example, raising Awareness/Notice from +4 to +5 costs 40 IP. If the referee gives you unassigned points, bank them in the general reserve. The next time you open the sheet, choose **Allocate saved IP**, select a skill, and confirm the increase once you have enough points (core book, pp. 53–54).
+- **Archive** holds retired characters. Open their dossier to consult it, or restore a character to the roster to play again.
 
 ### Save or move a character
 
-Drafts save as you edit. Choose **Export ZIP** in the dossier index or archive to transfer a character or back it up before clearing browser data. The ZIP holds a versioned UTF-8 CSV and an optional portrait file referenced by its relative name. Importing creates a new copy. Older ZIPs and existing IndexedDB archives remain compatible. The library has no character-count cap. Each package can contain up to 1 MiB of CSV data and an 8 MiB portrait.
+Drafts and session sheets save as you edit. Use the ZIP export in the dossier index or character list to transfer a character or back it up before clearing browser data. The ZIP holds a versioned UTF-8 CSV and an optional portrait file referenced by its relative name. Importing creates a new copy. Older ZIPs and existing IndexedDB archives remain compatible. There is no character-count cap. Each package can contain up to 1 MiB of CSV data and an 8 MiB portrait.
 
 ### Consult a source
 
@@ -69,8 +78,9 @@ npm run build
 ## Credits and licenses
 
 - The original application code is available under the [MIT license](LICENSE).
+- The README banner combines the game logo with Doug Anderson’s cover illustration for the Cyberpunk 2020 v2.01 core rulebook, published by R. Talsorian Games. The project has written permission to publish this composition in its README.
 - The role and item symbols are artist-drawn works from Game-icons. [Individual authors, sources and licenses](public/art/CREDITS.txt).
-- The public banner uses a 1948 photograph of New York’s 52nd Street by William P. Gottlieb, from the Library of Congress collection. [Photograph credit and source](public/art/PHOTO.txt).
+- The public app’s Role Wall uses a 1948 photograph of New York’s 52nd Street by William P. Gottlieb, from the Library of Congress collection. [Photograph credit and source](public/art/PHOTO.txt).
 - The atlas uses public-domain Natural Earth coastlines. It depicts land without political boundaries. [Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/).
 - The bundled Barlow and Barlow Condensed fonts use the SIL Open Font License. [Barlow license](public/fonts/Barlow-LICENSE.txt) · [Barlow Condensed license](public/fonts/BarlowCondensed-LICENSE.txt).
 
