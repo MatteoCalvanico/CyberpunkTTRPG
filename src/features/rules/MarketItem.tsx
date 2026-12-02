@@ -14,8 +14,15 @@ type SheetProps = {
   itemArt: (key: string) => string;
   onClose: () => void;
 } & (
-  | { owned?: false; item: CatalogItem; funds: Funds; onBuy: PurchaseProps['onBuy'] }
-  | { owned: true; item: InventoryItem; funds?: never; onBuy?: never }
+  | {
+      owned?: false;
+      preview?: false;
+      item: CatalogItem;
+      funds: Funds;
+      onBuy: PurchaseProps['onBuy'];
+    }
+  | { owned?: false; preview: true; item: CatalogItem; funds?: never; onBuy?: never }
+  | { owned: true; preview?: false; item: InventoryItem; funds?: never; onBuy?: never }
 );
 import { useState } from 'react';
 import { categories, implants, locations, market, surgeryFees } from '../../market.ts';
@@ -109,7 +116,17 @@ function Purchase({ entry, funds, t, lang, onBuy }: PurchaseProps) {
   );
 }
 
-export function MarketItem({ item, owned, lang, t, itemArt, funds, onBuy, onClose }: SheetProps) {
+export function MarketItem({
+  item,
+  owned,
+  preview,
+  lang,
+  t,
+  itemArt,
+  funds,
+  onBuy,
+  onClose,
+}: SheetProps) {
   const entry = market[item.key],
     l = langIndex(lang);
   const name = owned ? itemTitle(item, l) : entry.label[l];
@@ -151,7 +168,7 @@ export function MarketItem({ item, owned, lang, t, itemArt, funds, onBuy, onClos
         </dl>
       )}
       {owned && entry && item.note && <p className="market-manual-note">{item.note}</p>}
-      {!owned && <Purchase {...{ entry, t, lang, funds, onBuy }} />}
+      {!owned && !preview && <Purchase {...{ entry, t, lang, funds, onBuy }} />}
     </Modal>
   );
 }

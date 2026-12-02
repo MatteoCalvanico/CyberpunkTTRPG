@@ -49,8 +49,12 @@ export function firstIssue(c: Character, lang: Lang) {
   }
   return null;
 }
+export function nextTimestamp(previous: string, now = Date.now()) {
+  const old = Date.parse(previous);
+  return new Date(Number.isFinite(old) ? Math.max(now, old + 1) : now).toISOString();
+}
 export function revise(c: Character, fields: Partial<Character>, lang: Lang): Character {
-  const next = { ...c, ...fields, updatedAt: new Date().toISOString() };
+  const next = { ...c, ...fields, updatedAt: nextTimestamp(c.updatedAt) };
   next.lifeEffects = storyEffects(next);
   if (next.finished && !('finished' in fields)) next.finished = !firstIssue(next, lang);
   return next;
@@ -80,6 +84,11 @@ export function archiveError(code: unknown, t: Translate) {
       return t(
         'Local storage is unavailable. Export a ZIP to keep your work.',
         'Archivio locale non disponibile. Esporta uno ZIP per conservare i dati.',
+      );
+    case 'storage_conflict':
+      return t(
+        'Another tab changed or deleted this dossier. Export your local copy or reload the saved dossier.',
+        'Un’altra scheda ha modificato o eliminato questo dossier. Esporta la copia locale o ricarica il dossier salvato.',
       );
     default:
       return t('The operation failed.', 'Operazione non riuscita.');

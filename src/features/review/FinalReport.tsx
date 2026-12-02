@@ -26,7 +26,11 @@ export default function FinalReport({
   art,
   portraitUrl,
   onExport,
-}: BuilderProps & { art: Artwork; portraitUrl: string; onExport: () => void }) {
+}: Pick<BuilderProps, 'c' | 'lang' | 't'> & {
+  art: Artwork;
+  portraitUrl: string;
+  onExport?: () => void;
+}) {
   const role = roleFor(c.role);
   const [detail, setDetail] = useState<InventoryItem | null>(null);
   return (
@@ -70,9 +74,11 @@ export default function FinalReport({
         )}
         <h3>{t('Personal record', 'Fascicolo personale')}</h3>
         <Rows items={storySummary(c, lang)} />
-        <button className="button secondary" onClick={onExport}>
-          {t('Export dossier ZIP', 'Esporta dossier ZIP')}
-        </button>
+        {onExport && (
+          <button className="button secondary" onClick={onExport}>
+            {t('Export dossier ZIP', 'Esporta dossier ZIP')}
+          </button>
+        )}
       </article>
       {detail && (
         <MarketItem

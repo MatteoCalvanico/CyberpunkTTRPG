@@ -1,3 +1,5 @@
+import type { AdvancementState } from '../play/advancement.ts';
+import type { SessionState } from '../play/session.ts';
 import type { RulesState } from './rule-types.ts';
 import type { StoryState } from './story-types.ts';
 
@@ -12,6 +14,9 @@ export interface Character extends RulesState, StoryState {
   step: StepId;
   furthest: number;
   finished: boolean;
+  retiredAt?: string | null;
+  session?: SessionState;
+  advancement?: AdvancementState;
   createdAt: string;
   updatedAt: string;
 }

@@ -1,3 +1,7 @@
+import { isDossierDate } from './archive.ts';
+import { validateSession } from './play/session.ts';
+import { validateAdvancement } from './play/advancement.ts';
+import type { Character } from './model/types.ts';
 import { isRecord as record } from './model/types.ts';
 import type { RulesState } from './model/rule-types.ts';
 import type { StoryState } from './model/story-types.ts';
@@ -198,10 +202,14 @@ function validateStory(c: Record<string, unknown>) {
 // Budget and progression rules are checked separately so incomplete drafts travel too.
 type ImportedFields = Omit<StoryState, 'portrait' | 'handle'> &
   Omit<RulesState, 'sponsor' | 'sponsorTerms'> &
-  Partial<Pick<RulesState, 'sponsor' | 'sponsorTerms'>>;
+  Partial<Pick<RulesState, 'sponsor' | 'sponsorTerms'>> &
+  Pick<Character, 'session' | 'advancement' | 'retiredAt'>;
 
 function checkDossierFields(c: unknown): asserts c is ImportedFields {
   requireShape(record(c));
+  requireShape(c.retiredAt == null || (c.finished && isDossierDate(c.retiredAt)));
+  requireShape(c.session === undefined || validateSession(c.session));
+  requireShape(c.advancement === undefined || validateAdvancement(c.advancement));
   validateRules(c);
   validateStory(c);
 }

@@ -1,6 +1,6 @@
 import type { Character, Lang, StepId, Translate } from './model/types.ts';
 import type { LifeNav } from './model/story-types.ts';
-type View = 'builder' | 'archive';
+import { collectionOf, readPage, hashFor, type Page, type Collection } from './model/library.ts';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   steps,
@@ -12,18 +12,20 @@ import {
 } from './model/character.ts';
 import { advanceLife } from './story.ts';
 import { useDossiers, preference, remember } from './hooks/useDossiers.ts';
+import { isSaveConflict } from './archive.ts';
 import useObjectUrl from './hooks/useObjectUrl.ts';
 import useArtwork, { BookReferences } from './art/useArtwork.ts';
 import { WorkspaceHeader, Sidebar, SectionHeading } from './components/Workspace.tsx';
 import Credits from './components/Credits.tsx';
 import RoleWall from './features/roles/RoleWall.tsx';
-import CharacterArchive from './features/archive/CharacterArchive.tsx';
+const CharacterArchive = lazy(() => import('./features/archive/CharacterArchive.tsx'));
+const PlayDesk = lazy(() => import('./features/play/PlayDesk.tsx'));
 const RulesStep = lazy(() => import('./features/rules/RulesStep.tsx'));
 const StoryStep = lazy(() => import('./features/story/StoryStep.tsx'));
 const FinalReport = lazy(() => import('./features/review/FinalReport.tsx'));
 
 const startNav = (): LifeNav => ({ section: 'style', year: 17 });
-const route = (): View => (location.hash === '#archive' ? 'archive' : 'builder');
+const route = () => readPage(location.hash);
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => (preference('language') === 'it' ? 'it' : 'en'));
   const t: Translate = (en, it) => (lang === 'it' ? it : en);
@@ -31,28 +33,39 @@ export default function App() {
     c = store.active;
   const art = useArtwork();
   const portraitUrl = useObjectUrl(c?.portrait);
-  const [view, setView] = useState(route);
+  const [page, setPage] = useState(route);
+  const view = page.view;
   const [lifeNav, setLifeNav] = useState(startNav);
   const [errors, setErrors] = useState<string[]>([]);
   const [message, setMessage] = useState('');
   const [credits, setCredits] = useState(false);
+  const [reloads, setReloads] = useState(new Map<string, number>());
   const alert = useRef<HTMLDivElement>(null);
   const pendingFinish = useRef<symbol | null>(null);
   useEffect(() => {
     function sync() {
       pendingFinish.current = null;
-      setView(route());
+      setPage(route());
       setErrors([]);
+      requestAnimationFrame(() => {
+        document.getElementById('main')?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      });
     }
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title =
-      (view === 'archive'
-        ? t('Character archive', 'Archivio personaggi')
-        : t('Character builder', 'Creatore di personaggi')) + ' · Cyberpunk 2020';
+    const titles = {
+      builder: t('Character builder', 'Creatore di personaggi'),
+      roster: 'Roster',
+      archive: t('Character archive', 'Archivio personaggi'),
+      drafts: t('Drafts', 'Bozze'),
+      play: t('Play', 'Gioca'),
+      record: t('Archived dossier', 'Dossier archiviato'),
+    };
+    document.title = titles[view] + ' · Cyberpunk 2020';
   }, [lang, view]);
   useEffect(() => {
     if (!message) return;
@@ -68,11 +81,12 @@ export default function App() {
     setErrors([]);
     setMessage('');
   }
-  function go(next: View) {
+  function go(target: Page | 'builder' | Collection) {
+    const next = typeof target === 'string' ? { view: target } : target;
     pendingFinish.current = null;
     setErrors([]);
-    setView(next);
-    if (location.hash !== '#' + next) location.hash = next;
+    setPage(next);
+    if (location.hash !== hashFor(next)) location.hash = hashFor(next);
     window.scrollTo(0, 0);
   }
   function update(fields: Partial<Character>) {
@@ -100,7 +114,10 @@ export default function App() {
       }
       const token = Symbol();
       pendingFinish.current = token;
-      if ((await update({ finished: true })) && pendingFinish.current === token) go('archive');
+      if ((await update({ finished: true })) && pendingFinish.current === token) {
+        store.create();
+        go('roster');
+      }
       return;
     }
     if (c.step === 'life') {
@@ -149,6 +166,71 @@ export default function App() {
     body = <FinalReport {...shared} {...{ art, portraitUrl }} onExport={() => exportRecord(c)} />;
   else body = <RulesStep key={c.id + ':' + c.step} {...shared} itemArt={art.item} />;
   const selected = roleFor(c.role);
+  const collection = page.view === 'drafts' || page.view === 'archive' ? page.view : 'roster';
+  const record = 'id' in page ? store.records.get(page.id) : undefined;
+  const headerView =
+    view === 'builder' ? 'builder' : view === 'archive' || view === 'record' ? 'archive' : 'roster';
+  const loading = <p role="status">{t('Opening section…', 'Apertura della sezione…')}</p>;
+  function openRecord(r: Character) {
+    const kind = collectionOf(r);
+    if (kind === 'drafts') {
+      store.open(r);
+      setLifeNav(startNav());
+      go('builder');
+    } else go({ view: kind === 'archive' ? 'record' : 'play', id: r.id, tab: 'sheet' });
+  }
+  async function moveRecord(r: Character) {
+    const retiring = collectionOf(r) === 'roster';
+    const ok = await store.retire(r.id, retiring);
+    if (ok) {
+      go(retiring ? 'archive' : 'roster');
+      setMessage(
+        retiring
+          ? t('Character retired.', 'Personaggio ritirato.')
+          : t('Returned to roster.', 'Personaggio di nuovo nel roster.'),
+      );
+    } else
+      setMessage(
+        store.hasConflict(r.id)
+          ? archiveError('storage_conflict', t)
+          : t('Could not save this change.', 'Impossibile salvare la modifica.'),
+      );
+    return ok;
+  }
+  async function reloadRecord(id: string) {
+    await perform(async () => {
+      const currentPage = route();
+      const saved = await store.reload(id);
+      setReloads((before) => new Map(before).set(id, (before.get(id) ?? 0) + 1));
+      setErrors([]);
+      setMessage('');
+      if ('id' in currentPage && currentPage.id === id) {
+        if (!saved) go(currentPage.view === 'record' ? 'archive' : 'roster');
+        else if (collectionOf(saved) === 'drafts') openRecord(saved);
+        else
+          go({
+            view: collectionOf(saved) === 'archive' ? 'record' : 'play',
+            id,
+            tab: currentPage.tab,
+          });
+      } else if (currentPage.view === 'builder' && c?.id === id) {
+        if (saved) openRecord(saved);
+        else go('drafts');
+      }
+    });
+  }
+  async function removeRecord(id: string) {
+    try {
+      await store.remove(id);
+      setMessage(t('Dossier deleted.', 'Dossier eliminato.'));
+      return 'deleted' as const;
+    } catch (error) {
+      setMessage(
+        archiveError(error instanceof Error && 'code' in error ? error.code : undefined, t),
+      );
+      return isSaveConflict(error) ? ('conflict' as const) : ('error' as const);
+    }
+  }
   return (
     <BookReferences.Provider value={art.references}>
       <a
@@ -161,12 +243,43 @@ export default function App() {
       >
         {t('Skip to content', 'Vai al contenuto')}
       </a>
-      <WorkspaceHeader {...{ lang, t, view, art }} onView={go} onLanguage={changeLanguage} />
+      <WorkspaceHeader {...{ lang, t, art }} view={headerView} onLanguage={changeLanguage} />
+      {store.conflictedIds.map((id) => {
+        const local = store.records.get(id);
+        if (!local) return null;
+        return (
+          <section className="errors storage-conflict" role="alert" key={id}>
+            <strong>{local.handle || t('Untitled character', 'Personaggio senza nome')}</strong>
+            <p>
+              {t(
+                'Another tab changed or deleted this dossier. Export the changes in this tab before reloading the saved dossier.',
+                'Un’altra scheda ha modificato o eliminato questo dossier. Esporta le modifiche di questa scheda prima di ricaricare il dossier salvato.',
+              )}
+            </p>
+            <div className="actions">
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => void exportRecord(local)}
+              >
+                {t('Export local copy', 'Esporta copia locale')}
+              </button>
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => void reloadRecord(id)}
+              >
+                {t('Reload saved dossier', 'Ricarica dossier salvato')}
+              </button>
+            </div>
+          </section>
+        );
+      })}
       {view === 'builder' ? (
         <div className="workspace">
           <Sidebar
             {...{ c, lang, t, art }}
-            saveState={store.saveState}
+            saveState={store.saveState(c.id)}
             onStep={move}
             onCredits={() => setCredits(true)}
             onExport={() => exportRecord(c)}
@@ -182,7 +295,7 @@ export default function App() {
                 </ul>
               </div>
             )}
-            <div className={'step-content content-' + c.step}>
+            <div className={'step-content content-' + c.step} key={reloads.get(c.id) ?? 0}>
               <Suspense
                 fallback={<p role="status">{t('Opening section…', 'Apertura della sezione…')}</p>}
               >
@@ -206,39 +319,69 @@ export default function App() {
               )}
               <button className="button primary" data-next onClick={next}>
                 {c.step === 'review'
-                  ? t('File dossier', 'Archivia dossier')
+                  ? t('Add to roster', 'Aggiungi al roster')
                   : t('Continue', 'Continua')}
               </button>
             </div>
           </main>
         </div>
+      ) : 'id' in page ? (
+        <main id="main" tabIndex={-1} className="archive-page play-page">
+          {record && collectionOf(record) === (page.view === 'play' ? 'roster' : 'archive') ? (
+            <Suspense fallback={loading}>
+              <PlayDesk
+                key={record.id + ':' + (reloads.get(record.id) ?? 0)}
+                c={record}
+                {...{ lang, t, art }}
+                tab={page.tab}
+                readOnly={page.view === 'record'}
+                saveState={store.saveState(record.id)}
+                update={(fields) => store.updatePlay(record.id, fields)}
+                onExport={() => exportRecord(record)}
+                onRestore={() => moveRecord(record)}
+              />
+            </Suspense>
+          ) : (
+            <section className="empty">
+              <h1>{t('Dossier unavailable here', 'Dossier non disponibile in questa sezione')}</h1>
+              <a href={record ? '#' + collectionOf(record) : '#roster'}>
+                {record && collectionOf(record) === 'archive'
+                  ? t('Go to archive', 'Vai all’archivio')
+                  : record && collectionOf(record) === 'drafts'
+                    ? t('Go to drafts', 'Vai alle bozze')
+                    : t('Go to roster', 'Vai al roster')}
+              </a>
+            </section>
+          )}
+        </main>
       ) : (
         <main id="main" tabIndex={-1} className="archive-page">
-          <SectionHeading {...{ lang, t, art }} step="archive" />
-          <CharacterArchive
-            {...{ lang, t, art }}
-            records={store.records}
-            onNew={() => {
-              store.create();
-              setLifeNav(startNav());
-              go('builder');
-            }}
-            onOpen={(r) => {
-              store.open(r);
-              setLifeNav(startNav());
-              go('builder');
-            }}
-            onImport={(file) =>
-              perform(
-                () => store.importDossier(file),
-                t('Imported as a new dossier.', 'Importato come nuovo dossier.'),
-              )
-            }
-            onDelete={(id) =>
-              perform(() => store.remove(id), t('Dossier deleted.', 'Dossier eliminato.'))
-            }
-            onExport={exportRecord}
-          />
+          <SectionHeading {...{ lang, t, art }} step={collection} />
+          <Suspense fallback={loading}>
+            <CharacterArchive
+              key={collection}
+              {...{ lang, t, art, collection }}
+              records={store.records}
+              onNew={() => {
+                store.create();
+                setLifeNav(startNav());
+                go('builder');
+              }}
+              onOpen={openRecord}
+              onMove={moveRecord}
+              onImport={(file) =>
+                perform(
+                  async () => {
+                    const r = await store.importDossier(file);
+                    go(collectionOf(r));
+                  },
+                  t('Imported as a new dossier.', 'Importato come nuovo dossier.'),
+                )
+              }
+              onDelete={removeRecord}
+              onExport={exportRecord}
+            />
+          </Suspense>
         </main>
       )}
       <footer className="app-foot">

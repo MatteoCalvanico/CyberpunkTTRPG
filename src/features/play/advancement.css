@@ -1,0 +1,170 @@
+.advancement {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.advancement h2,
+.advancement h3,
+.advancement p {
+  margin: 0;
+}
+.advancement h2,
+.advancement h3 {
+  font-family: var(--display);
+}
+.adv-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+}
+.adv-summary > div {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem;
+  border-inline-start: 2px solid var(--accent);
+}
+.adv-summary span,
+.adv-target span,
+.adv-desk small {
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  overflow-wrap: anywhere;
+}
+.adv-summary strong {
+  font: 700 1.65rem var(--display);
+}
+.adv-disclosure,
+.adv-desk,
+.adv-register {
+  padding: clamp(0.65rem, 2vw, 1.15rem);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  min-width: 0;
+}
+.adv-disclosure summary {
+  cursor: pointer;
+  font: 650 1.05rem var(--display);
+}
+.adv-disclosure[open] > :is(p, form) {
+  margin-top: 0.7rem;
+}
+.adv-desk {
+  display: grid;
+  gap: 0.8rem;
+}
+.adv-desk > header,
+.adv-spend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.adv-target {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--inset);
+  padding: 0.6rem 1rem;
+  gap: 1.6rem;
+}
+.adv-target > div {
+  display: grid;
+  gap: 0.15rem;
+}
+.adv-target b {
+  font: 700 2.4rem/1 var(--display);
+  color: var(--accent);
+}
+.adv-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+.advancement label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+.advancement :is(input:not([type='checkbox']), select) {
+  border: 1px solid var(--line);
+  background: var(--inset);
+  color: var(--ink);
+  min-height: 40px;
+  padding: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.advancement input[type='number'] {
+  width: 7rem;
+}
+.adv-form label:first-child,
+.adv-select label {
+  flex: 1 1 11rem;
+}
+.adv-desk p,
+.adv-disclosure p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.advancement .adv-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.adv-toggle input {
+  accent-color: var(--accent);
+}
+.adv-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.adv-status:empty {
+  display: none;
+}
+.adv-status {
+  color: var(--ink);
+  border-inline-start: 3px solid var(--accent);
+  padding: 0.45rem 0.7rem;
+}
+.adv-register table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.adv-register th,
+.adv-register td {
+  text-align: right;
+  padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.adv-register th:first-child {
+  text-align: left;
+}
+.adv-register thead th {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.adv-register tbody th {
+  font-weight: 500;
+}
+@media (max-width: 480px) {
+  .adv-summary span {
+    font-size: 0.65rem;
+  }
+  .adv-summary > div {
+    padding: 0.52rem;
+  }
+  .adv-summary strong {
+    font-size: 1.35rem;
+  }
+  .adv-table-wrap {
+    font-size: 0.85rem;
+  }
+}

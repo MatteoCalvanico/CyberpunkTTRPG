@@ -29,6 +29,8 @@ const encoder = new TextEncoder();
 const unsafeKeys = new Set(['__proto__', 'prototype', 'constructor']);
 const fieldName = /^[a-zA-Z][a-zA-Z0-9_]{0,63}$/;
 const isoDate = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+export const isDossierDate = (date: unknown): date is string =>
+  typeof date === 'string' && isoDate.test(date) && Number.isFinite(Date.parse(date));
 const hasFormulaPrefix = /^(?:[\s\uFEFF]*[=+@-]|['\t\r\n])/u;
 
 class ArchiveError extends Error {
@@ -64,11 +66,7 @@ function checkCharacter(data: unknown): asserts data is DecodedFields {
   requireField(typeof data.handle === 'string' && data.handle.length <= 512);
   requireField(typeof data.role === 'string' && data.role.length <= 64);
   requireField(data.lang === undefined || data.lang === 'it' || data.lang === 'en');
-  for (const date of [data.createdAt, data.updatedAt]) {
-    requireField(
-      typeof date === 'string' && isoDate.test(date) && Number.isFinite(Date.parse(date)),
-    );
-  }
+  requireField(isDossierDate(data.createdAt) && isDossierDate(data.updatedAt));
   requireField(
     typeof data.step === 'string' &&
       steps.includes(data.step) &&
@@ -287,15 +285,62 @@ export async function listCharacters() {
   return records.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 }
 
-export async function saveCharacter(character: Character) {
+export const isSaveConflict = (error: unknown) =>
+  error instanceof ArchiveError && error.code === 'storage_conflict';
+
+export async function readCharacter(id: string) {
+  return transaction<Character | undefined>('readonly', (store) => store.get(id));
+}
+
+// A null version means the caller expects a new key. Legacy records can be
+// compared directly using the timestamp already stored in every v1 dossier.
+export function checkRevision(stored: Character | undefined, expected: string | null) {
+  if ((stored ? (stored.updatedAt ?? '') : null) !== expected)
+    throw new ArchiveError('storage_conflict');
+}
+async function changeCharacter(
+  id: string,
+  expected: string | null,
+  change: (store: IDBObjectStore) => void,
+) {
+  const db = await openDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      // IndexedDB serializes readwrite transactions for the same store across tabs.
+      // Issue the mutation inside the read callback to keep the transaction active.
+      const tx = db.transaction('characters', 'readwrite');
+      const store = tx.objectStore('characters');
+      const read: IDBRequest<Character | undefined> = store.get(id);
+      let failure: unknown;
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(failure ?? tx.error);
+      read.onsuccess = () => {
+        try {
+          checkRevision(read.result, expected);
+          change(store);
+        } catch (error) {
+          failure = error;
+          tx.abort();
+        }
+      };
+    });
+  } catch (cause) {
+    if (isSaveConflict(cause)) throw cause;
+    throw new ArchiveError('storage_unavailable', cause);
+  }
+}
+
+export async function saveCharacter(character: Character, expected: string | null) {
   const snapshot = structuredClone(character);
   const { portrait, ...data } = snapshot;
   checkCharacter(data);
   // A locally stored record must fit the same transfer format as an export.
   encodeSheet(data, portrait == null ? '' : portraitFileName(portrait));
-  await transaction('readwrite', (store) => store.put(snapshot));
+  if (expected && Date.parse(snapshot.updatedAt) <= Date.parse(expected))
+    throw new ArchiveError('invalid_character');
+  await changeCharacter(snapshot.id, expected, (store) => store.put(snapshot));
 }
 
-export async function deleteCharacter(id: string) {
-  await transaction('readwrite', (store) => store.delete(id));
+export async function deleteCharacter(id: string, expected: string | null) {
+  await changeCharacter(id, expected, (store) => store.delete(id));
 }

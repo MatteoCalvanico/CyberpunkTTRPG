@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { packCharacter, unpackCharacter, type TransferDossier } from '../src/archive.ts';
+import {
+  checkRevision,
+  isSaveConflict,
+  packCharacter,
+  unpackCharacter,
+  type TransferDossier,
+} from '../src/archive.ts';
+import { createDossier, nextTimestamp } from '../src/model/character.ts';
 import { makeZip, readZip } from '../src/zip.ts';
 
 const character = {
@@ -40,6 +47,20 @@ function fromCsv(csv: string) {
 }
 const errorCode = (code: string) => (error: unknown) =>
   error instanceof Error && 'code' in error && error.code === code;
+
+test('only the last observed local revision can be updated or removed, including v1 dates', () => {
+  const old = { ...createDossier(), updatedAt: '2026-10-25T02:15:00+02:00' };
+  assert.doesNotThrow(() => checkRevision(undefined, null));
+  assert.throws(() => checkRevision(old, null), isSaveConflict);
+  assert.doesNotThrow(() => checkRevision(old, old.updatedAt));
+  const updatedAt = nextTimestamp(old.updatedAt, Date.parse(old.updatedAt));
+  assert.equal(Date.parse(updatedAt), Date.parse(old.updatedAt) + 1);
+  const next = { ...old, updatedAt };
+  assert.throws(() => checkRevision(next, old.updatedAt), isSaveConflict);
+  assert.throws(() => checkRevision(undefined, old.updatedAt), isSaveConflict);
+  assert.doesNotThrow(() => checkRevision(next, updatedAt));
+  assert.equal(Date.parse(nextTimestamp(updatedAt, 0)), Date.parse(updatedAt) + 1);
+});
 
 test('CSV preserves drafts, non-ASCII text, quotes, multiple lines, nested fields and nulls', async () => {
   const file = await packCharacter(character);

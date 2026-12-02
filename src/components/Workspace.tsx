@@ -1,8 +1,10 @@
+import type { Collection } from '../model/library.ts';
 import type { Artwork } from '../art/useArtwork.ts';
 import type { Character, Lang, StepId, Translate } from '../model/types.ts';
 import { useState } from 'react';
 import { steps, stepIndex } from '../model/character.ts';
-type WorkspaceView = 'builder' | 'archive';
+import type { SaveState } from '../hooks/useDossiers.ts';
+export type WorkspaceView = 'builder' | 'roster' | 'archive';
 interface WorkspaceProps {
   lang: Lang;
   t: Translate;
@@ -10,18 +12,17 @@ interface WorkspaceProps {
 }
 interface HeaderProps extends WorkspaceProps {
   view: WorkspaceView;
-  onView: (view: WorkspaceView) => void;
   onLanguage: (lang: Lang) => void;
 }
 interface SidebarProps extends WorkspaceProps {
   c: Character;
-  saveState: 'local' | 'saving' | 'saved' | 'error';
+  saveState: SaveState;
   onStep: (step: StepId) => void;
   onExport: () => void;
   onCredits: () => void;
 }
 const pad = (n: number) => String(n).padStart(2, '0');
-export function WorkspaceHeader({ view, lang, t, onView, onLanguage, art }: HeaderProps) {
+export function WorkspaceHeader({ view, lang, t, onLanguage, art }: HeaderProps) {
   return (
     <header className="top">
       <div className="top-in">
@@ -29,7 +30,6 @@ export function WorkspaceHeader({ view, lang, t, onView, onLanguage, art }: Head
           <a
             className="brand"
             href="#builder"
-            onClick={() => onView('builder')}
             aria-label={t(
               'Cyberpunk 2020 character builder',
               'Creatore di personaggi Cyberpunk 2020',
@@ -50,15 +50,11 @@ export function WorkspaceHeader({ view, lang, t, onView, onLanguage, art }: Head
           {(
             [
               ['builder', t('Builder', 'Creatore')],
+              ['roster', 'Roster'],
               ['archive', t('Archive', 'Archivio')],
             ] as const
           ).map(([key, title]) => (
-            <a
-              key={key}
-              href={'#' + key}
-              aria-current={view === key ? 'page' : undefined}
-              onClick={() => onView(key)}
-            >
+            <a key={key} href={'#' + key} aria-current={view === key ? 'page' : undefined}>
               {title}
             </a>
           ))}
@@ -89,6 +85,7 @@ export function Sidebar({ c, lang, t, art, saveState, onStep, onExport, onCredit
     saving: t('Saving…', 'Salvataggio…'),
     saved: t('Saved locally', 'Salvato in locale'),
     error: t('Save failed · export ZIP', 'Salvataggio fallito · esporta ZIP'),
+    conflict: t('Conflict · local copy', 'Conflitto · copia locale'),
   };
   const move = (id: StepId) => {
     onStep(id);
@@ -148,8 +145,8 @@ export function SectionHeading({
   lang,
   t,
   art,
-}: WorkspaceProps & { step: StepId | 'archive' }) {
-  const index = step === 'archive' ? -1 : stepIndex(step);
+}: WorkspaceProps & { step: StepId | Collection }) {
+  const index = stepIndex(step);
   const copy = {
     role: [
       'Role wall',
@@ -163,8 +160,25 @@ export function SectionHeading({
     skills: ['Skills ledger', 'Registro abilità'],
     gear: ['Street market', 'Mercato di strada'],
     portrait: ['Forensic photo station', 'Postazione fotografica forense'],
-    review: ['Archive report', 'Rapporto d’archivio'],
-    archive: ['Character archive', 'Archivio personaggi'],
+    review: ['Final report', 'Rapporto finale'],
+    archive: [
+      'Character archive',
+      'Archivio personaggi',
+      'Retired characters and their last sheets.',
+      'I personaggi ritirati e le loro ultime schede.',
+    ],
+    roster: [
+      'Roster',
+      'Roster',
+      'Choose a character for your session.',
+      'Scegli il personaggio per la partita.',
+    ],
+    drafts: [
+      'Drafts',
+      'Bozze',
+      'Continue a character in creation.',
+      'Riprendi la creazione di un personaggio.',
+    ],
   }[step];
   return (
     <header className={'section-head ' + (step === 'role' ? 'wall-heading' : '')}>

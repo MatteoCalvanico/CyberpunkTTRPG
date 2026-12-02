@@ -1092,3 +1092,30 @@ img[src*='/art/icons/'] {
     scroll-behavior: auto !important;
   }
 }
+@media (max-width: 515px) {
+  .top-in:has(.brand) {
+    display: grid;
+    height: auto;
+    padding-block: 4px 0;
+    column-gap: 12px;
+    row-gap: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand languages' 'nav nav';
+  }
+  .top-in .brand {
+    grid-area: brand;
+    width: 125px;
+  }
+  .top-in:has(.brand) .languages {
+    grid-area: languages;
+  }
+  .top-in:has(.brand) nav {
+    grid-area: nav;
+    margin: 0;
+    justify-content: space-between;
+  }
+  .top-in:has(.brand) nav a {
+    min-height: 34px;
+    font-size: 0.8rem;
+  }
+}

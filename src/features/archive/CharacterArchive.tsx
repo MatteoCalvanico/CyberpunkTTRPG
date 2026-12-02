@@ -1,36 +1,54 @@
-import type { ChangeEvent } from 'react';
+import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { roleFor, steps, stepIndex } from '../../model/character.ts';
+import { collectionOf, type Collection } from '../../model/library.ts';
+import type { Character, Lang, Translate } from '../../model/types.ts';
 import type { Artwork } from '../../art/useArtwork.ts';
-import type { Character, Translate, Lang } from '../../model/types.ts';
-import { useState, useRef, useMemo } from 'react';
+import { specialRank } from '../../play/advancement.ts';
 import Modal from '../../components/Modal.tsx';
 import useObjectUrl from '../../hooks/useObjectUrl.ts';
-import { roleFor } from '../../model/character.ts';
 import './archive-pages.css';
 
-interface ArchiveActions {
-  t: Translate;
+interface Actions {
   lang: Lang;
+  t: Translate;
   art: Artwork;
+  collection: Collection;
   onOpen: (record: Character) => void;
   onExport: (record: Character) => void;
+  onMove: (record: Character) => Promise<boolean>;
 }
-interface ArchiveProps extends ArchiveActions {
+interface LibraryProps extends Actions {
   records: ReadonlyMap<string, Character>;
   onNew: () => void;
   onImport: (file: File) => Promise<boolean>;
-  onDelete: (id: string) => Promise<boolean>;
+  onDelete: (id: string) => Promise<'deleted' | 'conflict' | 'error'>;
 }
-interface EntryProps extends ArchiveActions {
+interface EntryProps extends Actions {
   record: Character;
   dateFormat: Intl.DateTimeFormat;
   onDelete: (record: Character) => void;
 }
 
 const pageSize = 24;
-function Entry({ record, t, lang, art, onOpen, onExport, onDelete, dateFormat }: EntryProps) {
+function Entry({
+  record,
+  t,
+  lang,
+  art,
+  collection,
+  dateFormat,
+  onOpen,
+  onMove,
+  onExport,
+  onDelete,
+}: EntryProps) {
   const portrait = useObjectUrl(record.portrait);
   const title = record.handle.trim() || t('Untitled character', 'Personaggio senza nome');
   const role = roleFor(record.role);
+  const l = lang === 'it' ? 1 : 0;
+  const isDraft = collection === 'drafts',
+    isActive = collection === 'roster';
+  const date = isActive || !record.retiredAt ? record.updatedAt : record.retiredAt;
   return (
     <article className="archive-entry">
       {(portrait || role) && (
@@ -41,24 +59,55 @@ function Entry({ record, t, lang, art, onOpen, onExport, onDelete, dateFormat }:
           sizes="54px"
           width={54}
           height={68}
-          alt=""
           loading="lazy"
+          alt=""
         />
       )}
       <div className="record-info">
-        <small>{record.finished ? t('Filed', 'Archiviato') : t('Draft', 'Bozza')}</small>
+        <small>{role?.name[l] || t('Role pending', 'Ruolo da scegliere')}</small>
         <h3>
           <button onClick={() => onOpen(record)}>{title}</button>
         </h3>
-        <p>
-          {role?.name[lang === 'it' ? 1 : 0] || t('Role pending', 'Ruolo da scegliere')} ·{' '}
-          {dateFormat.format(new Date(record.updatedAt))}
+        {isDraft ? (
+          <p>
+            {t('Draft', 'Bozza')} · {stepIndex(record.step) + 1}/8 ·{' '}
+            {steps[stepIndex(record.step)]?.name[l]}
+          </p>
+        ) : (
+          <p>
+            {role && (
+              <>
+                {role.special[l]} <b>+{specialRank(record)}</b> ·{' '}
+              </>
+            )}
+            {record.session?.campaign || t('No campaign assigned', 'Nessuna campagna assegnata')}
+          </p>
+        )}
+        <p className="entry-date">
+          {collection === 'archive' ? t('Retired', 'Ritirato') : t('Updated', 'Aggiornato')}{' '}
+          {dateFormat.format(new Date(date))}
         </p>
       </div>
       <div className="entry-buttons">
-        <button onClick={() => onOpen(record)}>{t('Open', 'Apri')}</button>
-        <button onClick={() => onExport(record)}>ZIP ↓</button>
-        <button onClick={() => onDelete(record)}>{t('Delete', 'Elimina')}</button>
+        <button className="entry-open" onClick={() => onOpen(record)}>
+          {isDraft
+            ? t('Resume', 'Riprendi')
+            : isActive
+              ? t('Play', 'Gioca')
+              : t('View record', 'Consulta')}
+        </button>
+        {!isDraft && (
+          <button onClick={() => void onMove(record)}>
+            {isActive ? t('Retire', 'Ritira') : t('Restore to roster', 'Ripristina nel roster')}
+          </button>
+        )}
+        <button
+          onClick={() => onExport(record)}
+          aria-label={t('Export ZIP', 'Esporta ZIP') + ' · ' + title}
+        >
+          ZIP ↓
+        </button>
+        {!isActive && <button onClick={() => onDelete(record)}>{t('Delete', 'Elimina')}</button>}
       </div>
     </article>
   );
@@ -68,12 +117,14 @@ export default function CharacterArchive({
   t,
   lang,
   art,
+  collection,
   onOpen,
   onNew,
   onImport,
   onExport,
   onDelete,
-}: ArchiveProps) {
+  onMove,
+}: LibraryProps) {
   const [query, setQuery] = useState('');
   const [doomed, setDoomed] = useState<Character | null>(null);
   const [busy, setBusy] = useState(false);
@@ -83,16 +134,20 @@ export default function CharacterArchive({
   const index = useMemo(
     () =>
       [...records.values()]
+        .filter((r) => collectionOf(r) === collection)
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
         .map((record) => ({
           record,
-          search: (
-            record.handle +
-            ' ' +
-            (roleFor(record.role)?.name[lang === 'it' ? 1 : 0] || '')
-          ).toLocaleLowerCase(lang),
+          search: [
+            record.handle,
+            roleFor(record.role)?.name[lang === 'it' ? 1 : 0],
+            record.session?.campaign,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLocaleLowerCase(lang),
         })),
-    [records, lang],
+    [records, lang, collection],
   );
   const needle = query.trim().toLocaleLowerCase(lang);
   const matches = useMemo(
@@ -100,9 +155,9 @@ export default function CharacterArchive({
     [index, needle],
   );
   const lastPage = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
-  const activePage = Math.min(page, lastPage);
-  const start = activePage * pageSize;
-  const end = Math.min(matches.length, start + pageSize);
+  const activePage = Math.min(page, lastPage),
+    start = activePage * pageSize,
+    end = Math.min(matches.length, start + pageSize);
   function search(text: string) {
     setQuery(text);
     setPage(0);
@@ -122,12 +177,23 @@ export default function CharacterArchive({
     if (!doomed) return;
     setBusy(true);
     try {
-      await onDelete(doomed.id);
-      setDoomed(null);
+      if ((await onDelete(doomed.id)) !== 'error') setDoomed(null);
     } finally {
       setBusy(false);
     }
   }
+  const empty =
+    collection === 'archive'
+      ? t(
+          'No retired characters. Retire a character from the roster to keep their last sheet here.',
+          'Nessun personaggio ritirato. Ritira un personaggio dal roster per conservarne qui l’ultima scheda.',
+        )
+      : collection === 'drafts'
+        ? t('No unfinished characters.', 'Nessun personaggio in creazione.')
+        : t(
+            'Your roster is empty. Finish a draft, create a character or import a dossier to play.',
+            'Il roster è vuoto. Completa una bozza, crea un personaggio o importa un dossier per giocare.',
+          );
   return (
     <section className="library">
       <div className="archive-actions">
@@ -137,20 +203,27 @@ export default function CharacterArchive({
             type="search"
             value={query}
             onChange={(e) => search(e.target.value)}
-            placeholder={t('Name or role', 'Nome o ruolo')}
+            placeholder={t('Name, role or campaign', 'Nome, ruolo o campagna')}
           />
         </label>
-        <div>
+        <div className="library-tools">
+          {collection !== 'archive' && (
+            <a className="button secondary" href={collection === 'drafts' ? '#roster' : '#drafts'}>
+              {collection === 'drafts' ? 'Roster' : t('Drafts', 'Bozze')}
+            </a>
+          )}
           <button
             className="button secondary"
             onClick={() => file.current?.click()}
             disabled={busy}
           >
             {t('Import ZIP', 'Importa ZIP')}
-          </button>{' '}
-          <button className="button primary" onClick={onNew}>
-            + {t('New character', 'Nuovo personaggio')}
           </button>
+          {collection !== 'archive' && (
+            <button className="button primary" onClick={onNew}>
+              + {t('New character', 'Nuovo personaggio')}
+            </button>
+          )}
         </div>
       </div>
       <input
@@ -165,7 +238,7 @@ export default function CharacterArchive({
         <div
           className="archive-pages"
           role="group"
-          aria-label={t('Archive pages', 'Pagine dell’archivio')}
+          aria-label={t('Dossier pages', 'Pagine dei dossier')}
         >
           <button
             type="button"
@@ -191,22 +264,16 @@ export default function CharacterArchive({
         </div>
       )}
       <div className="archive-list">
-        {matches.slice(start, end).map(({ record: r }) => (
+        {matches.slice(start, end).map(({ record }) => (
           <Entry
-            key={r.id}
-            record={r}
-            {...{ t, lang, art, onOpen, onExport, dateFormat }}
+            key={record.id}
+            {...{ record, collection, t, lang, art, onOpen, onMove, onExport, dateFormat }}
             onDelete={setDoomed}
           />
         ))}
         {!matches.length && (
           <p className="empty">
-            {records.size
-              ? t('No matching dossiers.', 'Nessun dossier corrispondente.')
-              : t(
-                  'No dossiers yet. Create a character or import a ZIP.',
-                  'Archivio vuoto. Crea un personaggio o importa uno ZIP.',
-                )}
+            {needle ? t('No matching dossiers.', 'Nessun dossier corrispondente.') : empty}
           </p>
         )}
       </div>

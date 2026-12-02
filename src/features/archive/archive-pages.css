@@ -14,3 +14,33 @@
 .archive-pages button:disabled {
   opacity: 0.45;
 }
+.library-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.library-tools a {
+  text-decoration: none;
+}
+.entry-buttons .entry-open {
+  color: var(--ink);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+.record-info .entry-date {
+  font-size: 0.8rem;
+}
+@media (max-width: 620px) {
+  .archive-entry {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .record-info {
+    flex: 1;
+  }
+  .entry-buttons {
+    width: 100%;
+    margin-left: 0;
+  }
+}

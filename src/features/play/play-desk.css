@@ -1,0 +1,131 @@
+.play-desk {
+  max-width: 100%;
+}
+.desk-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font: 0.85rem var(--mono);
+  text-underline-offset: 0.22em;
+}
+.play-mast {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 25px);
+  border-block: 1px solid var(--rule);
+  border-top: 4px solid var(--accent-strong);
+  padding: clamp(12px, 2vw, 22px);
+  background: var(--panel);
+}
+.desk-photo {
+  flex: none;
+  width: clamp(53px, 10vw, 86px);
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  background: var(--inset);
+}
+.desk-id {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desk-id small {
+  font: 0.76rem var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.desk-id h1 {
+  font: 700 clamp(2rem, 4vw, 3.8rem)/1 var(--display);
+  margin: 0.15em 0;
+}
+.desk-id p {
+  margin: 0;
+  color: var(--muted);
+}
+.desk-actions {
+  margin-left: auto;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+.desk-tabs {
+  display: flex;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.desk-tabs a {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px clamp(5px, 2vw, 22px);
+  min-height: 44px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+.desk-tabs a[aria-current] {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-wash);
+}
+.desk-tabs a:hover,
+.desk-back:hover {
+  color: var(--accent-hover);
+}
+.check-skills {
+  margin: 0 0 15px;
+  border: 1px solid var(--rule);
+  padding: 0 12px;
+}
+.check-skills summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.check-skills small,
+.check-skills p {
+  color: var(--muted);
+}
+.check-skills table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+}
+.check-skills th,
+.check-skills td {
+  border-bottom: 1px solid var(--rule);
+  padding: 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.check-skills th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  .play-mast {
+    flex-wrap: wrap;
+  }
+  .desk-id {
+    flex: 1;
+  }
+  .desk-actions {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .desk-tabs a {
+    flex: 1;
+    font-size: 0.91rem;
+  }
+}
+.desk-reserve a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
