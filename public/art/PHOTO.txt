@@ -8,4 +8,4 @@ Catalogue: https://hdl.loc.gov/loc.music/gottlieb.02761
 Rights: https://www.loc.gov/collections/jazz-photography-of-william-p-gottlieb/about-this-collection/rights-and-access/
 Scan: https://commons.wikimedia.org/wiki/File:(52nd_Street,_New_York,_N.Y.,_ca._July_1948)_(LOC)_(4977075418).jpg
 
-Streetfolio uses a horizontal crop of the color photograph, resized and encoded as WebP.
+The character builder uses a horizontal crop of the color photograph, resized and encoded as WebP.

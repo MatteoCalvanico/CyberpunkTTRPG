@@ -9,6 +9,10 @@ export function Finances({ c, lang, t, update }) {
   return (
     <div className="rules-layout">
       <Section title={t('Employment & pay', 'Lavoro e paga')} reference="pp. 58–59">
+        <div className="market-pay-rate">
+          <span>{t('Monthly pay', 'Paga mensile')}</span>
+          <strong>{money(f.perMonth)}</strong>
+        </div>
         <p className="rules-hint">
           {t(
             'Your role and special ability set your monthly pay. Roll once for months paid and once for current employment.',
@@ -52,7 +56,6 @@ export function Finances({ c, lang, t, update }) {
         </p>
         <Metrics
           rows={[
-            [t('Monthly pay', 'Paga mensile'), money(f.perMonth)],
             [t('Months paid', 'Mesi pagati'), f.months || '—'],
             [
               t('Employment', 'Occupazione'),
@@ -64,6 +67,7 @@ export function Finances({ c, lang, t, update }) {
             ],
             [t('Starting funds', 'Fondi iniziali'), money(f.starting)],
             [t('Lifepath', 'Percorso di vita'), money(f.adjustment)],
+            [t('Cash remaining', 'Saldo residuo'), f.months ? money(f.balance) : '—'],
           ]}
         />
       </Section>

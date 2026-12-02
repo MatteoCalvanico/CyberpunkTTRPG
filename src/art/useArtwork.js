@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 import { itemIcon, roleIcon } from './itemIcons.js';
 
-const localFile = (value) =>
+export const BookReferences = createContext({});
+export const localFile = (value) =>
   typeof value === 'string' && /^[a-z0-9-]+\.webp$/.test(value) ? './local-art/' + value : '';
 export default function useArtwork() {
   const [book, setBook] = useState({});
@@ -20,6 +21,7 @@ export default function useArtwork() {
     return () => controller.abort();
   }, []);
   return {
+    references: book.references || {},
     logo: localFile(book.logo),
     cover: localFile(book.cover),
     hero: localFile(book.hero),

@@ -3,9 +3,11 @@ import { locations, market } from '../../market.js';
 import { amt, derived, itemNote, itemTitle, langIndex, removePurchase } from '../../rules.js';
 import { itemIcon } from '../../art/itemIcons.js';
 import { Metrics, Section } from './Controls.jsx';
+import { MarketItem } from './MarketItem.jsx';
 
 export function Loadout({ c, lang, t, update, itemArt = itemIcon }) {
   const [assign, setAssign] = useState(null);
+  const [open, setOpen] = useState(null);
   const items = c.inventory,
     d = derived(c),
     l = langIndex(lang);
@@ -36,7 +38,9 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }) {
   return (
     <Section
       title={t('Equipped & carried', 'Dotazione personale')}
-      reference={items.length + ' ' + t('items', 'articoli')}
+      reference={
+        items.length + ' ' + (items.length === 1 ? t('item', 'articolo') : t('items', 'articoli'))
+      }
     >
       <Metrics
         rows={[
@@ -61,24 +65,31 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }) {
               note = itemNote(item, t);
             return (
               <li key={item.uid}>
-                <div className="loadout-image">
-                  <img
-                    width="42"
-                    height="42"
-                    src={itemArt(
-                      item.key === 'custom' && Object.hasOwn(market, item.iconKey)
-                        ? item.iconKey
-                        : item.key,
-                    )}
-                    alt=""
-                  />
-                </div>
-                <div className="loadout-item">
+                <button
+                  type="button"
+                  className="market-owned-title"
+                  aria-haspopup="dialog"
+                  onClick={() => setOpen(item)}
+                >
+                  <span className="loadout-image">
+                    <img
+                      width="42"
+                      height="42"
+                      src={itemArt(
+                        item.key === 'custom' && Object.hasOwn(market, item.iconKey)
+                          ? item.iconKey
+                          : item.key,
+                      )}
+                      alt=""
+                    />
+                  </span>
                   <strong>{name}</strong>
+                </button>
+                <div className="loadout-item">
                   <span>
                     {amt(item.price, lang)} eb{note ? ' · ' + note : ''}
                   </span>
-                  {item.note && <span>{item.note}</span>}
+
                   {entry?.capacity && (
                     <span>
                       {t('Memory used', 'Memoria occupata')} · {used.get(item.uid) || 0} /{' '}
@@ -178,6 +189,9 @@ export function Loadout({ c, lang, t, update, itemArt = itemIcon }) {
             </p>
           )}
         </div>
+      )}
+      {open && (
+        <MarketItem owned item={open} {...{ t, lang, itemArt }} onClose={() => setOpen(null)} />
       )}
     </Section>
   );

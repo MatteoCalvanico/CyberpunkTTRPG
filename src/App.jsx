@@ -10,7 +10,7 @@ import {
 import { advanceLife } from './story.js';
 import { useDossiers, preference, remember } from './hooks/useDossiers.js';
 import useObjectUrl from './hooks/useObjectUrl.js';
-import useArtwork from './art/useArtwork.js';
+import useArtwork, { BookReferences } from './art/useArtwork.js';
 import { WorkspaceHeader, Sidebar, SectionHeading } from './components/Workspace.jsx';
 import Credits from './components/Credits.jsx';
 import RoleWall from './features/roles/RoleWall.jsx';
@@ -47,7 +47,9 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title =
-      'Streetfolio · ' + (view === 'archive' ? t('Archive', 'Archivio') : t('Builder', 'Creatore'));
+      (view === 'archive'
+        ? t('Character archive', 'Archivio personaggi')
+        : t('Character builder', 'Creatore di personaggi')) + ' · Cyberpunk 2020';
   }, [lang, view]);
   useEffect(() => {
     if (!message) return;
@@ -143,7 +145,7 @@ export default function App() {
   else body = <RulesStep key={c.id + ':' + c.step} {...shared} itemArt={art.item} />;
   const selected = roleFor(c.role);
   return (
-    <>
+    <BookReferences.Provider value={art.references}>
       <a
         className="skip"
         href="#main"
@@ -230,7 +232,6 @@ export default function App() {
       )}
       <footer className="app-foot">
         <span>
-          Streetfolio /{' '}
           {t(
             'Unofficial game aid for Cyberpunk 2020',
             'Strumento non ufficiale per Cyberpunk 2020',
@@ -244,6 +245,6 @@ export default function App() {
         {message}
       </div>
       {credits && <Credits {...{ art, t }} onClose={() => setCredits(false)} />}
-    </>
+    </BookReferences.Provider>
   );
 }

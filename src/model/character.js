@@ -58,8 +58,8 @@ export function archiveError(code, t) {
   switch (code) {
     case 'invalid_archive':
       return t(
-        'This file is not a readable Streetfolio ZIP.',
-        'Questo file non è uno ZIP Streetfolio leggibile.',
+        'Choose a readable character dossier ZIP.',
+        'Scegli un dossier personaggio in formato ZIP leggibile.',
       );
     case 'invalid_character':
       return t(

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract selected illustrations from a local CP2020 2.01 scan into local-art/.
+"""Extract selected illustrations and catalog references from a local CP2020 2.01 scan into local-art/.
 
 Usage: python3 scripts/import-book-art.py "/path/to/your/book.pdf"
 Requires pypdf and Pillow with WebP support. This tool runs entirely offline.
@@ -8,10 +8,13 @@ import argparse
 import hashlib
 import json
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 FINGERPRINT = "7f909b8ce3740b3a2499be9d1160b5cb9542985ab7a72311f9250ad4de3fe390"
-OUTPUT = Path(__file__).resolve().parents[1] / "local-art"
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "local-art"
+LOCATIONS = ROOT / "src/data/bookLocations.json"
 
 # The coordinates are thousandths of the scanned page. Page references below
 # use printed numbers; printed page 1 is the fourth physical page in this scan.
@@ -47,7 +50,7 @@ def extract(reader, physical_page, box=None):
     if len(page.images) != 1:
         raise ValueError(f"Unexpected image layout on PDF page {physical_page}")
     image = page.images[0].image.convert("RGB")
-    if physical_page == 68:
+    if physical_page == 68 and box == ITEMS["ronin"][1]:
         # The identifying caption shares the lower left of the Ronin panel.
         # Remove that caption in the page margin before cropping the illustration.
         from PIL import ImageDraw
@@ -91,6 +94,28 @@ def extract_logo(cover):
     return art.crop(alpha.getbbox())
 
 
+def write_references(reader, staging):
+    locations = json.loads(LOCATIONS.read_text(encoding="utf-8"))
+    by_page = defaultdict(list)
+    manifest = {}
+    for key, entries in locations.items():
+        manifest[key] = []
+        for index, entry in enumerate(entries):
+            page = entry["page"]
+            box = entry["box"]
+            name = f"entry-{key}-{index + 1}.webp"
+            manifest[key].append({"page": page, "file": name})
+            by_page[page].append((name, box))
+
+    # Several catalog entries share the same scanned page. Decode it once.
+    for page, targets in by_page.items():
+        scan = extract(reader, page + 3).convert("L")
+        for name, box in targets:
+            image = scan.crop(scaled_box(scan, box))
+            save_webp(image, staging / name, (1500, 2100))
+    return manifest
+
+
 def generate(reader, staging):
     from PIL import Image
     cover = extract(reader, 1)
@@ -116,6 +141,7 @@ def generate(reader, staging):
         save_webp(art, staging / name, (1100, 640))
         manifest["items"][item] = name
         manifest["itemPages"][item] = page
+    manifest["references"] = write_references(reader, staging)
     (staging / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
@@ -160,7 +186,7 @@ def main():
         import_book(args.pdf.expanduser())
     except (OSError, ValueError) as error:
         parser.exit(1, f"Book art import: {error}\n")
-    print(f"Imported logo, cover, scene, {len(ROLES)} role plates and {len(ITEMS)} equipment illustrations into {OUTPUT}")
+    print(f"Imported logo, cover, scene, {len(ROLES)} role plates and {len(ITEMS)} equipment illustrations, and catalog references into {OUTPUT}")
 
 
 if __name__ == "__main__":

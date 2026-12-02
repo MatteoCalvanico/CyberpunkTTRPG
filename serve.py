@@ -1,4 +1,4 @@
-"""Serve the built Streetfolio app and its optional book art on this device."""
+"""Serve the built character creator and its optional book art on this device."""
 import argparse
 import io
 import json
@@ -84,7 +84,7 @@ def main():
             webbrowser.open(url)
         print(url)
         return
-    print(f"Streetfolio  {url}\nCtrl+C to stop / Ctrl+C per terminare.", flush=True)
+    print(f"{url}\nCtrl+C to stop / Ctrl+C per terminare.", flush=True)
     if args.open:
         webbrowser.open(url)
     with server:

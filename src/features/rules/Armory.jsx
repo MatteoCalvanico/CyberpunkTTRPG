@@ -1,98 +1,23 @@
-import React, { useState } from 'react';
-import { categories, implants, locations, market, surgeryFees } from '../../market.js';
-import {
-  allowedLoss,
-  amt,
-  catalogPurchase,
-  finances,
-  installedPrice,
-  langIndex,
-  rollLoss,
-} from '../../rules.js';
+import { useState } from 'react';
+import { categories, market } from '../../market.js';
+import { amt, installedPrice, langIndex } from '../../rules.js';
 import { itemIcon } from '../../art/itemIcons.js';
+import { itemDescriptions } from '../../data/itemDescriptions.js';
 import { Section } from './Controls.jsx';
+import { MarketItem } from './MarketItem.jsx';
+import { browseCatalog, indexCatalog, initialFilters } from './market-browser.js';
 
 const entries = Object.values(market);
-const pageSize = 6;
-
-function ItemDetail({ entry, c, lang, t, onBuy, itemArt }) {
-  const l = langIndex(lang),
-    f = finances(c),
-    [loss, setLoss] = useState('roll');
-  const label = entry.label[l],
-    price = installedPrice(entry),
-    lossValues = allowedLoss(entry.humanity);
-  const spendable = f.balance + (entry.category === 'cyber' ? f.allowance - f.covered : 0);
-  const rows = [];
-  if (entry.humanity) {
-    rows.push(
-      [t('Hardware', 'Impianto'), amt(entry.price, lang) + ' eb'],
-      [t('Surgery', 'Intervento'), amt(surgeryFees[entry.surgery], lang) + ' eb'],
-      [t('Humanity cost', 'Costo in Umanità'), entry.humanity],
-    );
-  }
-  if (entry.sp)
-    rows.push(
-      [t('Protection', 'Protezione'), 'SP ' + entry.sp + ' · EV ' + entry.ev],
-      [t('Coverage', 'Zone coperte'), entry.areas.map((key) => locations[key][l]).join(', ')],
-    );
-  if (entry.damage) rows.push([t('Damage', 'Danni'), entry.damage], ['ROF', entry.rate]);
-  if (entry.shots) rows.push([t('Capacity', 'Capacità'), entry.shots + ' ' + t('shots', 'colpi')]);
-  if (entry.mu || entry.capacity)
-    rows.push([t('Memory', 'Memoria'), (entry.mu ?? entry.capacity) + ' MU']);
-  if (entry.requires) rows.push([t('Requires', 'Richiede'), market[entry.requires].label[l]]);
-  function buy() {
-    onBuy(
-      catalogPurchase(
-        entry,
-        loss === 'roll' ? rollLoss(entry.humanity) : Number(loss),
-        crypto.randomUUID(),
-      ),
-    );
-  }
-  return (
-    <aside className="armory-inspector" aria-label={t('Item details', 'Dettagli articolo')}>
-      <div className="armory-scan">
-        <img width="96" height="96" src={itemArt(entry.key)} alt="" />
-      </div>
-      <small>{categories[entry.category][l]}</small>
-      <h4>{label}</h4>
-      <strong className="armory-price">
-        {amt(price, lang)} <small>eb</small>
-      </strong>
-      {rows.length > 0 && (
-        <dl className="armory-specs">
-          {rows.map(([key, n]) => (
-            <div key={key}>
-              <dt>{key}</dt>
-              <dd>{n}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {implants[entry.key] && <p>{implants[entry.key][l]}</p>}
-      {lossValues.length > 1 && (
-        <label className="field">
-          {t('Humanity result', 'Risultato Umanità')}
-          <select value={loss} onChange={(e) => setLoss(e.target.value)}>
-            <option value="roll">{t('Roll on installation', 'Tira all’installazione')}</option>
-            {lossValues.map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
-        </label>
-      )}
-      <button type="button" className="button primary" onClick={buy}>
-        {t('Add to loadout', 'Aggiungi alla dotazione')} +
-      </button>
-      {c.payday && price > spendable && (
-        <p className="rules-warning">
-          {t('Over budget by', 'Oltre il saldo di')} {amt(price - spendable, lang)} eb
-        </p>
-      )}
-    </aside>
-  );
-}
+const index = indexCatalog(market, itemDescriptions);
+const pageSize = 9;
+const categoryArt = {
+  gear: 'kit',
+  armor: 'kevlar',
+  weapon: 'katana',
+  cyber: 'cyberarm',
+  net: 'deck',
+  living: 'motorcycle',
+};
 
 function ManualItem({ category, t, lang, onBuy, itemArt }) {
   const [iconKey, setIconKey] = useState('custom');
@@ -175,138 +100,207 @@ function ManualItem({ category, t, lang, onBuy, itemArt }) {
   );
 }
 
-export function Armory({ c, lang, t, update, notice, itemArt = itemIcon }) {
-  const [category, setCategory] = useState('gear'),
-    [text, setText] = useState(''),
-    [page, setPage] = useState(0),
-    [chosen, setChosen] = useState('');
-  const l = langIndex(lang),
-    needle = text.trim().toLocaleLowerCase(lang);
-  const results = entries.filter(
-    (item) =>
-      (!category || item.category === category) &&
-      item.label.some((label) => label.toLocaleLowerCase(lang).includes(needle)),
+function Departments({ active, counts, total, lang, t, itemArt, choose }) {
+  const l = langIndex(lang);
+  return (
+    <div className="market-departments" role="group" aria-label={t('Departments', 'Reparti')}>
+      <button
+        type="button"
+        className="market-all"
+        aria-pressed={!active}
+        onClick={() => choose('')}
+      >
+        <span>{t('All departments', 'Tutti i reparti')}</span>
+        <b>{total}</b>
+      </button>
+      {Object.entries(categories).map(([id, labels]) => (
+        <button
+          type="button"
+          key={id}
+          className="market-dept"
+          aria-pressed={id === active}
+          onClick={() => choose(id)}
+        >
+          <img src={itemArt(categoryArt[id])} alt="" width="42" height="42" />
+          <span>{labels[l]}</span>
+          <b>{counts[id]}</b>
+        </button>
+      ))}
+    </div>
   );
+}
+
+export function Armory({
+  c,
+  lang,
+  t,
+  update,
+  notice,
+  itemArt = itemIcon,
+  funds,
+  filters,
+  setFilters,
+}) {
+  const [page, setPage] = useState(0),
+    [chosen, setChosen] = useState(null);
+  const l = langIndex(lang),
+    { results, counts, amounts, total } = browseCatalog(index, filters, funds, c.inventory);
   const pages = Math.ceil(results.length / pageSize),
-    window = results.slice(page * pageSize, (page + 1) * pageSize);
-  const selected = window.find((i) => i.key === chosen) || window[0];
-  const qty = new Map();
-  for (const item of c.inventory) qty.set(item.key, (qty.get(item.key) || 0) + 1);
+    activePage = Math.max(0, Math.min(pages - 1, page));
+  const start = activePage * pageSize,
+    end = Math.min(start + pageSize, results.length);
+  const filtered = Object.keys(initialFilters).some((key) => filters[key] !== initialFilters[key]);
+  function filter(patch) {
+    setFilters((current) => ({ ...current, ...patch }));
+    setPage(0);
+  }
   function buy(item) {
     update({ inventory: [...c.inventory, item] });
+    setChosen(null);
     notice?.(t('Added to loadout', 'Aggiunto alla dotazione') + ' · ' + item.label[l]);
   }
   return (
-    <Section title={t('Equipment catalog', 'Catalogo dotazioni')} reference="pp. 61–93, 133–143">
-      <div className="armory-filters">
-        <label className="field">
-          {t('Category', 'Categoria')}
-          <select
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
-              setPage(0);
-            }}
-          >
-            <option value="">{t('All categories', 'Tutte le categorie')}</option>
-            {Object.entries(categories).map(([id, label]) => (
-              <option key={id} value={id}>
-                {label[l]}
-              </option>
-            ))}
-          </select>
-        </label>
+    <Section
+      title={t('Equipment catalog', 'Catalogo dotazioni')}
+      reference="pp. 61–93, 133–143"
+      className="market-catalog"
+    >
+      <Departments
+        {...{ counts, total, lang, t, itemArt }}
+        active={filters.category}
+        choose={(category) => filter({ category })}
+      />
+      <div className="market-filters">
         <label className="field">
           {t('Find equipment', 'Cerca equipaggiamento')}
           <input
             type="search"
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              setPage(0);
-            }}
-            placeholder={t('Item name…', 'Nome articolo…')}
+            value={filters.query}
+            onChange={(e) => filter({ query: e.target.value })}
+            placeholder={t(
+              'Name or description, in English or Italian',
+              'Nome o descrizione, in italiano o inglese',
+            )}
+          />
+        </label>
+        <label className="field">
+          {t('Maximum price (eb)', 'Prezzo massimo (eb)')}
+          <input
+            type="number"
+            step=".01"
+            min="0"
+            value={filters.maxPrice}
+            onChange={(e) => filter({ maxPrice: e.target.value })}
           />
         </label>
       </div>
-      {selected ? (
-        <div className="armory-browse">
-          <div>
-            <div className="armory-grid">
-              {window.map((entry) => (
-                <button
-                  type="button"
-                  key={entry.key}
-                  className="armory-card"
-                  aria-pressed={selected.key === entry.key}
-                  onClick={() => setChosen(entry.key)}
-                >
-                  <span className="armory-card-image">
-                    <img width="52" height="52" src={itemArt(entry.key)} alt="" />
-                  </span>
-                  <span className="armory-card-info">
-                    <strong>{entry.label[l]}</strong>
-                    <span>
-                      {amt(installedPrice(entry), lang)} eb
-                      {qty.get(entry.key) ? ' · ×' + qty.get(entry.key) : ''}
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
-            {pages > 1 && (
-              <div className="armory-pages">
-                <button
-                  className="button secondary"
-                  type="button"
-                  disabled={page === 0}
-                  onClick={() => setPage(page - 1)}
-                  aria-label={t('Previous results', 'Risultati precedenti')}
-                >
-                  ←
-                </button>
-                <span>
-                  {page * pageSize + 1}–{Math.min(results.length, (page + 1) * pageSize)} /{' '}
-                  {results.length}
-                </span>
-                <button
-                  className="button secondary"
-                  type="button"
-                  disabled={page + 1 >= pages}
-                  onClick={() => setPage(page + 1)}
-                  aria-label={t('Next results', 'Risultati successivi')}
-                >
-                  →
-                </button>
-              </div>
-            )}
-          </div>
-          <ItemDetail
-            entry={selected}
-            key={selected.key}
-            c={c}
-            lang={lang}
-            t={t}
-            onBuy={buy}
-            itemArt={itemArt}
+      <div className="market-switches">
+        <label>
+          <input
+            type="checkbox"
+            checked={filters.affordable}
+            onChange={(e) => filter({ affordable: e.target.checked })}
           />
-        </div>
+          {t('Within budget', 'Nel mio budget')}
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={filters.owned}
+            onChange={(e) => filter({ owned: e.target.checked })}
+          />
+          {t('In my loadout', 'Nella mia dotazione')}
+        </label>
+        <button
+          type="button"
+          disabled={!filtered}
+          className="rules-link"
+          onClick={() => filter(initialFilters)}
+        >
+          {t('Reset filters', 'Azzera filtri')}
+        </button>
+      </div>
+      <div className="market-result-count" role="status">
+        {results.length === 1
+          ? t('1 result', '1 risultato')
+          : results.length + ' ' + t('results', 'risultati')}
+      </div>
+      {results.length > 0 ? (
+        <>
+          <div className="market-products">
+            {results.slice(start, end).map((entry) => (
+              <button
+                type="button"
+                className="market-card"
+                key={entry.key}
+                aria-haspopup="dialog"
+                onClick={() => setChosen(entry)}
+              >
+                <span className="market-card-art">
+                  <img width="66" height="66" loading="lazy" src={itemArt(entry.key)} alt="" />
+                </span>
+                <span className="market-card-text">
+                  <strong>{entry.label[l]}</strong>
+                  <span>{amt(installedPrice(entry), lang)} eb</span>
+                </span>
+                {amounts.has(entry.key) && (
+                  <small className="market-quantity">
+                    {t('Owned', 'In dotazione')} ×{amounts.get(entry.key)}
+                  </small>
+                )}
+              </button>
+            ))}
+          </div>
+          {pages > 1 && (
+            <div className="armory-pages">
+              <button
+                className="button secondary"
+                type="button"
+                aria-label={t('Previous results', 'Risultati precedenti')}
+                disabled={activePage === 0}
+                onClick={() => setPage(activePage - 1)}
+              >
+                ←
+              </button>
+              <span>
+                {start + 1}–{end} / {results.length}
+              </span>
+              <button
+                className="button secondary"
+                type="button"
+                aria-label={t('Next results', 'Risultati successivi')}
+                disabled={end === results.length}
+                onClick={() => setPage(activePage + 1)}
+              >
+                →
+              </button>
+            </div>
+          )}
+        </>
       ) : (
-        <p className="rules-empty" role="status">
+        <p className="rules-empty">
           {t(
-            'No matching items. Change the name or category.',
-            'Nessun articolo corrisponde. Cambia nome o categoria.',
+            'Try a different department, price or search term.',
+            'Prova un altro reparto, prezzo o termine di ricerca.',
           )}
         </p>
       )}
       <ManualItem
-        key={category}
-        category={category}
+        key={filters.category}
+        category={filters.category}
         lang={lang}
         t={t}
         onBuy={buy}
         itemArt={itemArt}
       />
+      {chosen && (
+        <MarketItem
+          item={chosen}
+          {...{ lang, t, itemArt, funds }}
+          onBuy={buy}
+          onClose={() => setChosen(null)}
+        />
+      )}
     </Section>
   );
 }

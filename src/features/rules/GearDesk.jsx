@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 import { amt, finances, itemTitle, langIndex } from '../../rules.js';
 import { market } from '../../market.js';
 import { itemIcon } from '../../art/itemIcons.js';
 import { Armory } from './Armory.jsx';
 import { Finances } from './Finances.jsx';
 import { Loadout } from './Loadout.jsx';
+import { initialFilters, startingFundsReady } from './market-browser.js';
+import './market.css';
 
 function Receipt({ c, lang, t, itemArt = itemIcon }) {
   const f = finances(c),
@@ -19,7 +21,7 @@ function Receipt({ c, lang, t, itemArt = itemIcon }) {
       <div className="receipt-head">
         <h4>{t('Purchase receipt', 'Scontrino acquisti')}</h4>
         <small>
-          {items.length} {t('items', 'articoli')}
+          {items.length} {items.length === 1 ? t('item', 'articolo') : t('items', 'articoli')}
         </small>
       </div>
       <dl>
@@ -74,43 +76,92 @@ function Receipt({ c, lang, t, itemArt = itemIcon }) {
 
 export function GearDesk(props) {
   const { c, t, lang } = props,
-    [view, setView] = useState('catalog');
-  const pages = [
-    ['catalog', t('Catalog', 'Catalogo')],
-    ['loadout', t('Loadout', 'Dotazione') + ' (' + c.inventory.length + ')'],
-    ['funds', t('Funds', 'Fondi')],
-  ];
+    ready = startingFundsReady(c),
+    funds = finances(c);
+  const [filters, setFilters] = useState(initialFilters);
+  const [view, setView] = useState(() => (ready ? 'market' : 'funds'));
+  const fundsTab = useRef(null),
+    marketTab = useRef(null),
+    loadout = useRef(null);
+  function openMarket() {
+    setView('market');
+    marketTab.current?.focus();
+  }
+  function openFunds() {
+    setView('funds');
+    fundsTab.current?.focus();
+  }
   return (
     <div className="rules-layout gear-desk">
       <div
-        className="rules-modes gear-modes"
+        className="market-workflow"
         role="group"
         aria-label={t('Equipment workbench', 'Banco del mercato')}
       >
-        {pages.map(([id, label]) => (
-          <button type="button" key={id} aria-pressed={id === view} onClick={() => setView(id)}>
-            {label}
-          </button>
-        ))}
+        <button ref={fundsTab} aria-pressed={view === 'funds'} type="button" onClick={openFunds}>
+          {t('Funds', 'Fondi')}
+        </button>
+        <button
+          ref={marketTab}
+          disabled={!ready}
+          aria-pressed={view === 'market'}
+          type="button"
+          onClick={openMarket}
+        >
+          {t('Catalog & loadout', 'Catalogo e dotazione')}
+        </button>
       </div>
-      {view !== 'funds' && (!c.payday || !c.jobRoll) && (
-        <div className="rules-funds-call">
-          <span>
-            {t('Starting pay has not been rolled.', 'I fondi iniziali sono ancora da determinare.')}
-          </span>
-          <button className="rules-link" type="button" onClick={() => setView('funds')}>
-            {t('Set up funds', 'Determina i fondi')} →
-          </button>
-        </div>
-      )}
-      {view === 'catalog' ? (
-        <Armory {...props} />
-      ) : view === 'funds' ? (
-        <Finances {...props} />
+      {view === 'funds' ? (
+        <>
+          <Finances {...props} />
+          <div className="market-progress">
+            {!ready && (
+              <p>
+                {t(
+                  'Set both dice to determine your starting funds.',
+                  'Indica entrambi i dadi per determinare i fondi iniziali.',
+                )}
+              </p>
+            )}
+            <button type="button" className="button primary" disabled={!ready} onClick={openMarket}>
+              {t('Open the market', 'Apri il mercato')} →
+            </button>
+          </div>
+        </>
       ) : (
-        <Loadout {...props} />
+        <>
+          <section
+            className="market-wallet"
+            aria-label={t('Shopping budget', 'Budget per gli acquisti')}
+          >
+            <div>
+              <small>{t('Cash remaining', 'Saldo residuo')}</small>
+              <strong className={funds.balance < 0 ? 'market-over' : ''}>
+                {ready ? amt(funds.balance, lang) + ' eb' : '—'}
+              </strong>
+            </div>
+            {funds.allowance > 0 && (
+              <div>
+                <small>{t('Cyberware credit', 'Credito cyberware')}</small>
+                <strong>{amt(funds.allowance - funds.covered, lang)} eb</strong>
+              </div>
+            )}
+            <div className="market-shortcuts">
+              <button type="button" className="rules-link" onClick={openFunds}>
+                {ready ? t('Edit funds', 'Modifica fondi') : t('Set up funds', 'Determina i fondi')}
+              </button>
+              <button type="button" className="rules-link" onClick={() => loadout.current?.focus()}>
+                {t('View loadout', 'Vai alla dotazione')} ({c.inventory.length}) ↓
+              </button>
+            </div>
+          </section>
+          <Armory {...props} {...{ funds, filters, setFilters }} />
+          <div tabIndex={-1} ref={loadout} className="market-loadout">
+            <Loadout {...props} />
+          </div>
+          <Receipt c={c} t={t} lang={lang} itemArt={props.itemArt} />
+        </>
       )}
-      <Receipt c={c} t={t} lang={lang} itemArt={props.itemArt} />
     </div>
   );
 }

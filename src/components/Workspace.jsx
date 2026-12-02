@@ -5,16 +5,18 @@ export function WorkspaceHeader({ view, lang, t, onView, onLanguage, art }) {
   return (
     <header className="top">
       <div className="top-in">
-        <a className="brand" href="#builder" onClick={() => onView('builder')}>
-          <span aria-hidden="true">▰</span> STREETFOLIO
-          <span className="cursor" aria-hidden="true">
-            _
-          </span>
-        </a>
         {art.logo && (
-          <span className="edition-lockup">
-            {t('for', 'per')} <img src={art.logo} alt="Cyberpunk 2020" />
-          </span>
+          <a
+            className="brand"
+            href="#builder"
+            onClick={() => onView('builder')}
+            aria-label={t(
+              'Cyberpunk 2020 character builder',
+              'Creatore di personaggi Cyberpunk 2020',
+            )}
+          >
+            <img className="brand-logo" src={art.logo} alt="Cyberpunk 2020" />
+          </a>
         )}
         <nav aria-label={t('Workspace', 'Area di lavoro')}>
           {[

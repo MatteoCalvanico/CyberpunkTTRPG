@@ -128,7 +128,7 @@ export function useDossiers(lang) {
         .trim()
         .replace(/[^\p{L}\p{N} _-]/gu, '')
         .trim()
-        .slice(0, 75) || 'streetfolio') + '.zip';
+        .slice(0, 75) || 'dossier') + '.zip';
     document.body.append(link);
     link.click();
     link.remove();

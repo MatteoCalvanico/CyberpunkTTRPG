@@ -1,11 +1,11 @@
 .rules-layout {
-  --r-surface: #191f1b;
-  --r-inset: #101612;
-  --r-line: #434c41;
-  --r-pale: #e5e9db;
-  --r-muted: #b2bbaa;
-  --r-accent: #c7e77e;
-  --r-alert: #ff987d;
+  --r-surface: var(--panel);
+  --r-inset: var(--inset);
+  --r-line: var(--line);
+  --r-pale: var(--ink);
+  --r-muted: var(--muted);
+  --r-accent: var(--accent);
+  --r-alert: var(--alert);
   --r-mono: var(--mono, ui-monospace, monospace);
   display: grid;
   min-width: 0;
@@ -108,7 +108,7 @@
 }
 .rules-layout .primary {
   background: var(--r-accent);
-  color: #15200f;
+  color: var(--inset);
   border: 1px solid var(--r-accent);
 }
 .rules-inline {
@@ -121,16 +121,14 @@
   flex: 1 1 11rem;
   max-width: 24rem;
 }
-.rules-inline > span[role='alert'],
-.rules-warning {
+.rules-inline > span[role='alert'] {
   color: var(--r-alert);
   margin: 0;
 }
 .rules-inline .field:has(input[type='number']) {
   max-width: 10rem;
 }
-.rules-layout .field-grid,
-.armory-filters {
+.rules-layout .field-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 0.8rem;
@@ -195,12 +193,12 @@
   height: 0.55rem;
   appearance: none;
   border: 0;
-  background: #344033;
+  background: #393939;
   color: var(--r-accent);
   accent-color: var(--r-accent);
 }
 .rules-budget progress::-webkit-progress-bar {
-  background: #344033;
+  background: #393939;
 }
 .rules-budget progress::-webkit-progress-value {
   background: var(--r-accent);
@@ -266,7 +264,7 @@
   min-width: 0;
   height: 100%;
   flex: 1 1 0;
-  background: #354034;
+  background: #424242;
 }
 .rules-signal .lit {
   background: var(--r-accent);
@@ -283,7 +281,7 @@
   padding: 0;
   border: 1px solid var(--r-line);
   border-radius: 0;
-  background: #252d24;
+  background: var(--surface-raised);
   color: var(--r-pale);
   min-height: 33px;
   min-width: 31px;
@@ -380,8 +378,7 @@
   display: grid;
   gap: 0.22rem;
 }
-.rules-ranks small,
-.armory-inspector > small {
+.rules-ranks small {
   font: 0.68rem var(--r-mono);
   letter-spacing: 0.06em;
   color: var(--r-muted);
@@ -446,8 +443,7 @@
   padding: 0.65rem;
   background: var(--r-inset);
 }
-.rules-metrics dt,
-.armory-specs dt {
+.rules-metrics dt {
   color: var(--r-muted);
   font-size: 0.82rem;
 }
@@ -456,81 +452,19 @@
   overflow-wrap: anywhere;
   font: 600 1rem var(--r-mono);
 }
-.rules-funds-call {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.6rem;
-  padding: 0.55rem 0.85rem;
-  border-left: 3px solid var(--r-alert);
-  background: var(--r-surface);
-  font-size: 0.9rem;
-}
-.armory-filters {
-  margin: 0.7rem 0 1rem;
-}
-.armory-browse {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(12rem, 0.85fr);
-  gap: 0.8rem;
-  align-items: start;
-}
-.armory-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-.armory-card {
-  display: grid;
-  text-align: left;
-  align-content: start;
-  padding: 0;
-  background: var(--r-inset);
-  color: var(--r-pale);
-  border: 1px solid var(--r-line);
-  border-radius: 0;
-  overflow: hidden;
-}
-.armory-card[aria-pressed='true'] {
-  border-color: var(--r-accent);
-  box-shadow: inset 0 -2px var(--r-accent);
-}
-.armory-card-image,
-.armory-scan,
 .loadout-image {
   display: grid;
   place-items: center;
-  background-color: #17221b;
+  background-color: var(--inset);
   background-image:
-    linear-gradient(#3f59422f 1px, transparent 1px),
-    linear-gradient(90deg, #3f59422f 1px, transparent 1px);
+    linear-gradient(#ffffff14 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff14 1px, transparent 1px);
   background-size: 12px 12px;
 }
-.armory-card-image {
-  height: 70px;
-  border-bottom: 1px solid var(--r-line);
-}
-.armory-card-image img,
-.armory-scan img,
 .loadout-image img,
 .armory-icon-choice img,
 .rules-receipt img {
   object-fit: contain;
-}
-.armory-card-info {
-  display: grid;
-  gap: 4px;
-  padding: 0.53rem 0.65rem 0.65rem;
-}
-.armory-card-info strong {
-  font-size: 0.91rem;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-.armory-card-info > span {
-  font: 0.78rem var(--r-mono);
-  color: var(--r-accent);
 }
 .armory-pages {
   display: flex;
@@ -543,56 +477,11 @@
   font: 0.75rem var(--r-mono);
   color: var(--r-muted);
 }
-.armory-inspector {
-  display: grid;
-  align-content: start;
-  gap: 0.55rem;
-  background: var(--r-inset);
-  border: 1px solid var(--r-line);
-  padding: 0.82rem;
-}
-.armory-scan {
-  height: 100px;
-  border: 1px solid var(--r-line);
-  margin-bottom: 0.22rem;
-}
-.armory-scan img {
-  max-height: 90%;
-  max-width: 80%;
-}
-.armory-inspector h4 {
-  font-size: 1.45rem;
-}
-.armory-price {
-  font: 700 1.34rem var(--r-mono);
-  color: var(--r-accent);
-}
-.armory-price small {
-  font-size: 0.76rem;
-}
-.armory-specs {
-  margin: 0;
-  padding: 0.55rem 0;
-  border-block: 1px solid var(--r-line);
-  display: grid;
-  gap: 0.3rem;
-}
-.armory-specs > div,
 .rules-receipt dl > div {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
   align-items: baseline;
-}
-.armory-specs dd {
-  margin: 0;
-  text-align: right;
-  font-size: 0.85rem;
-}
-.armory-inspector p {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.35;
 }
 .armory-icon-choice {
   display: flex;
@@ -654,9 +543,9 @@
   margin-top: 1.1rem;
 }
 .rules-receipt {
-  box-shadow: inset 3px 0 #9caa85;
-  border: 1px solid #57624d;
-  background: #252c23;
+  box-shadow: inset 3px 0 var(--accent);
+  border: 1px solid var(--line);
+  background: var(--panel);
   color: var(--r-pale);
   padding: 0.9rem 1.15rem;
   font: 0.83rem/1.35 var(--r-mono);
@@ -666,7 +555,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem;
-  border-bottom: 1px dashed #737f69;
+  border-bottom: 1px dashed var(--line);
   padding-bottom: 0.5rem;
 }
 .rules-receipt dl {
@@ -689,7 +578,7 @@
 }
 .rules-receipt .receipt-balance {
   margin-top: 0.25rem;
-  border-top: 1px dashed #737f69;
+  border-top: 1px dashed var(--line);
   padding-top: 0.55rem;
   font-weight: 700;
   color: var(--r-accent);
@@ -698,40 +587,8 @@
   .rules-ranks {
     grid-template-columns: minmax(0, 1fr);
   }
-  .armory-browse {
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.84fr);
-  }
 }
 @container (max-width:490px) {
-  .armory-browse {
-    grid-template-columns: 1fr;
-  }
-  .armory-inspector {
-    grid-template-columns: minmax(5rem, 0.48fr) minmax(0, 1fr);
-    align-items: start;
-  }
-  .armory-scan {
-    grid-row: span 3;
-    height: 100%;
-    min-height: 76px;
-    margin: 0;
-  }
-  .armory-inspector :is(p, dl, label, button) {
-    grid-column: 1/-1;
-  }
-  .armory-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .armory-card-image {
-    height: 54px;
-  }
-  .armory-card-image img {
-    height: 38px;
-    width: 38px;
-  }
-  .armory-card-info {
-    padding: 0.4rem;
-  }
   .rules-ranks .rules-stepper {
     grid-template-columns: 2rem minmax(2rem, 1fr) 2rem;
   }
@@ -746,8 +603,7 @@
   }
 }
 @container (max-width:365px) {
-  .rules-channels,
-  .armory-grid {
+  .rules-channels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rules-budget {
