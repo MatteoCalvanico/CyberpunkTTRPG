@@ -8,6 +8,8 @@ Create a character for the **Cyberpunk 2020 tabletop RPG** and use the same doss
 
 ## Open the app
 
+[Open the character creator on GitHub Pages](https://matteocalvanico.github.io/CyberpunkTTRPG/). Updates to `main` go live after the tests and build pass. To move a local character to the hosted app, export its ZIP and import it on the site.
+
 **Prepared Desktop copy or downloaded app package.** On macOS, double-click `Start.command`. You can also run `python3 serve.py --open` on macOS or Linux, or `py -3 serve.py --open` on Windows. The built app needs Python 3.9+ and a recent browser.
 
 **Fresh source checkout.** Install Node.js 22.12+ and Python 3.9+, then run these commands in the project folder. The first install downloads the development dependencies.

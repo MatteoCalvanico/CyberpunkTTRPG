@@ -8,6 +8,8 @@ Crea un personaggio per il **gioco di ruolo da tavolo Cyberpunk 2020** e usa lo 
 
 ## Apri l’app
 
+[Apri il creatore di personaggi su GitHub Pages](https://matteocalvanico.github.io/CyberpunkTTRPG/). Gli aggiornamenti di `main` vanno online dopo i test e la compilazione. Per portare sul sito un personaggio creato in locale, esporta il suo ZIP e importalo nella versione online.
+
 **Copia pronta sul Desktop o pacchetto scaricato.** Su macOS fai doppio clic su `Start.command`. Puoi anche eseguire `python3 serve.py --open` su macOS o Linux, oppure `py -3 serve.py --open` su Windows. Per avviare l’app già compilata servono Python 3.9+ e un browser recente.
 
 **Prima apertura dai sorgenti.** Installa Node.js 22.12+ e Python 3.9+, poi esegui questi comandi nella cartella del progetto. Al primo avvio, `npm ci` scarica le dipendenze di sviluppo.
