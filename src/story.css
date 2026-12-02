@@ -1,0 +1,64 @@
+.story-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1.2rem;
+}
+.story-tabs button {
+  min-height: 2.6rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: .35rem .85rem;
+  cursor: pointer;
+}
+.story-tabs button[aria-pressed="true"] { background: #232321; color: #fffaf1; }
+.story-panel { margin-block: 0 1rem; }
+.story-panel .field-grid, .story-relative .field-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1rem;
+}
+.story-panel .field { min-width: 0; }
+.story-panel input, .story-panel select, .story-panel textarea { min-width: 0; max-width: 100%; }
+.story-panel input[type="file"] { width: 100%; }
+.story-panel-head, .story-year-status {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.1rem;
+  margin-bottom: 1rem;
+}
+.story-panel h3 { margin: 0 0 .45rem; }
+.story-panel p { margin: .25rem 0 .8rem; }
+.story-panel-head p { max-width: 60ch; }
+.story-wide { grid-column: 1 / -1; }
+.story-age { display: flex; gap:.4rem; align-items: center; }
+.story-age input { flex:1; width:4rem; }
+.story-age button { flex-shrink: 0; }
+.story-action { min-height: 2.5rem; }
+.story-relative { margin: 1.1rem 0 0; min-width: 0; border: 1px solid #a6a197; padding:.7rem; }
+.story-relative legend { padding:0 .4rem; font-weight: 650; }
+.story-year-bar { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.8rem; margin-bottom:1rem; }
+.story-year-bar input { width:8rem; }
+.story-year-status { align-items:center; padding-top:.7rem; border-top:1px solid #b3ada3; }
+.story-check { display:flex; align-items:center; gap:.6rem; }
+.story-extra { padding-block: .6rem; }
+.story-extra summary { cursor:pointer; font-weight: 650; padding:.5rem 0; }
+.story-extra .field { margin-top:.5rem; }
+.story-portrait { display:grid; grid-template-columns:minmax(8rem,10rem) minmax(0,1fr); align-items:start; gap:1.3rem; }
+.story-portrait figure { margin:0; }
+.story-portrait img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#e4e0d7; }
+.story-portrait figcaption { margin-top:.4rem; }
+.story-portrait .field { margin:.8rem 0; }
+@media (max-width:640px) {
+  .story-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .story-panel .field-grid, .story-relative .field-grid { grid-template-columns:minmax(0,1fr); }
+  .story-portrait { grid-template-columns:1fr; }
+  .story-portrait figure { max-width:9rem; }
+  .story-year-bar { gap:.45rem; }
+  .story-year-bar input { width:5rem; }
+}

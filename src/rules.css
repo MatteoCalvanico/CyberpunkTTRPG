@@ -1,0 +1,28 @@
+.rule-panel { margin-block: 0 1.15rem; padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; }
+.rule-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.rule-heading h3 { margin: 0; }
+.rule-heading small { white-space: nowrap; font-size: .73rem; }
+.rule-panel p { margin-block: .7rem 1rem; }
+.rule-actions { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .65rem; }
+.rule-actions .rule-field { flex: 1 1 9rem; }
+.rule-field { display: grid; gap: .35rem; min-width: 0; align-content: end; }
+.rule-field > span { white-space: normal; }
+.rule-field input, .rule-field select { min-width: 0; max-width: 100%; width: 100%; }
+.rule-stat-grid, .rule-skill-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .75rem; }
+.rule-meters { display: flex; flex-wrap: wrap; gap: 1rem 1.7rem; margin: 1rem 0; padding-block: .75rem; border-block: 1px solid currentColor; }
+.rule-meters div { display: grid; gap: .1rem; }
+.rule-meters dt { font-size: .83rem; }
+.rule-meters dd { font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.rule-panel details { margin-top: 1rem; }
+.rule-panel details > summary { cursor: pointer; display: list-item; font-weight: 600; }
+.rule-panel details .field-grid { margin-block: .8rem; }
+.rule-inventory { list-style: none; padding: 0; margin: .75rem 0; }
+.rule-inventory li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem; padding-block: .6rem; border-bottom: 1px solid #c5c2b9; }
+.rule-inventory li > div:first-child { display: grid; overflow-wrap: anywhere; min-width: 0; }
+.rule-inventory li > div > span { font-size: .84rem; }
+.rule-inventory .button, .rule-entry .button { min-width: 2.5rem; min-height: 2.5rem; padding: .3rem .6rem; }
+.rule-check { display: inline-flex; gap: .45rem; align-items: center; }
+.rule-check input { width: auto; }
+.rule-entry { display: flex; gap: .65rem; align-items: end; }
+.rule-entries { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap: .6rem; }
+.rule-entry .rule-field { flex: 1; }
