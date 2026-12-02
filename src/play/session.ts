@@ -153,6 +153,7 @@ export function sessionValues(c: Character, state = sessionFor(c)) {
     btm: d.btm,
     run: d.run,
     leap: d.leap,
+    vertical: d.vertical,
     carry: d.carry,
     lift: d.lift,
   };

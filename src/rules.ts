@@ -231,6 +231,97 @@ function matchingDice(c: Character) {
   );
 }
 
+// Use the same installation constraints for the final review and the market.
+function countHardware(items: readonly InventoryItem[], added?: CatalogItem) {
+  const counts = new Map<string, number>();
+  let optics = 0;
+  function count(key: string) {
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    if (market[key]?.requires === 'eye') optics++;
+  }
+  for (const item of items) count(item.key);
+  if (added) count(added.key);
+  return { counts, optics };
+}
+function implantIssue(key: string, hardware: ReturnType<typeof countHardware>, lang: Lang) {
+  const { counts, optics } = hardware;
+  const n = (k: string) => counts.get(k) ?? 0;
+  const entry = market[key];
+  const l = langIndex(lang);
+  if (entry?.requires && !n(entry.requires)) {
+    const base = market[entry.requires].label[l];
+    return lang === 'en'
+      ? `Install the base implant first: ${base}.`
+      : `Installa prima l’impianto base: ${base}.`;
+  }
+  if (entry?.requires === 'eye' && optics > 4 * n('eye'))
+    return [
+      'Each cyberoptic supports four options. Free an option slot first.',
+      'Ogni cyberocchio supporta quattro opzioni. Libera prima uno spazio.',
+    ][l];
+  if (key === 'eye' && n(key) > 2)
+    return [
+      'Both cyberoptic mounts are occupied.',
+      'Entrambi gli innesti per cyberocchi sono occupati.',
+    ][l];
+  if (
+    ['processor', 'lace', 'skinweave', 'subdermal', 'audio', 'shoulders'].includes(key) &&
+    n(key) > 1
+  )
+    return [
+      `Only one ${entry.label[0]} can be installed.`,
+      `Puoi installare una sola unità di ${entry.label[1]}.`,
+    ][l];
+  const boosters = ['kerenzikov1', 'kerenzikov2', 'sandevistan'];
+  if (boosters.includes(key) && sum(boosters.map(n)) > 1)
+    return [
+      'Only one reflex booster system can be installed (p. 81).',
+      'Puoi installare un solo sistema di potenziamento dei riflessi (p. 81).',
+    ][l];
+  if (key === 'cyberarm' && n(key) > 2 + 2 * Math.min(1, n('shoulders')))
+    return [
+      'All available cyberarm mounts are occupied.',
+      'Tutti gli innesti per braccia cibernetiche sono occupati.',
+    ][l];
+  if (key === 'cyberleg' && n(key) > 2)
+    return [
+      'Both cyberleg mounts are occupied.',
+      'Entrambi gli innesti per gambe cibernetiche sono occupati.',
+    ][l];
+  if (['hand', 'hand-tool'].includes(key) && n('hand') + n('hand-tool') > n('cyberarm'))
+    return [
+      'Each cyberarm supports one hand attachment.',
+      'Ogni braccio cibernetico supporta una sola mano.',
+    ][l];
+  if (['foot', 'foot-tool'].includes(key) && n('foot') + n('foot-tool') > n('cyberleg'))
+    return [
+      'Each cyberleg supports one foot attachment.',
+      'Ogni gamba cibernetica supporta un solo piede.',
+    ][l];
+}
+export function installBlock(items: readonly InventoryItem[], entry: CatalogItem, lang: Lang) {
+  return entry.category === 'cyber'
+    ? implantIssue(entry.key, countHardware(items, entry), lang)
+    : undefined;
+}
+export function wearBlock(
+  areas: ReturnType<typeof armorData>['byArea'],
+  entry: CatalogItem,
+  lang: Lang,
+) {
+  const l = langIndex(lang);
+  for (const id of entry.areas ?? []) {
+    const zone = areas[id] ?? [],
+      where = locations[id][l];
+    if (zone.length >= 3)
+      return [
+        `${where} already has three armor layers.`,
+        `${where} ha già tre strati di protezione.`,
+      ][l];
+    if (entry.hard && zone.some((i) => i.hard))
+      return [`${where} already has hard armor.`, `${where} ha già una protezione rigida.`][l];
+  }
+}
 export function ruleIssues(step: StepId, c: Character, lang: Lang) {
   const l = langIndex(lang),
     issues: string[] = [];
@@ -319,51 +410,20 @@ export function ruleIssues(step: StepId, c: Character, lang: Lang) {
         'A Empatia zero il personaggio passa all’arbitro. Verifica gli impianti.',
       );
     const items = inventory(c),
-      counts = new Map<string, number>(),
       decks = new Map<string, { index: number; capacity: number }>(),
       usedBy = new Map<string, number>();
     items.forEach((i, index) => {
-      counts.set(i.key, (counts.get(i.key) || 0) + 1);
       if (market[i.key]?.capacity)
         decks.set(i.uid, { index, capacity: market[i.key].capacity || 0 });
       if (i.deck) usedBy.set(i.deck, (usedBy.get(i.deck) || 0) + value(market[i.key]?.mu));
     });
-    const count = (key: string | undefined) => (key && counts.get(key)) || 0;
-    if (items.some((i) => market[i.key]?.requires && !count(market[i.key].requires)))
-      issue(
-        'An installed option is missing its base implant.',
-        'A un’opzione installata manca l’impianto base.',
-      );
-    if (items.filter((i) => market[i.key]?.requires === 'eye').length > 4 * count('eye'))
-      issue(
-        'Each cyberoptic supports four option slots.',
-        'Ogni cyberocchio dispone di quattro spazi per opzioni.',
-      );
-    if (
-      count('eye') > 2 ||
-      ['processor', 'lace', 'skinweave', 'subdermal', 'audio', 'shoulders'].some(
-        (key) => count(key) > 1,
-      )
-    )
-      issue('Review duplicate base implants.', 'Controlla i duplicati degli impianti base.');
-    if (count('kerenzikov1') + count('kerenzikov2') + count('sandevistan') > 1)
-      issue(
-        'Choose one reflex booster system (p. 81).',
-        'Scegli un solo sistema di potenziamento dei riflessi (p. 81).',
-      );
-    if (count('cyberleg') > 2 || count('cyberarm') > 2 + 2 * Math.min(1, count('shoulders')))
-      issue(
-        'The cyberlimbs exceed the available mounts.',
-        'Gli arti cibernetici superano gli innesti disponibili.',
-      );
-    if (
-      count('hand') + count('hand-tool') > count('cyberarm') ||
-      count('foot') + count('foot-tool') > count('cyberleg')
-    )
-      issue(
-        'Check the number of hand or foot attachments.',
-        'Controlla il numero di mani e piedi collegati agli arti.',
-      );
+    const hardware = countHardware(items);
+    const problems = new Set<string>();
+    for (const key of hardware.counts.keys()) {
+      const problem = implantIssue(key, hardware, lang);
+      if (problem) problems.add(problem);
+    }
+    issues.push(...problems);
     if (
       items.some(
         (i) =>

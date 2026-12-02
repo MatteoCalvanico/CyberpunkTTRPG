@@ -5,6 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   rulesSummary,
+  installBlock,
+  wearBlock,
   roles,
   finances,
   derived,
@@ -218,4 +220,18 @@ test('quick career allocation and catalog purchases create valid v1 dossier fiel
   const next = removePurchase(items, deck.uid);
   assert.deepEqual(next, [{ ...program, deck: '' }, processor]);
   assert.equal(items[1].deck, deck.uid);
+});
+
+test('the creator identifies unavailable implants and armor while permitting recovery', () => {
+  const c = character();
+  assert.match(installBlock(c.inventory, market.sandevistan, 'it') ?? '', /impianto base/);
+  buy(c, 'processor', 2);
+  assert.equal(installBlock(c.inventory, market.sandevistan, 'it'), undefined);
+  buy(c, 'kerenzikov1', 1);
+  assert.match(installBlock(c.inventory, market.sandevistan, 'en') ?? '', /one reflex booster/);
+  assert.equal(installBlock(c.inventory, market.deck, 'en'), undefined);
+  buy(c, 'metal');
+  assert.match(wearBlock(derived(c).armor.byArea, market.metal, 'it') ?? '', /rigida/);
+  c.inventory[c.inventory.length - 1].worn = false;
+  assert.equal(wearBlock(derived(c).armor.byArea, market.metal, 'it'), undefined);
 });

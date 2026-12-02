@@ -1,0 +1,82 @@
+.session-market-modal {
+  width: min(52rem, calc(100% - 1rem));
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.session-market-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.session-market-modal > div {
+  container-type: inline-size;
+}
+.session-market-modal .modal-head {
+  align-items: center;
+}
+.session-market-wallet,
+.session-catalog-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+}
+.session-market-wallet {
+  border-block: 1px solid var(--rule);
+  padding-block: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+.session-market-wallet strong,
+.session-catalog-total strong {
+  font-family: var(--mono);
+}
+.session-market-feedback {
+  color: var(--accent);
+  margin: 0;
+}
+.session-market-feedback:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  border-block-end: 1px solid var(--rule);
+  z-index: 1;
+  padding-block: 0.4rem;
+  margin-block: 0.55rem;
+}
+.session-market-browser .armory-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block: 0.8rem;
+}
+.session-market-browser .armory-custom {
+  display: block;
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  margin-top: 0.85rem;
+}
+.session-market-browser .armory-custom summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.session-market-browser .armory-custom form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.6rem;
+}
+.session-market-browser .armory-icon-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.session-market-browser .armory-icon-choice select {
+  flex: 1;
+  min-width: 0;
+}
+.session-checkout {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 0.8rem;
+}
+.session-checkout small {
+  color: var(--muted);
+}

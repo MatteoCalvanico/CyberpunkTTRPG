@@ -1,29 +1,33 @@
+import { HintButton } from '../../components/ControlHint.tsx';
+import { unavailable } from '../../components/unavailable.ts';
 import type { Lang, Translate } from '../../model/types.ts';
 import type { CatalogItem, InventoryItem } from '../../model/rule-types.ts';
 import type { Funds } from './market-browser.ts';
-type PurchaseProps = {
+type Conditions = { installationReason?: string; humanity?: number; carryOnly?: boolean };
+type PurchaseProps = Conditions & {
   entry: CatalogItem;
   funds: Funds;
   t: Translate;
   lang: Lang;
   onBuy: (item: InventoryItem) => void;
 };
-type SheetProps = {
+type SheetProps = Conditions & {
+  children?: React.ReactNode;
   lang: Lang;
   t: Translate;
   itemArt: (key: string) => string;
   onClose: () => void;
 } & (
-  | {
-      owned?: false;
-      preview?: false;
-      item: CatalogItem;
-      funds: Funds;
-      onBuy: PurchaseProps['onBuy'];
-    }
-  | { owned?: false; preview: true; item: CatalogItem; funds?: never; onBuy?: never }
-  | { owned: true; preview?: false; item: InventoryItem; funds?: never; onBuy?: never }
-);
+    | {
+        owned?: false;
+        preview?: false;
+        item: CatalogItem;
+        funds: Funds;
+        onBuy: PurchaseProps['onBuy'];
+      }
+    | { owned?: false; preview: true; item: CatalogItem; funds?: never; onBuy?: never }
+    | { owned: true; preview?: false; item: InventoryItem; funds?: never; onBuy?: never }
+  );
 import { useState } from 'react';
 import { categories, implants, locations, market, surgeryFees } from '../../market.ts';
 import {
@@ -67,13 +71,44 @@ function specifications(entry: CatalogItem, lang: Lang, t: Translate) {
   return rows;
 }
 
-function Purchase({ entry, funds, t, lang, onBuy }: PurchaseProps) {
+function Purchase({
+  entry,
+  funds,
+  t,
+  lang,
+  onBuy,
+  installationReason,
+  humanity,
+  carryOnly,
+}: PurchaseProps) {
   const [loss, setLoss] = useState('roll');
   const results = allowedLoss(entry.humanity);
   const price = installedPrice(entry);
   const funding = purchaseFunding(entry.category, price, funds);
+  const hc = loss === 'roll' ? Math.min(...results) : Number(loss);
+  const reason =
+    installationReason ??
+    (funding.balance < 0
+      ? t(
+          `You need another ${amt(-funding.balance, lang)} eb for this purchase.`,
+          `Per questo acquisto mancano ${amt(-funding.balance, lang)} eb.`,
+        )
+      : entry.humanity && humanity !== undefined && hc > 0 && hc >= humanity
+        ? t(
+            'This Humanity Cost would reduce Empathy to zero. Review your implants.',
+            'Questo costo in Umanità porterebbe Empatia a zero. Rivedi gli impianti.',
+          )
+        : undefined);
   return (
     <div className="market-checkout">
+      {carryOnly && (
+        <p>
+          {t(
+            'The armor will be carried. Remove a worn layer before equipping it.',
+            'La protezione sarà trasportata. Rimuovi uno strato indossato prima di equipaggiarla.',
+          )}
+        </p>
+      )}
       {results.length > 1 && (
         <label className="field">
           {t('Humanity result', 'Risultato Umanità')}
@@ -97,9 +132,10 @@ function Purchase({ entry, funds, t, lang, onBuy }: PurchaseProps) {
           : t('Cash after purchase', 'Saldo dopo l’acquisto')}{' '}
         <strong>{amt(Math.abs(funding.balance), lang)} eb</strong>
       </p>
-      <button
+      <HintButton
         className="button primary"
         type="button"
+        {...unavailable(reason)}
         onClick={() =>
           onBuy(
             catalogPurchase(
@@ -111,7 +147,7 @@ function Purchase({ entry, funds, t, lang, onBuy }: PurchaseProps) {
         }
       >
         {t('Add to loadout', 'Aggiungi alla dotazione')} +
-      </button>
+      </HintButton>
     </div>
   );
 }
@@ -126,6 +162,10 @@ export function MarketItem({
   funds,
   onBuy,
   onClose,
+  children,
+  installationReason,
+  humanity,
+  carryOnly,
 }: SheetProps) {
   const entry = market[item.key],
     l = langIndex(lang);
@@ -168,7 +208,10 @@ export function MarketItem({
         </dl>
       )}
       {owned && entry && item.note && <p className="market-manual-note">{item.note}</p>}
-      {!owned && !preview && <Purchase {...{ entry, t, lang, funds, onBuy }} />}
+      {children}
+      {!owned && !preview && (
+        <Purchase {...{ entry, t, lang, funds, onBuy, installationReason, humanity, carryOnly }} />
+      )}
     </Modal>
   );
 }

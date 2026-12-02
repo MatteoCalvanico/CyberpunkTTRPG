@@ -1,3 +1,5 @@
+import { HintButton } from './ControlHint.tsx';
+import { unavailable } from './unavailable.ts';
 import type { Collection } from '../model/library.ts';
 import type { Artwork } from '../art/useArtwork.ts';
 import type { Character, Lang, StepId, Translate } from '../model/types.ts';
@@ -107,17 +109,23 @@ export function Sidebar({ c, lang, t, art, saveState, onStep, onExport, onCredit
       <ol className="index">
         {steps.map((s, i) => (
           <li key={s.id}>
-            <button
+            <HintButton
               type="button"
               data-step={s.id}
               aria-current={c.step === s.id ? 'step' : undefined}
-              disabled={i > c.furthest}
+              {...unavailable(
+                i > c.furthest &&
+                  t(
+                    `Complete “${steps[c.furthest].name[0]}” and continue to unlock later steps.`,
+                    `Completa «${steps[c.furthest].name[1]}» e prosegui per sbloccare le fasi successive.`,
+                  ),
+              )}
               onClick={() => move(s.id)}
             >
               <span className="index-num">{pad(i + 1)}</span>
               <span>{s.name[lang === 'it' ? 1 : 0]}</span>
               {c.step === s.id && <i aria-hidden="true" />}
-            </button>
+            </HintButton>
           </li>
         ))}
       </ol>

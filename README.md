@@ -35,7 +35,7 @@ Keep the launcher running during play. Use the same browser profile and local ad
 ## Bring a character to the table
 
 - **Roster** lists ready-to-play characters with their campaign and special ability rank. Open a character to play. **Drafts** shows unfinished characters and the creation step to resume.
-- **Play** opens the session sheet. Track wounds, expenses, Luck or ammunition as you play. Use the journal for your campaign name and notes from the table. The original dossier is available for reference.
+- **Play** opens the session sheet. Track wounds, expenses, Luck or ammunition as you play. Use the journal for your campaign name and notes from the table. To add equipment, browse the filterable catalog and check the projected balance at the agreed price. **Dossier** opens on current values and lets you switch to the original sheet.
 - **Advancement** records Improvement Points (IP) for individual skills. For example, raising Awareness/Notice from +4 to +5 costs 40 IP. If the referee gives you unassigned points, bank them in the general reserve. The next time you open the sheet, choose **Allocate saved IP**, select a skill, and confirm the increase once you have enough points (core book, pp. 53–54).
 - **Archive** holds retired characters. Open their dossier to consult it, or restore a character to the roster to play again.
 

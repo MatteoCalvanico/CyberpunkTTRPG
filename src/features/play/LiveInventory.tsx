@@ -1,17 +1,11 @@
+import { HintButton, HintInput, HintSelect, HintTextarea } from '../../components/ControlHint.tsx';
 import { lazy, Suspense, useState } from 'react';
+import { unavailable } from '../../components/unavailable.ts';
 import { categories, locations, market, implants } from '../../market.ts';
-import {
-  allowedLoss,
-  amt,
-  catalogPurchase,
-  installedPrice,
-  langIndex,
-  itemTitle,
-} from '../../rules.ts';
-import type { Category, CatalogItem } from '../../model/rule-types.ts';
+import { amt, langIndex, itemTitle } from '../../rules.ts';
+import { initialFilters } from '../rules/market-browser.ts';
 import type { Artwork } from '../../art/useArtwork.ts';
 import {
-  acquireItem,
   itemArmor,
   moveCash,
   releaseItem,
@@ -23,158 +17,24 @@ import { LiveNumber, type SessionControls } from './LiveControls.tsx';
 const ReferenceSheet = lazy(() =>
   import('../rules/MarketItem.tsx').then(({ MarketItem }) => ({ default: MarketItem })),
 );
-type Reference = { owned: true; item: PlayItem } | { preview: true; item: CatalogItem };
-const catalog = Object.values(market);
-function Acquisition({
-  s,
-  save,
-  t,
-  onPreview,
-}: SessionControls & { onPreview: (entry: CatalogItem) => void }) {
-  const [key, setKey] = useState(''),
-    [category, setCategory] = useState<Category>('gear'),
-    [name, setName] = useState('');
-  const [price, setPrice] = useState('0'),
-    [hl, setHl] = useState('0');
-  const entry = key && key !== 'custom' ? market[key] : undefined;
-  function select(key: string) {
-    setKey(key);
-    const entry = market[key];
-    setPrice(String(entry ? installedPrice(entry) : 0));
-    setHl(String(entry ? allowedLoss(entry.humanity)[0] : 0));
-  }
-  return (
-    <details className="live-disclosure">
-      <summary>{t('Acquire an item', 'Acquisisci un oggetto')}</summary>
-      <form
-        className="live-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!entry && !(key === 'custom' && name.trim())) return;
-          const uid = crypto.randomUUID(),
-            paid = Number(price),
-            loss = Number(hl),
-            title = name.trim();
-          const item: PlayItem = entry
-            ? catalogPurchase(entry, loss, uid)
-            : { uid, key: 'custom', label: [title, title], price: paid, hl: loss, category };
-          save(acquireItem(s, { ...item, price: paid }, paid));
-          select('');
-          setName('');
-        }}
-      >
-        <label>
-          {t('Catalog item', 'Voce del catalogo')}
-          <select
-            aria-label={t('Catalog item', 'Voce del catalogo')}
-            required
-            value={key}
-            onChange={(e) => select(e.target.value)}
-          >
-            <option value="">{t('Choose an item', 'Scegli un oggetto')}</option>
-            <option value="custom">{t('Custom item', 'Oggetto personalizzato')}</option>
-            {(Object.keys(categories) as Category[]).map((cat) => (
-              <optgroup key={cat} label={t(...categories[cat])}>
-                {catalog
-                  .filter((item) => item.category === cat)
-                  .map((item) => (
-                    <option key={item.key} value={item.key}>
-                      {t(...item.label)}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        {entry && (
-          <button type="button" onClick={() => onPreview(entry)}>
-            {t('Preview item sheet', 'Anteprima scheda oggetto')}
-          </button>
-        )}
-        {key === 'custom' && (
-          <div className="live-form-grid">
-            <label>
-              {t('Item name', 'Nome oggetto')}
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                pattern=".*\S.*"
-              />
-            </label>
-            <label>
-              {t('Category', 'Categoria')}
-              <select
-                aria-label={t('Category', 'Categoria')}
-                value={category}
-                onChange={(e) => setCategory(e.target.value as Category)}
-              >
-                {Object.entries(categories).map(([id, label]) => (
-                  <option value={id} key={id}>
-                    {t(...label)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        )}
-        {key && (
-          <>
-            <div className="live-form-grid">
-              <label>
-                {t('Amount paid (eb)', 'Prezzo pagato (eb)')}
-                <input
-                  required
-                  value={price}
-                  type="number"
-                  step=".01"
-                  min="0"
-                  max="999999999"
-                  onChange={(e) => setPrice(e.target.value)}
-                />
-              </label>
-              {(entry?.humanity || key === 'custom') && (
-                <label>
-                  {t('Humanity loss', 'Perdita di umanità')}
-                  {entry ? (
-                    <select
-                      aria-label={t('Humanity loss', 'Perdita di umanità')}
-                      value={hl}
-                      onChange={(e) => setHl(e.target.value)}
-                    >
-                      {allowedLoss(entry.humanity).map((n) => (
-                        <option key={n}>{n}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      required
-                      value={hl}
-                      type="number"
-                      min="0"
-                      max="10000"
-                      step=".1"
-                      onChange={(e) => setHl(e.target.value)}
-                    />
-                  )}
-                </label>
-              )}
-            </div>
-            <p className="live-help">
-              {t(
-                'Enter 0 for a gift or recovered gear. Purchases are charged to the current balance.',
-                'Inserisci 0 per un regalo o un oggetto recuperato. Gli acquisti sono addebitati sul saldo corrente.',
-              )}
-            </p>
-            <button type="submit">{t('Add to inventory', 'Aggiungi all’inventario')}</button>
-          </>
-        )}
-      </form>
-    </details>
-  );
+const SessionMarket = lazy(() => import('./SessionMarket.tsx'));
+function validAmount(input: HTMLInputElement) {
+  return input.validity.valid ? input.valueAsNumber : null;
 }
+
 function Funds({ s, save, t, lang, readOnly }: SessionControls) {
   const [page, setPage] = useState(0);
+  const [amount, setAmount] = useState<number | null>(null),
+    [memo, setMemo] = useState('');
+  const reason =
+    amount === null
+      ? t(
+          'Enter 0.01 to 999,999,999 eb, with up to two decimals.',
+          'Inserisci da 0,01 a 999.999.999 eb, con al massimo due decimali.',
+        )
+      : !memo.trim()
+        ? t('Enter a reason for this transaction.', 'Inserisci la causale del movimento.')
+        : undefined;
   const perPage = 8,
     pages = Math.max(1, Math.ceil(s.ledger.length / perPage)),
     active = Math.min(page, pages - 1);
@@ -191,11 +51,14 @@ function Funds({ s, save, t, lang, readOnly }: SessionControls) {
             e.preventDefault();
             const f = e.currentTarget,
               data = new FormData(f);
-            const n = Number(data.get('amount')) * (data.get('kind') === 'expense' ? -1 : 1),
-              label = String(data.get('memo') ?? '').trim();
+            if (reason || amount === null) return;
+            const n = amount * (data.get('kind') === 'expense' ? -1 : 1),
+              label = memo.trim();
             save(moveCash(s, n, [label, label], crypto.randomUUID()));
             setPage(0);
             f.reset();
+            setAmount(null);
+            setMemo('');
           }}
         >
           <label>
@@ -207,13 +70,29 @@ function Funds({ s, save, t, lang, readOnly }: SessionControls) {
           </label>
           <label>
             {t('Amount (eb)', 'Importo (eb)')}
-            <input name="amount" type="number" step=".01" min=".01" max="999999999" required />
+            <input
+              name="amount"
+              type="number"
+              step=".01"
+              min=".01"
+              max="999999999"
+              required
+              onChange={(event) => setAmount(validAmount(event.currentTarget))}
+            />
           </label>
           <label>
             {t('Reason', 'Causale')}
-            <input name="memo" required pattern=".*\S.*" />
+            <input
+              name="memo"
+              value={memo}
+              onChange={(event) => setMemo(event.currentTarget.value)}
+              required
+              pattern=".*\S.*"
+            />
           </label>
-          <button type="submit">{t('Record', 'Registra')}</button>
+          <HintButton type="submit" {...unavailable(reason)}>
+            {t('Record', 'Registra')}
+          </HintButton>
         </form>
       )}
       {s.ledger.length > 0 && (
@@ -258,15 +137,29 @@ function Pager({
   if (pages < 2) return null;
   return (
     <div className="live-pages">
-      <button type="button" disabled={!page} onClick={() => go(page - 1)}>
+      <HintButton
+        type="button"
+        disabled={!page}
+        data-disabled-reason={
+          !page ? t('This is the first page.', 'Sei già sulla prima pagina.') : undefined
+        }
+        onClick={() => go(page - 1)}
+      >
         {t('Previous', 'Indietro')}
-      </button>
+      </HintButton>
       <span>
         {page + 1} / {pages}
       </span>
-      <button type="button" disabled={page >= pages - 1} onClick={() => go(page + 1)}>
+      <HintButton
+        type="button"
+        disabled={page >= pages - 1}
+        data-disabled-reason={
+          page >= pages - 1 ? t('This is the last page.', 'Sei già sull’ultima pagina.') : undefined
+        }
+        onClick={() => go(page + 1)}
+      >
         {t('Next', 'Avanti')}
-      </button>
+      </HintButton>
     </div>
   );
 }
@@ -280,6 +173,14 @@ function ItemView({
   close,
   onReference,
 }: SessionControls & { item: PlayItem; close: () => void; onReference: () => void }) {
+  const [proceeds, setProceeds] = useState<number | null>(0);
+  const reason =
+    proceeds === null
+      ? t(
+          'Enter 0 to discard, or a sale price up to 999,999,999 eb with up to two decimals.',
+          'Inserisci 0 per scartare, oppure un ricavo fino a 999.999.999 eb con al massimo due decimali.',
+        )
+      : undefined;
   const patch = (patch: Partial<PlayItem>) => save(setPlayItem(s, item.uid, patch));
   const entry = market[item.key],
     armor = itemArmor(item),
@@ -318,10 +219,18 @@ function ItemView({
       )}
       {!isImplant && (
         <label className="live-check">
-          <input
+          <HintInput
             type="checkbox"
             checked={!!item.worn}
             disabled={readOnly}
+            data-disabled-reason={
+              readOnly
+                ? t(
+                    'Restore the dossier to the roster to edit it.',
+                    'Ripristina il dossier nel roster per modificarlo.',
+                  )
+                : undefined
+            }
             onChange={(e) => patch({ worn: e.target.checked })}
           />
           {t('Equipped', 'Equipaggiato')}
@@ -330,9 +239,17 @@ function ItemView({
       {entry?.mu && (
         <label>
           {t('Program location', 'Posizione programma')}
-          <select
+          <HintSelect
             aria-label={t('Program location', 'Posizione programma')}
             disabled={readOnly}
+            data-disabled-reason={
+              readOnly
+                ? t(
+                    'Restore the dossier to the roster to edit it.',
+                    'Ripristina il dossier nel roster per modificarlo.',
+                  )
+                : undefined
+            }
             value={item.deck || ''}
             onChange={(e) => patch({ deck: e.target.value })}
           >
@@ -342,7 +259,7 @@ function ItemView({
                 {t(...d.label)}
               </option>
             ))}
-          </select>
+          </HintSelect>
         </label>
       )}
       {(entry?.shots || (item.key === 'custom' && item.category === 'weapon')) && (
@@ -391,7 +308,7 @@ function ItemView({
       )}
       <label>
         {t('Condition or resources', 'Stato o risorse')}
-        <input
+        <HintInput
           readOnly={readOnly}
           value={item.condition || ''}
           onChange={(e) => patch({ condition: e.target.value })}
@@ -399,7 +316,7 @@ function ItemView({
       </label>
       <label>
         {t('Item notes', 'Note oggetto')}
-        <textarea
+        <HintTextarea
           readOnly={readOnly}
           aria-label={t('Item notes', 'Note oggetto')}
           rows={2}
@@ -414,8 +331,8 @@ function ItemView({
             className="live-transaction"
             onSubmit={(e) => {
               e.preventDefault();
-              const cash = Number(new FormData(e.currentTarget).get('proceeds'));
-              save(releaseItem(s, item.uid, cash, crypto.randomUUID()));
+              if (proceeds === null) return;
+              save(releaseItem(s, item.uid, proceeds, crypto.randomUUID()));
               close();
             }}
           >
@@ -428,10 +345,13 @@ function ItemView({
                 max="999999999"
                 step=".01"
                 defaultValue="0"
+                onChange={(event) => setProceeds(validAmount(event.currentTarget))}
                 required
               />
             </label>
-            <button type="submit">{t('Remove from inventory', 'Rimuovi dall’inventario')}</button>
+            <HintButton type="submit" {...unavailable(reason)}>
+              {t('Remove from inventory', 'Rimuovi dall’inventario')}
+            </HintButton>
           </form>
         </details>
       )}
@@ -446,7 +366,10 @@ export default function LiveInventory(
 ) {
   const { s, t, lang, readOnly, art, sp, excessLayers } = props,
     [selected, setSelected] = useState(''),
-    [reference, setReference] = useState<Reference | null>(null),
+    [reference, setReference] = useState<PlayItem | null>(null),
+    [catalogOpen, setCatalogOpen] = useState(false),
+    [catalogFilters, setCatalogFilters] = useState(initialFilters),
+    [catalogPage, setCatalogPage] = useState(0),
     [page, setPage] = useState(0),
     [filter, setFilter] = useState('');
   const filtered = s.items.filter((i) =>
@@ -489,7 +412,14 @@ export default function LiveInventory(
           </small>
         </header>
         {!readOnly && (
-          <Acquisition {...props} onPreview={(item) => setReference({ preview: true, item })} />
+          <button
+            className="button primary"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setCatalogOpen(true)}
+          >
+            {t('Acquire an item', 'Acquisisci un oggetto')}
+          </button>
         )}
         {s.items.length > 0 && (
           <label>
@@ -540,7 +470,7 @@ export default function LiveInventory(
                 <ItemView
                   {...props}
                   item={item}
-                  onReference={() => setReference({ owned: true, item })}
+                  onReference={() => setReference(item)}
                   close={() => setSelected('')}
                 />
               )}
@@ -549,6 +479,19 @@ export default function LiveInventory(
         </div>
         <Pager page={active} pages={pages} go={setPage} t={t} />
       </section>
+      {catalogOpen && !readOnly && (
+        <Suspense fallback={<p role="status">{t('Opening catalog…', 'Apertura del catalogo…')}</p>}>
+          <SessionMarket
+            {...props}
+            itemArt={art.item}
+            filters={catalogFilters}
+            setFilters={setCatalogFilters}
+            page={catalogPage}
+            setPage={setCatalogPage}
+            close={() => setCatalogOpen(false)}
+          />
+        </Suspense>
+      )}
       {reference && (
         <Suspense
           fallback={
@@ -556,7 +499,8 @@ export default function LiveInventory(
           }
         >
           <ReferenceSheet
-            {...reference}
+            owned
+            item={reference}
             t={t}
             lang={lang}
             itemArt={art.item}
